@@ -39,9 +39,18 @@ erDiagram
         string Name
     }
     MaterialResource {
-        guid id PK
+        guid Id PK
         guid MaterialId FK
         guid ResourceId FK
+    }
+    MaterialTag{
+        guid Id PK
+        guid MaterialId FK
+        guid TagId FK
+    }
+    Tag{
+        guid Id PK
+        string Name
     }
     Resource {
         guid Id PK
@@ -50,8 +59,12 @@ erDiagram
     }
     
     Material }|--|| MaterialType : "describes"
+    
     MaterialResource }|--|| Material : "has"
     MaterialResource }|--|| Resource : ""
+    
+    MaterialTag }|--|| Material : "has"
+    MaterialTag }|--|| Tag : ""
 ```
 
 ### База данных для аналитической информации
@@ -103,4 +116,36 @@ erDiagram
     }
     
     TrafficLight }o--|| TrafficLightType : "describes"
+```
+# Data Flow Diagram
+
+```mermaid
+---
+title: Data Flow Diagram
+---
+flowchart TB
+  WebApp["Веб-приложение"]
+  User["Пользователь"]
+
+  APIGateway["API Gateway"]
+  AuthService["Сервис Авторизации"]
+  CMSService["Сервис Контента"]
+  DataService["Сервис Данных"]
+
+  CMSDB[(CMS База данных)]
+  DataDB[(Data База данных)]
+  AuthDB[(Auth База данных)]
+
+  User --> WebApp
+  WebApp -->|HTTP запросы к API| APIGateway
+
+  APIGateway -->|Запросы контента| CMSService
+  CMSService --> CMSDB
+
+  APIGateway -->|Запросы статистических данных| DataService
+  DataService --> DataDB
+
+  CMSService -->|Авторизация| AuthService
+  DataService -->|Авторизация| AuthService
+  AuthService --> AuthDB
 ```
