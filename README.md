@@ -1,5 +1,7 @@
 # ER-Диаграммы баз данных
 
+### База данных с пользователями
+
 ```mermaid
 ---
 title: Auth service DB
@@ -18,6 +20,8 @@ erDiagram
 
     User }o--|| Role : "belongs to"
 ```
+
+### База данных с контентом сайта
 
 ```mermaid
 ---
@@ -49,6 +53,8 @@ erDiagram
     MaterialResource }|--|| Material : "has"
     MaterialResource }|--|| Resource : ""
 ```
+
+### База данных для аналитической информации
 
 ```mermaid
 ---
