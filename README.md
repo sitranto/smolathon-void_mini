@@ -79,7 +79,6 @@ erDiagram
         guid Id PK
         string Name
         string Description
-        string FilePath
         int BytesCount
         DateTimeOffset CreatedDate
     }
