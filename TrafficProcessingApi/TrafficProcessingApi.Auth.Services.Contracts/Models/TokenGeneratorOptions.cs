@@ -8,10 +8,10 @@ public class TokenGeneratorOptions
     /// <summary>
     /// Ключ для создания токена
     /// </summary>
-    public required string SecretKey { get; init; }
+    public required string Secret { get; init; }
     
     /// <summary>
     /// Время жизни токена в секундах
     /// </summary>
-    public required TimeSpan ExpirationSeconds { get; init; }
+    public required int ExpirationSeconds { get; init; }
 }

@@ -12,7 +12,8 @@ public class Program
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
 
         builder.Services.AddContext<AuthDbContext>(connectionString);
-        
+
+        builder.Services.ConfigureAuth(builder.Configuration);
 
         builder.Services.AddControllers(opts =>
         {

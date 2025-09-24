@@ -5,7 +5,8 @@ using TrafficProcessingApi.Auth.Repositories.Contracts;
 
 namespace TrafficProcessingApi.Auth.Repositories;
 
-public class UserReadRepository(IAuthReader reader) : IUserReadRepository
+/// <inheritdoc cref="IUserReadRepository"/>
+public class UserReadRepository(IAuthReader reader) : IUserReadRepository, IAuthRepositoriesAnchor
 {
     Task<UserWithRole?> IUserReadRepository.FindUserByAuthData(string login, string password, CancellationToken cancellationToken)
         => reader.Read<User>()

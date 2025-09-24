@@ -1,4 +1,4 @@
-﻿namespace TrafficProcessingApi.Common.Mvc;
+﻿namespace TrafficProcessingApi.Common.Mvc.Models;
 
 /// <summary>
 /// Информация об ошибке работы API. Используется для встраивания сообщения в ответ пользователю

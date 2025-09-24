@@ -11,7 +11,7 @@ namespace TrafficProcessingApi.Auth.Services;
 
 public class TokenGenerator(TokenGeneratorOptions options, IUserReadRepository userReadRepository) : ITokenGenerator
 {
-    async Task<string> ITokenGenerator.GenerateToken(LoginRequest request, CancellationToken cancellationToken)
+    async Task<Token> ITokenGenerator.GenerateToken(LoginRequest request, CancellationToken cancellationToken)
     {
 
         var user = await userReadRepository.FindUserByAuthData(request.Login, request.Password, cancellationToken)
@@ -25,14 +25,14 @@ public class TokenGenerator(TokenGeneratorOptions options, IUserReadRepository u
         };
 
         var jwt = new JwtSecurityToken(
-            expires: DateTime.UtcNow.Add(options.ExpirationSeconds),
+            expires: DateTime.UtcNow.AddSeconds(options.ExpirationSeconds),
             claims: claims,
-            signingCredentials: new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(options.SecretKey)),
+            signingCredentials: new(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(options.Secret)),
                 SecurityAlgorithms.HmacSha256)
         );
         
         var  encodedJwt = new JwtSecurityTokenHandler().WriteToken(jwt);
         
-        return encodedJwt;
+        return new(encodedJwt);
     }
 }

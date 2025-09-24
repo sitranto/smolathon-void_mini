@@ -7,7 +7,9 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Auth.Repositories\TrafficProcessingApi.Auth.Repositories.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Auth.Services.Contracts\TrafficProcessingApi.Auth.Services.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Auth.Services\TrafficProcessingApi.Auth.Services.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Common.Mvc\TrafficProcessingApi.Common.Mvc.csproj" />
     </ItemGroup>
 

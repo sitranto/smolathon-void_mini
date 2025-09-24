@@ -3,10 +3,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using TrafficProcessingApi.Auth.Repositories;
+using TrafficProcessingApi.Auth.Services;
 using TrafficProcessingApi.Auth.Services.Contracts;
 using TrafficProcessingApi.Auth.Services.Contracts.Models;
+using TrafficProcessingApi.Common.Mvc.Extensions;
 
-namespace TrafficProcessingApi.Auth.Services;
+namespace TrafficProcessingApi.Auth.Web;
 
 public static class DependencyInjection
 {
@@ -18,13 +21,17 @@ public static class DependencyInjection
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
         {
-            o.TokenValidationParameters = new TokenValidationParameters
+            o.TokenValidationParameters = new()
             {
+                ValidateAudience = false,
                 ValidateIssuerSigningKey = true,
-                ValidateIssuer = true,
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SecretKey))
+                ValidateIssuer = false,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.Secret))
             };
-        });  
+        });
+
+        services.RegisterAssemblyInterfacesAssignableTo<IAuthRepositoriesAnchor>(ServiceLifetime.Scoped);
+        
         return services;
     }
 }

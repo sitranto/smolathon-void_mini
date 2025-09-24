@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using TrafficProcessingApi.Auth.Services.Contracts.Exceptions;
 using TrafficProcessingApi.Common.Mvc;
+using TrafficProcessingApi.Common.Mvc.Models;
 
 namespace TrafficProcessingApi.Auth.Web;
 
