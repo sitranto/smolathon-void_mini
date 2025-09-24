@@ -118,8 +118,13 @@ erDiagram
         string Address
         guid TrafficLightTypeId FK
         date InstallDate
+        guid TrafficLightStatusId FK
     }
     TrafficLightType {
+        guid Id
+        string Name
+    }
+    TrafficLightStatus{
         guid Id
         string Name
     }
@@ -136,9 +141,16 @@ erDiagram
         int InjuredCount
         int FatalitiesCount
         int AccidentCount
+        guid DistrictId FK
+    }
+    District {
+        guid Id PK
+        string Name
     }
     
     TrafficLight }o--|| TrafficLightType : "describes"
+    TrafficLight }o--|| TrafficLightStatus : ""
+    AccidentStatistics }o--|| District : ""
 ```
 # Data Flow Diagram
 
