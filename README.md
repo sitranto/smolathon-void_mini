@@ -80,6 +80,10 @@ erDiagram
         string Name
         string FilePath
     }
+    TextContent {
+        string Id PK
+        string Value
+    }
     
     Material }|--|| MaterialType : "describes"
     
