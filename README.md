@@ -78,7 +78,10 @@ erDiagram
     Resource {
         guid Id PK
         string Name
+        string Description
         string FilePath
+        int BytesCount
+        DateTimeOffset CreatedDate
     }
     TextContent {
         string Id PK
