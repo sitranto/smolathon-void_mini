@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace TrafficProcessingApi.Auth.Entities.Configurations;
 
+/// <summary>
+/// Конфигурация сущности пользователя
+/// </summary>
 public class UserConfiguration : IEntityTypeConfiguration<User>, IAuthEntityConfiguration
 {
     public void Configure(EntityTypeBuilder<User> builder)
