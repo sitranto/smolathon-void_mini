@@ -54,6 +54,7 @@ erDiagram
         guid Id PK
         string Title
         string Content
+        bool isActive
         guid MaterialTypeId FK
     }
     MaterialType {
