@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Auth.Services.Contracts\TrafficProcessingApi.Auth.Services.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Mvc\TrafficProcessingApi.Common.Mvc.csproj" />
+    </ItemGroup>
+
+</Project>

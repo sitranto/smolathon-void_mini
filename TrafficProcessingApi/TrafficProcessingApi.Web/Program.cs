@@ -1,4 +1,5 @@
 using TrafficProcessingApi.Auth.Context;
+using TrafficProcessingApi.Auth.Web;
 using TrafficProcessingApi.Common.Context.Extensions;
 
 namespace TrafficProcessingApi.Web;
@@ -13,7 +14,10 @@ public class Program
         builder.Services.AddContext<AuthDbContext>(connectionString);
         
 
-        builder.Services.AddControllers();
+        builder.Services.AddControllers(opts =>
+        {
+            opts.Filters.Add<AuthExceptionFilter>();
+        });
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
