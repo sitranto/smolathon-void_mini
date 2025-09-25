@@ -13,7 +13,7 @@ public interface IPictureReadRepository
     public Task<List<Picture>> GetAll(CancellationToken cancellationToken);
     
     /// <summary>
-    /// Получить все изображения
+    /// Получить изображения по идентификатору
     /// </summary>
     public Task<Picture?> GetById(Guid pictureId, CancellationToken cancellationToken);
     

@@ -10,7 +10,7 @@ public class MaterialPictureConfiguration : IContentManagerConfiguration, IEntit
 {
     public void Configure(EntityTypeBuilder<MaterialPicture> builder)
     {
-        builder.ToTable("MaterialResource");
+        builder.ToTable("MaterialPicture");
         
         builder
             .HasOne(x => x.Picture)

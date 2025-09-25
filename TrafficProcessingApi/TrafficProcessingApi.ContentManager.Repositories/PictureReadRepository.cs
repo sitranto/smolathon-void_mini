@@ -15,6 +15,6 @@ public class PictureReadRepository(IContentManagerReader reader) : IPictureReadR
 
     public async Task<Picture?> GetById(Guid pictureId, CancellationToken cancellationToken)
     {
-        return await reader.Read<Picture>().SingleOrDefaultAsync(cancellationToken);
+        return await reader.Read<Picture>().SingleOrDefaultAsync(x => x.Id == pictureId, cancellationToken);
     }
 }
