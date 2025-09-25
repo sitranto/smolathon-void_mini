@@ -1,6 +1,5 @@
 "use client";
 
-import Button from "@/ui/Button";
 import { Phone, Mail } from "lucide-react";
 import { PageType } from "@/types/main";
 import {useState} from "react";

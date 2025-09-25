@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Section from "@/components/main/Section";
+import Section from "@/components/Section";
 
 export function BannerSection() {
     return (

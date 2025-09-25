@@ -1,10 +1,12 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../../../ЦОДД/src/components/ui/card";
-import { Badge } from "../../../../../ЦОДД/src/components/ui/badge";
-import { Input } from "../../../../../ЦОДД/src/components/ui/input";
-import { Button } from "../../../../../ЦОДД/src/components/ui/button";
+"use client";
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
+import { Badge } from "@/ui/Badge";
+import { Input } from "@/ui/Input";
+import Button from "@/ui/Button";
 import { FileText, Download, Search, Calendar, Eye } from "lucide-react";
 import { useState } from "react";
-import { ImageWithFallback } from "../../../../../ЦОДД/src/components/figma/ImageWithFallback";
+import Image from "next/image";
 
 export default function Page() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -151,7 +153,7 @@ export default function Page() {
               </p>
             </div>
             <div className="relative">
-              <ImageWithFallback
+              <Image
                 src="https://images.unsplash.com/photo-1653189909214-72143c4fc7ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnb3Zlcm5tZW50JTIwZG9jdW1lbnRzJTIwb2ZmaWNlfGVufDF8fHx8MTc1ODgxMTU5Nnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Документы ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
@@ -173,7 +175,7 @@ export default function Page() {
                   <Input
                     placeholder="Поиск документов..."
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e: any) => setSearchTerm(e.target.value)}
                     className="pl-10"
                   />
                 </div>
@@ -235,11 +237,11 @@ export default function Page() {
                   </div>
                   
                   <div className="flex gap-2 pt-2">
-                    <Button size="sm" className="flex-1">
+                    <Button type="button" className="flex-1">
                       <Eye className="w-4 h-4 mr-2" />
                       Просмотр
                     </Button>
-                    <Button size="sm" variant="outline" className="flex-1">
+                    <Button type="button" className="flex-1">
                       <Download className="w-4 h-4 mr-2" />
                       Скачать
                     </Button>

@@ -1,7 +1,7 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
+import { Badge } from "@/ui/Badge";
 import { Calendar, MapPin, Users } from "lucide-react";
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import Image from "next/image";
 
 export default function ProjectsPage() {
   const projects = [
@@ -85,7 +85,7 @@ export default function ProjectsPage() {
               </p>
             </div>
             <div className="relative">
-              <ImageWithFallback
+              <Image
                 src="https://images.unsplash.com/photo-1553760844-46bed5c3143f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmFmZmljJTIwbWFuYWdlbWVudCUyMHByb2plY3RzJTIwY29uc3RydWN0aW9ufGVufDF8fHx8MTc1ODgxMTU5Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Проекты ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
@@ -130,7 +130,7 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <Card key={project.id} className="overflow-hidden">
               <div className="relative h-48">
-                <ImageWithFallback
+                <Image
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover"

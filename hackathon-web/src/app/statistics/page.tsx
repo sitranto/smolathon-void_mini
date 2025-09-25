@@ -1,14 +1,16 @@
+"use client";
+
 import { useState, useMemo } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
+import { Badge } from "@/ui/Badge";
+import Button from "@/ui/Button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/Tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/Select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import { 
   TrendingUp, TrendingDown, Download, Camera, AlertTriangle, FileText, Users, Car, Settings, Clock
 } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import Image from "next/image";
 
 // Simplified data structures
 const violationsData2024 = [
@@ -114,7 +116,7 @@ export default function StatisticsPage() {
               </p>
             </div>
             <div className="relative">
-              <ImageWithFallback
+              <Image
                 src="https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzJTIwc3RhdGlzdGljcyUyMGNoYXJ0c3xlbnwxfHx8fDE3NTg4MTE2MDR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Статистика ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
@@ -150,7 +152,7 @@ export default function StatisticsPage() {
                         <SelectItem value="2025">2025 год</SelectItem>
                       </SelectContent>
                     </Select>
-                    <Button variant="outline" size="sm">
+                    <Button type="button">
                       <Download className="w-4 h-4 mr-2" />
                       Экспорт
                     </Button>
@@ -248,7 +250,7 @@ export default function StatisticsPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center justify-between">
                       <span>Сводная таблица по периодам</span>
-                      <Button variant="outline" size="sm">
+                      <Button type="button">
                         <Download className="w-4 h-4 mr-2" />
                         Экспорт
                       </Button>
@@ -506,7 +508,7 @@ export default function StatisticsPage() {
                   <CardHeader>
                     <CardTitle className="flex items-center justify-between">
                       <span>Сравнительная таблица по периодам</span>
-                      <Button variant="outline" size="sm">
+                      <Button type="button">
                         <Download className="w-4 h-4 mr-2" />
                         Экспорт
                       </Button>

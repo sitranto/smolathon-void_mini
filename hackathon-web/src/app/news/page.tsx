@@ -1,8 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { Input } from "./ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
+"use client";
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
+import Button from "@/ui/Button";
+import { Badge } from "@/ui/Badge";
+import { Input } from "@/ui/Input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/Dialog";
 import { 
   Calendar,
   Clock,
@@ -16,8 +18,8 @@ import {
   Bookmark,
   X
 } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { useState } from "react";
+import Image from "next/image";
 
 const featuredNews = {
   id: 1,
@@ -137,7 +139,7 @@ const categories = [
 export default function NewsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Все новости");
-  const [selectedNews, setSelectedNews] = useState<typeof featuredNews | null>(null);
+  const [selectedNews, setSelectedNews] = useState<typeof featuredNews | typeof newsItems[0] | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const formatDate = (dateString: string) => {
@@ -178,14 +180,14 @@ export default function NewsPage() {
                 транспортной инфраструктуры города.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90">
+                <Button type="button" className="bg-primary hover:bg-primary/90">
                   <Bookmark className="w-4 h-4 mr-2" />
                   Подписаться на новости
                 </Button>
               </div>
             </div>
             <div className="relative">
-              <ImageWithFallback
+              <Image
                 src="https://images.unsplash.com/photo-1575507479993-7bb702d5e966?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXdzJTIwbWVkaWElMjBwcmVzc3xlbnwxfHx8fDE3NTg3MTk3NDN8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Новости ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
@@ -207,7 +209,7 @@ export default function NewsPage() {
           <Card className="overflow-hidden shadow-2xl border-primary/20">
             <div className="grid lg:grid-cols-2">
               <div className="relative h-64 lg:h-auto">
-                <ImageWithFallback
+                <Image
                   src={featuredNews.image}
                   alt={featuredNews.title}
                   className="w-full h-full object-cover"
@@ -233,8 +235,8 @@ export default function NewsPage() {
                   {featuredNews.description}
                 </p>
                 
-                <Button 
-                  size="lg" 
+                <Button
+                  type="button"
                   className="bg-primary hover:bg-primary/90"
                   onClick={() => handleReadNews(featuredNews)}
                 >
@@ -290,7 +292,7 @@ export default function NewsPage() {
                   <Input
                     placeholder="Поиск новостей..."
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e: any) => setSearchTerm(e.target.value)}
                     className="pl-10"
                   />
                 </div>
@@ -300,7 +302,7 @@ export default function NewsPage() {
                 {filteredNews.map((news) => (
                   <Card key={news.id} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
                     <div className="relative h-48 overflow-hidden">
-                      <ImageWithFallback
+                      <Image
                         src={news.image}
                         alt={news.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -329,8 +331,7 @@ export default function NewsPage() {
                     <CardContent className="pt-0">
                       <div className="flex justify-end">
                         <Button 
-                          variant="ghost" 
-                          size="sm" 
+                          type="button"
                           className="group-hover:text-primary"
                           onClick={() => handleReadNews(news)}
                         >
@@ -357,13 +358,13 @@ export default function NewsPage() {
               {filteredNews.length > 0 && (
                 <div className="flex justify-center mt-12">
                   <div className="flex items-center space-x-2">
-                    <Button variant="outline" disabled>
+                    <Button type="button">
                       Предыдущая
                     </Button>
-                    <Button className="bg-primary">1</Button>
-                    <Button variant="outline">2</Button>
-                    <Button variant="outline">3</Button>
-                    <Button variant="outline">
+                    <Button type="button" className="bg-primary">1</Button>
+                    <Button type="button">2</Button>
+                    <Button type="button">3</Button>
+                    <Button type="button">
                       Следующая
                     </Button>
                   </div>
@@ -391,7 +392,7 @@ export default function NewsPage() {
                   placeholder="Ваш email"
                   className="flex-1 px-4 py-3 rounded-lg text-gray-900"
                 />
-                <Button variant="secondary" size="lg">
+                <Button type="button">
                   Подписаться
                 </Button>
               </div>
@@ -410,7 +411,7 @@ export default function NewsPage() {
             <>
               <DialogHeader>
                 <div className="relative h-48 -mx-6 -mt-6 mb-6">
-                  <ImageWithFallback
+                  <Image
                     src={selectedNews.image}
                     alt={selectedNews.title}
                     className="w-full h-full object-cover"
