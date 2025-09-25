@@ -10,7 +10,7 @@ namespace TrafficProcessingApi.ContentManager.Web.Controllers;
 [Route("[controller]")]
 public class TextContentController(ITextContentService textContentService, IMapper mapper) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet("{name}")]
     [ApiOk(typeof(TextContentApiModel))]
     [ApiNotFound]
     public async Task<IActionResult> GetTextContentByName(string name, CancellationToken cancellationToken)
@@ -22,9 +22,9 @@ public class TextContentController(ITextContentService textContentService, IMapp
 
     [HttpPost]
     [ApiOk]
-    public async Task<IActionResult> SetTextContent(string name, string value, CancellationToken cancellationToken)
+    public async Task<IActionResult> SetTextContent(CreateTextContextApiModel request, CancellationToken cancellationToken)
     {
-        await textContentService.CreateOrUpdateTextContent(name, value, cancellationToken);
+        await textContentService.CreateOrUpdateTextContent(request.Name, request.Value, cancellationToken);
         return Ok();
     }
 }
