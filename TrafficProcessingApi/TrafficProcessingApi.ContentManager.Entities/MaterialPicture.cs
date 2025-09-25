@@ -5,7 +5,7 @@ namespace TrafficProcessingApi.ContentManager.Entities;
 /// <summary>
 /// Связь материал-ресурс
 /// </summary>
-public class MaterialResource : EntityBase
+public class MaterialPicture : EntityBase
 {
     /// <summary>
     /// Идентификатор материала
@@ -13,9 +13,9 @@ public class MaterialResource : EntityBase
     public Guid MaterialId { get; set; }
     
     /// <summary>
-    /// Идентификатор ресурса
+    /// Идентификатор изображения
     /// </summary>
-    public Guid ResourceId { get; set; }
+    public Guid PictureId { get; set; }
     
     /// <summary>
     /// Навигационное свойство
@@ -25,5 +25,5 @@ public class MaterialResource : EntityBase
     /// <summary>
     /// Навигационное свойство
     /// </summary>
-    public required Resource Resource { get; set; }
+    public required Picture Picture { get; set; }
 }

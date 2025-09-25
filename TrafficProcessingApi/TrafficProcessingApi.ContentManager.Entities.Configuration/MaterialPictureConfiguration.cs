@@ -6,16 +6,16 @@ namespace TrafficProcessingApi.ContentManager.Entities.Configuration;
 /// <summary>
 /// Конфигурация связи материал-ресурс
 /// </summary>
-public class MaterialResourceConfiguration : IContentManagerConfiguration, IEntityTypeConfiguration<MaterialResource>
+public class MaterialPictureConfiguration : IContentManagerConfiguration, IEntityTypeConfiguration<MaterialPicture>
 {
-    public void Configure(EntityTypeBuilder<MaterialResource> builder)
+    public void Configure(EntityTypeBuilder<MaterialPicture> builder)
     {
-        builder.ToTable("MaterialResource");
+        builder.ToTable("MaterialPicture");
         
         builder
-            .HasOne(x => x.Resource)
+            .HasOne(x => x.Picture)
             .WithMany()
-            .HasForeignKey(x => x.ResourceId);
+            .HasForeignKey(x => x.PictureId);
         
         builder
             .HasOne(x => x.Material)
