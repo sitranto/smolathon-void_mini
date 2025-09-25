@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Common.Mvc.Attributes;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
@@ -30,7 +31,10 @@ public class TextContentController(ITextContentService textContentService, IMapp
     /// Создать или обновить текстовое значение
     /// </summary>
     [HttpPost]
+    [Authorize]
     [ApiOk]
+    [ApiForbidden]
+    [ApiUnauthorized]
     public async Task<IActionResult> SetTextContent(CreateTextContextApiModel request, CancellationToken cancellationToken)
     {
         await textContentService.CreateOrUpdateTextContent(request.Name, request.Value, cancellationToken);
