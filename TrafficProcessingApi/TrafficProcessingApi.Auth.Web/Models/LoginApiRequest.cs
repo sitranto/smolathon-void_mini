@@ -1,5 +1,3 @@
-using TrafficProcessingApi.Auth.Services.Contracts.Models;
-
 namespace TrafficProcessingApi.Auth.Web.Models;
 
 /// <summary>
@@ -16,10 +14,4 @@ public class LoginApiRequest
     /// Пароль
     /// </summary>
     public required string Password { get; set; }
-
-    public LoginRequest MapToLoginRequest() => new()
-    {
-        Login = Login,
-        Password = Password
-    };
 }

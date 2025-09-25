@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using TrafficProcessingApi.Common.Mvc.Attributes;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using TrafficProcessingApi.ContentManager.Web.Models;
@@ -41,6 +42,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Получить все данные ресурсов
     /// </summary>
     [HttpGet("all")]
+    [ApiOk(typeof(List<ResourceModel>))]
     public async Task<IActionResult> GetResourceAll(CancellationToken cancellationToken)
     {
         var fileModel = await resourceService.GetAll(cancellationToken);
@@ -52,6 +54,8 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Получить ресурс по название
     /// </summary>
     [HttpGet("file")]
+    [ApiOk]
+    [ApiNotFound]
     public async Task<IActionResult> GetFileByName([FromQuery] string name, CancellationToken cancellationToken)
     {
         var fileModel = await resourceService.GetStreamByFileName(name, cancellationToken);

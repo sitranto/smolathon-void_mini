@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using AutoMapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -37,6 +38,7 @@ public static class DependencyInjection
         });
 
         services.RegisterAssemblyInterfacesAssignableTo<IAuthRepositoriesAnchor>(ServiceLifetime.Scoped);
+        services.AddSingleton<Profile, AuthProfile>();
         
         return services;
     }

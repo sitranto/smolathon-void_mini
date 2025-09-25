@@ -1,3 +1,4 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Auth.Services.Contracts;
 using TrafficProcessingApi.Auth.Services.Contracts.Models;
@@ -11,7 +12,7 @@ namespace TrafficProcessingApi.Auth.Web.Controllers;
 /// </summary>
 [ApiController]
 [Route("[controller]")]
-public class AuthController(ITokenGenerator tokenGenerator) : ControllerBase
+public class AuthController(ITokenGenerator tokenGenerator, IMapper mapper) : ControllerBase
 {
     /// <summary>
     /// Авторизоваться
@@ -21,7 +22,7 @@ public class AuthController(ITokenGenerator tokenGenerator) : ControllerBase
     [ApiForbidden]
     public async Task<IActionResult> Login(LoginApiRequest request, CancellationToken cancellationToken)
     {
-        var mappedRequest = request.MapToLoginRequest();
+        var mappedRequest = mapper.Map<LoginRequest>(request);
         var token = await tokenGenerator.GenerateToken(mappedRequest, cancellationToken);
 
         return Ok(token);

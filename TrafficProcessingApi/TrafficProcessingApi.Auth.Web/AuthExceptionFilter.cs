@@ -12,6 +12,7 @@ namespace TrafficProcessingApi.Auth.Web;
 /// </summary>
 public class AuthExceptionFilter : BaseExceptionFilter
 {
+    /// <inheritdoc />
     public override void OnException(ExceptionContext context)
     {
         if (context.Exception is not AuthException exception)
