@@ -6,10 +6,16 @@ using TrafficProcessingApi.Common.Mvc.Attributes;
 
 namespace TrafficProcessingApi.Auth.Web.Controllers;
 
+/// <summary>
+/// Контроллер для авторизации
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 public class AuthController(ITokenGenerator tokenGenerator) : ControllerBase
 {
+    /// <summary>
+    /// Авторизоваться
+    /// </summary>
     [HttpPost("Login")]
     [ApiOk(typeof(Token))]
     [ApiForbidden]

@@ -1,9 +1,15 @@
+using System.Xml.Linq;
+using System.Xml.XPath;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.OpenApi.Models;
 using TrafficProcessingApi.Auth.Context;
 using TrafficProcessingApi.Auth.Web;
 using TrafficProcessingApi.Common.Context.Extensions;
+using TrafficProcessingApi.Common.Mvc;
 using TrafficProcessingApi.ContentManager.Context;
 using TrafficProcessingApi.ContentManager.Web;
 using TrafficProcessingApi.Web.Extensions;
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
 namespace TrafficProcessingApi.Web;
 
@@ -20,7 +26,58 @@ public class Program
 
         builder.Services.ConfigureAuth(builder.Configuration);
         builder.Services.ConfigureCms();
+        builder.Services.AddCommon();
         builder.Services.RegisterAutoMapper();
+        builder.Services.AddSwaggerGen(options =>
+        {
+            options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme,
+                new()
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    Scheme = JwtBearerDefaults.AuthenticationScheme,
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description =
+                        "Заголовок авторизации JWT с использованием схемы Bearer. \r\n\r\n Введите ваш токен в текстовое поле ниже.\r\n\r\nПример: \"eyJhbGciOiJI**********Eomy5nEqws\"",
+                });
+
+            options.AddSecurityRequirement(new()
+            {
+                {
+                    new()
+                    {
+                        Reference = new()
+                            { Type = ReferenceType.SecurityScheme, Id = JwtBearerDefaults.AuthenticationScheme, },
+                        Scheme = "oauth2",
+                        Name = JwtBearerDefaults.AuthenticationScheme,
+                        In = ParameterLocation.Header,
+                    },
+                    Array.Empty<string>()
+                }
+            });
+
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            foreach (var fi in dir.EnumerateFiles("*.xml"))
+            {
+                var doc = XDocument.Load(fi.FullName);
+                options.IncludeXmlComments(() => new(doc.CreateReader()), true);
+            }
+        });
+        
+        builder.Services.AddCors(options =>
+        {
+            var section = builder.Configuration.GetSection("CorsPolicyOrigins");
+            var origins = section.Get<string[]>() ?? [];
+            options.AddPolicy("debugPolicy", config =>
+            {
+                config.WithOrigins(origins)
+                    .SetIsOriginAllowed(_ => true)
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .AllowCredentials();
+            });
+        });
 
         builder.Services.AddControllers(opts =>
         {
@@ -37,6 +94,7 @@ public class Program
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+            app.UseCors("debugPolicy");
         }
 
         app.UseHttpsRedirection();
