@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Auth.Services.Contracts;
 using TrafficProcessingApi.Auth.Services.Contracts.Models;
@@ -24,6 +25,8 @@ public class AuthController(ITokenGenerator tokenGenerator, IMapper mapper) : Co
     {
         var mappedRequest = mapper.Map<LoginRequest>(request);
         var token = await tokenGenerator.GenerateToken(mappedRequest, cancellationToken);
+        
+        Response.Cookies.Append("JwtAboba", token.Value);
 
         return Ok(token);
     }

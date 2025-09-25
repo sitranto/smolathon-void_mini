@@ -1,4 +1,5 @@
-﻿using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+﻿using TrafficProcessingApi.ContentManager.Repositories.Contracts;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 
@@ -10,7 +11,7 @@ public interface IResourceService
     /// <summary>
     /// Получить данные ресурса по идентификатору
     /// </summary>
-    public Task<List<ResourceModel>> GetAll(CancellationToken cancellationToken);
+    public Task<List<ResourceModel>> GetAll(ResourceFilter filter, CancellationToken cancellationToken);
     
     /// <summary>
     /// Получить данные ресурса по имени

@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Common.Mvc.Attributes;
+using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using TrafficProcessingApi.ContentManager.Web.Models;
@@ -19,7 +21,12 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Добавить ресурс на сервер
     /// </summary>
     [HttpPost("load")]
-    public async Task<IActionResult> AddResource([FromForm]  AddResourceRequest addResourceRequest,  CancellationToken cancellationToken)
+    [ApiNotAcceptable]
+    [ApiOk]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
+    public async Task<IActionResult> AddResource([FromForm] AddResourceRequest addResourceRequest,  CancellationToken cancellationToken)
     {
         var mappedRequest = mapper.Map<AddResourceModel>(addResourceRequest);
         
@@ -31,6 +38,11 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Получить данные ресурса по его названию
     /// </summary>
     [HttpGet]
+    [ApiOk(typeof(ResourceModel))]
+    [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> GetResourceByName([FromQuery] string name, CancellationToken cancellationToken)
     {
         var fileModel = await resourceService.GetByName(name, cancellationToken);
@@ -43,9 +55,12 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// </summary>
     [HttpGet("all")]
     [ApiOk(typeof(List<ResourceModel>))]
-    public async Task<IActionResult> GetResourceAll(CancellationToken cancellationToken)
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
+    public async Task<IActionResult> GetResourceAll([FromQuery] ResourceFilter filter ,CancellationToken cancellationToken)
     {
-        var fileModel = await resourceService.GetAll(cancellationToken);
+        var fileModel = await resourceService.GetAll(filter, cancellationToken);
 
         return Ok(fileModel);
     }
@@ -56,6 +71,9 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     [HttpGet("file")]
     [ApiOk]
     [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> GetFileByName([FromQuery] string name, CancellationToken cancellationToken)
     {
         var fileModel = await resourceService.GetStreamByFileName(name, cancellationToken);
