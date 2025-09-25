@@ -17,4 +17,14 @@ public interface IResourceService
     /// </summary>
     public Task<ResourceModel?> GetByName(string name, CancellationToken cancellationToken);
     
+    /// <summary>
+    /// Загрузить файл
+    /// </summary>
+    public Task Load(AddResourceModel model, CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Получить поток по имени файла
+    /// </summary>
+    public Task<ResourceFileModel> GetStreamByFileName(string name, CancellationToken cancellationToken);
+    
 }

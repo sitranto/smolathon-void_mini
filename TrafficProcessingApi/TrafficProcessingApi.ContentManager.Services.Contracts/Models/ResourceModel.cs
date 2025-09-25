@@ -25,4 +25,6 @@ public class ResourceModel
     /// <summary>
     /// Дата добавления
     /// </summary>
-    public DateTime CreatedDate { get; set; }}
+    public DateTime CreatedDate { get; set; }
+    
+}

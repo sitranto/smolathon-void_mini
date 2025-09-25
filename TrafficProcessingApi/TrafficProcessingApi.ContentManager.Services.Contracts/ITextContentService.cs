@@ -16,4 +16,5 @@ public interface ITextContentService
     /// Обновить текст по названию элемента страницы или создать, если его не существует
     /// </summary>
     Task CreateOrUpdateTextContent(string name, string newVal, CancellationToken cancellationToken);
+    
 }

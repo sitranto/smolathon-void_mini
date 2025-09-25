@@ -23,6 +23,11 @@ public class Resource : EntityBase
     public int BytesCount { get; set; }
     
     /// <summary>
+    /// Mime type файла
+    /// </summary>
+    public required string MimeType { get; set; }
+    
+    /// <summary>
     /// Дата добавления
     /// </summary>
     public DateTime CreatedDate { get; set; }
