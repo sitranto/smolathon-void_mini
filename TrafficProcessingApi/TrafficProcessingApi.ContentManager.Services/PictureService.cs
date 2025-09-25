@@ -1,4 +1,4 @@
-﻿using TrafficProcessingApi.Common.Context.Contracts;
+﻿using TrafficProcessingApi.Common.Core.Contracts;
 using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
@@ -8,10 +8,14 @@ using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
-public class PictureService(IContentManagerUnitOfWork unitOfWork, IPictureReadRepository readRepository,
+public class PictureService(
+    IContentManagerUnitOfWork unitOfWork,
+    IPictureReadRepository readRepository,
+    // ReSharper disable once ParameterOnlyUsedForPreconditionCheck.Local
+    IIdentityProvider identityProvider,
     IPictureWriteRepository writeRepository) : IPictureService, IContentManagerServicesAnchor
 {
-    public async Task<PictureFileModel> GetPictureStreamById(Guid id, CancellationToken cancellationToken)
+    async Task<PictureFileModel> IPictureService.GetPictureStreamById(Guid id, CancellationToken cancellationToken)
     {
         var result = await readRepository.GetById(id, cancellationToken)
                ?? throw new ContentManagerNotFoundException();
@@ -27,11 +31,15 @@ public class PictureService(IContentManagerUnitOfWork unitOfWork, IPictureReadRe
         
         return new PictureFileModel{ FileStream = fileStream, FileName = result.Name, MimeType = result.MimeType};
     }
-    
-    
 
-    public async Task Load(AddPictureModel model, CancellationToken cancellationToken)
+
+    async Task IPictureService.Load(AddPictureModel model, CancellationToken cancellationToken)
     {
+        if (identityProvider.Role != IdentityConstants.EditorRole && identityProvider.Role != IdentityConstants.AdminRole)
+        {
+            throw new ContentManagerAccessException();
+        }
+        
         var result = await readRepository.GetByName(model.Name, cancellationToken);
         if (result is not null)
         {
@@ -66,7 +74,7 @@ public class PictureService(IContentManagerUnitOfWork unitOfWork, IPictureReadRe
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<ICollection<Picture>> GetPicturAll(CancellationToken cancellationToken)
+    async Task<ICollection<Picture>> IPictureService.GetPicturAll(CancellationToken cancellationToken)
     {
         return await readRepository.GetAll(cancellationToken);
     }

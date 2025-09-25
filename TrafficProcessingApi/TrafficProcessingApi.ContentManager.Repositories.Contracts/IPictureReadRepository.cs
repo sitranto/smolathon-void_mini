@@ -20,10 +20,6 @@ public interface IPictureReadRepository
     /// <summary>
     /// Получить изображение по названию
     /// </summary>
-    /// <param name="pictureName"></param>
-    /// <param name="filter"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     public Task<Picture?> GetByName(string pictureName, CancellationToken cancellationToken);
     
 }

@@ -19,16 +19,13 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// <summary>
     /// Добавить изображение
     /// </summary>
-    /// <param name="file"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     [HttpPost]
     [ApiNotAcceptable]
     [ApiOk]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
-    public async Task<IActionResult> AddResource( IFormFile file, CancellationToken cancellationToken)
+    public async Task<IActionResult> AddPicture( IFormFile file, CancellationToken cancellationToken)
     {
         var fileStream = file.OpenReadStream();
         var model = new AddPictureModel { Name = file.FileName, FileStream = fileStream,  MimeType = file.ContentType };
@@ -39,9 +36,6 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
-    /// <param name="id"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     [HttpGet("{id}")]
     [ApiNotAcceptable]
     [ApiOk]
@@ -58,8 +52,6 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// <summary>
     /// Получить все модели изображений
     /// </summary>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     [HttpGet]
     [ApiNotAcceptable]
     [ApiOk(typeof(Picture))]
