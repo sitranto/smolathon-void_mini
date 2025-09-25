@@ -1,28 +1,24 @@
 interface ButtonProps {
-    text: string;
+    children: string | React.ReactNode;
     type: "submit" | "reset" | "button";
     onClick?: () => void;
-    width: number;
-    height: number;
+    className?: string;
 }
 
-const BaseButtonClass = "bg-[var(--accent)] rounded-lg cursor-pointer text-white";
+const BaseButtonClass = "bg-[var(--color-primary)] rounded-lg cursor-pointer text-white";
 
 /**
  * UI элемент функциональной кнопки
  * @param text - Текст, отображаемый на кнопке
  * @param type - Тип кнопки
  * @param onClick - Callback, отрабатывающий по событию нажатия на кнопку
- * @param height - Высота элемента
- * @param width - Ширина элемента
+ * @param className - Необязательный параметр, необходимый для добавления доп стилей
  */
-export default function Button({ text, type, onClick, height, width}: ButtonProps) {
-    const ButtonHeight = height;
-    const ButtonWidth = width;
+export default function Button({ children, type, onClick, className}: ButtonProps) {
 
     return (
-        <button type={type} onClick={onClick} className={`${BaseButtonClass} w-[${ButtonWidth}px] h-[${ButtonHeight}px]`}>
-            {text}
+        <button type={type} onClick={onClick} className={`${BaseButtonClass} ${className}`}>
+            {children}
         </button>
     );
 };

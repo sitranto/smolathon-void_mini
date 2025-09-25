@@ -46,7 +46,7 @@ const achievements = [
   },
 ];
 
-export function Page() {
+export default function AboutPage() {
   return (
     <main className="pt-0">
       {/* Hero Section */}
@@ -80,9 +80,11 @@ export function Page() {
             </div>
             <div className="relative">
               <Image
-                src="smolensk_city.png"
+                src="/smolensk_city.png"
                 alt="Смоленск"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
+                width={500}
+                height={400}
               />
             </div>
           </div>
@@ -150,9 +152,11 @@ export function Page() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <Image
-                src="team.png"
+                src="/team.png"
                 alt="Команда ЦОДД"
                 className="w-full h-80 object-cover rounded-lg shadow-lg"
+                width={500}
+                height={400}
               />
             </div>
             <div className="space-y-6">

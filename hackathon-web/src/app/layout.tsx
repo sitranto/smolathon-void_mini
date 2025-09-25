@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import React from "react";
+import {Header} from "@/widgets/Header";
+import Footer from "@/widgets/Footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -14,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

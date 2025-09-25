@@ -1,9 +1,7 @@
-import Button from "@/ui/Button";
-
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <Button text={"Тест"} type={"button"} width={136} height={40} />
-    </div>
-  );
+    return (
+        <div className="min-h-screen">
+
+        </div>
+    );
 }
