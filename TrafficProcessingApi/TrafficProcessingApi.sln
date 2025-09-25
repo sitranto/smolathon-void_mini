@@ -58,6 +58,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.Conten
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.ContentManager.Web", "TrafficProcessingApi.ContentManager.Web\TrafficProcessingApi.ContentManager.Web.csproj", "{21F5BF84-A62B-4A46-8D3C-59A34BDA31F1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.Common.Core.Contracts", "TrafficProcessingApi.Common.Core.Contracts\TrafficProcessingApi.Common.Core.Contracts.csproj", "{A396F59A-3782-4FD5-A7D2-D9E2E646A876}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -168,6 +170,10 @@ Global
 		{21F5BF84-A62B-4A46-8D3C-59A34BDA31F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{21F5BF84-A62B-4A46-8D3C-59A34BDA31F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{21F5BF84-A62B-4A46-8D3C-59A34BDA31F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A396F59A-3782-4FD5-A7D2-D9E2E646A876}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A396F59A-3782-4FD5-A7D2-D9E2E646A876}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A396F59A-3782-4FD5-A7D2-D9E2E646A876}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A396F59A-3782-4FD5-A7D2-D9E2E646A876}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{98C020B6-1C89-4B2F-B37B-8E18F940CE16} = {706B1A1F-23DB-414E-BFAF-49ADE4B1ECE9}
@@ -195,5 +201,6 @@ Global
 		{85106A7D-893C-44B4-8675-3DAFD0D6C329} = {86B05253-969E-451D-B5B4-17F824792CC0}
 		{F835B7B4-60A9-4CFA-AC6A-393C2E680AEB} = {86B05253-969E-451D-B5B4-17F824792CC0}
 		{21F5BF84-A62B-4A46-8D3C-59A34BDA31F1} = {86B05253-969E-451D-B5B4-17F824792CC0}
+		{A396F59A-3782-4FD5-A7D2-D9E2E646A876} = {706B1A1F-23DB-414E-BFAF-49ADE4B1ECE9}
 	EndGlobalSection
 EndGlobal
