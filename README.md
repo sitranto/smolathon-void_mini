@@ -68,7 +68,7 @@ erDiagram
     }
     Picture {
         guid Id PK
-        string FilePath
+        string Name
     }
     MaterialTag{
         guid Id PK
