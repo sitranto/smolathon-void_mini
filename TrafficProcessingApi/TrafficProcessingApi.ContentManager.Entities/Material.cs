@@ -18,9 +18,19 @@ public class Material : EntityBase
     public required string Content { get; set; }
     
     /// <summary>
+    /// Краткое содержание
+    /// </summary>
+    public required string Preview { get; set; }
+    
+    /// <summary>
     /// Является ли материал активным
     /// </summary>
     public bool IsActive { get; set; } 
+    
+    /// <summary>
+    /// Дата создания
+    /// </summary>
+    public DateTime CreatedDate { get; set; }
     
     /// <summary>
     /// Идентификатор типа материала
