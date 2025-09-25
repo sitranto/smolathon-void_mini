@@ -1,4 +1,5 @@
 using AutoMapper;
+using TrafficProcessingApi.Common.Core.Contracts;
 using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
@@ -10,6 +11,7 @@ namespace TrafficProcessingApi.ContentManager.Services;
 
 /// <inheritdoc cref="ITextContentService" />
 public class TextContentService(
+    IIdentityProvider identityProvider,
     ITextContentReadRepository textContentReadRepository,
     ITextContentWriteRepository textContentWriteRepository,
     IMapper mapper,
@@ -25,6 +27,12 @@ public class TextContentService(
 
     async Task ITextContentService.CreateOrUpdateTextContent(string name, string newVal, CancellationToken cancellationToken)
     {
+        Console.WriteLine(identityProvider.Role ?? "Нет роли");
+        if (identityProvider.Role != IdentityConstants.AdminRole && identityProvider.Role != IdentityConstants.EditorRole)
+        {
+            throw new ContentManagerAccessException();
+        }
+        
         var toUpdate = await textContentReadRepository.GetTextContentByName(name, cancellationToken);
 
         if (toUpdate is null)
