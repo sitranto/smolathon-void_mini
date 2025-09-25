@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models;

@@ -4,8 +4,14 @@ using TrafficProcessingApi.ContentManager.Web.Models;
 
 namespace TrafficProcessingApi.ContentManager.Web;
 
+/// <summary>
+/// Профиль автомаппера для контроллеров CMS
+/// </summary>
 public class ContentManagerWebProfile : Profile
 {
+    /// <summary>
+    /// ctor
+    /// </summary>
     public ContentManagerWebProfile()
     {
         CreateMap<TextContentModel, TextContentApiModel>(MemberList.Destination).ReverseMap();
@@ -15,6 +21,6 @@ public class ContentManagerWebProfile : Profile
             .ForMember(x => x.FileName, opt 
                 => opt.MapFrom(x => x.File.FileName))
             .ForMember(x => x.MimeType, opt 
-                => opt.MapFrom(x => x.File.ContentType));;
+                => opt.MapFrom(x => x.File.ContentType));
     }
 }

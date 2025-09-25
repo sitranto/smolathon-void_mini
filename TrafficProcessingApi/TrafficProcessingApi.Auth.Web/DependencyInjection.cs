@@ -11,8 +11,14 @@ using TrafficProcessingApi.Common.Mvc.Extensions;
 
 namespace TrafficProcessingApi.Auth.Web;
 
+/// <summary>
+/// Класс для регистрации зависимостей
+/// </summary>
 public static class DependencyInjection
 {
+    /// <summary>
+    /// Зарегистрировать слайс авторизации
+    /// </summary>
     public static IServiceCollection ConfigureAuth(this IServiceCollection services, IConfiguration configuration)
     {
         var settings = configuration.GetSection("JwtGeneratorOptions").Get<TokenGeneratorOptions>()!;

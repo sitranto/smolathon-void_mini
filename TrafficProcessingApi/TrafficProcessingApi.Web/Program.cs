@@ -1,5 +1,4 @@
 using System.Xml.Linq;
-using System.Xml.XPath;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi.Models;
 using TrafficProcessingApi.Auth.Context;
