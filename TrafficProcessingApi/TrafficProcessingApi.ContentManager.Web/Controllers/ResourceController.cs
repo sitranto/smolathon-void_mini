@@ -9,8 +9,6 @@ namespace TrafficProcessingApi.ContentManager.Web.Controllers;
 /// <summary>
 /// Контроллер для работы с ресурсами
 /// </summary>
-/// <param name="resourceService"></param>
-/// <param name="mapper"></param>
 [ApiController]
 [Route("[controller]")]
 public class ResourceController(IResourceService resourceService, IMapper mapper) : ControllerBase
@@ -42,8 +40,6 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// <summary>
     /// Получить все данные ресурсов
     /// </summary>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     [HttpGet("all")]
     public async Task<IActionResult> GetResourceAll(CancellationToken cancellationToken)
     {
