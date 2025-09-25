@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Section from "@/components/main/Section";
 
-export function HeroSection() {
+export function BannerSection() {
     return (
         <section className="relative">
             {/* Hero Banner */}
