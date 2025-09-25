@@ -79,13 +79,8 @@ erDiagram
         DateOnly EndDate
         int Progress
         guid ProjectStatusId FK
-        guid ProjectCategoryId FK
     }
     ProjectStatus {
-        guid Id PK
-        string Name
-    }
-    ProjectCategory {
         guid Id PK
         string Name
     }
@@ -124,8 +119,6 @@ erDiagram
 
     ProjectPicture }|--|| Project : "has"
     ProjectPicture }|--|| Picture : ""
-
-    Project }|--|| ProjectCategory : "describes"
     
     MaterialTag }|--|| Material : "has"
     MaterialTag }|--|| Tag : ""
