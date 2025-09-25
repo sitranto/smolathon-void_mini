@@ -1,5 +1,4 @@
-﻿using System.Net.Http.Headers;
-using TrafficProcessingApi.ContentManager.Entities;
+﻿using TrafficProcessingApi.ContentManager.Entities;
 
 namespace TrafficProcessingApi.ContentManager.Repositories.Contracts;
 

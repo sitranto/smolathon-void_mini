@@ -11,6 +11,7 @@ namespace TrafficProcessingApi.ContentManager.Services;
 
 /// <inheritdoc cref="ITextContentService" />
 public class TextContentService(
+    // ReSharper disable once ParameterOnlyUsedForPreconditionCheck.Local
     IIdentityProvider identityProvider,
     ITextContentReadRepository textContentReadRepository,
     ITextContentWriteRepository textContentWriteRepository,

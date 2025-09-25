@@ -6,8 +6,14 @@ using TrafficProcessingApi.ContentManager.Services;
 
 namespace TrafficProcessingApi.ContentManager.Web;
 
+/// <summary>
+/// Регистрация зависимостей контент-менеджера
+/// </summary>
 public static class DependencyInjection
 {
+    /// <summary>
+    /// Регистрация зависимостей контент-менеджера
+    /// </summary>
     public static IServiceCollection ConfigureCms(this IServiceCollection services)
     {
         services.AddSingleton<Profile, ContentManagerServicesMapperProfile>();

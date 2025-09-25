@@ -7,8 +7,10 @@ using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
 
 namespace TrafficProcessingApi.ContentManager.Web;
 
+/// <inheritdoc />
 public class ContentManagerExceptionFilter : BaseExceptionFilter
 {
+    /// <inheritdoc />
     public override void OnException(ExceptionContext context)
     {
         if (context.Exception is not ContentManagerException exception)

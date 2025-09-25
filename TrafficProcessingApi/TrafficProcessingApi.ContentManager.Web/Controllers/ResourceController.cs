@@ -16,6 +16,7 @@ namespace TrafficProcessingApi.ContentManager.Web.Controllers;
 /// </summary>
 [ApiController]
 [Route("[controller]")]
+// ReSharper disable once ParameterOnlyUsedForPreconditionCheck.Local
 public class ResourceController(IResourceService resourceService, IMapper mapper, IIdentityProvider identityProvider) : ControllerBase
 {
 
