@@ -27,6 +27,9 @@ public class AuthExceptionFilter : BaseExceptionFilter
                     StatusCode = StatusCodes.Status403Forbidden
                 }, context);
                 break;
+            default:
+                SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(exception.Message)), context);
+                break;
         }
     }
 }

@@ -5,7 +5,8 @@ using IResourceService = TrafficProcessingApi.ContentManager.Services.Contracts.
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
-public class ResourceService(IResourceReadRepository readRepository, IMapper mapper) : IResourceService
+/// <inheritdoc cref="IResourceService" />
+public class ResourceService(IResourceReadRepository readRepository, IMapper mapper) : IResourceService, IContentManagerServicesAnchor
 {
     public async Task<List<ResourceModel>> GetAll(CancellationToken cancellationToken)
     {

@@ -8,16 +8,16 @@ namespace TrafficProcessingApi.Common.Repositories;
 /// <summary>
 /// Базовый класс репозитория записи данных
 /// </summary>
-public abstract class BaseWriteRepository<T, TContext> : IDbWriter<T> 
+public abstract class BaseWriteRepository<T, TWriter> : IDbWriter<T> 
     where T : class
-    where TContext : IWriter
+    where TWriter : IWriter
 {
-    private readonly TContext writer;
+    private readonly TWriter writer;
 
     /// <summary>
     /// Конструктор
     /// </summary>
-    protected BaseWriteRepository(TContext writer)
+    protected BaseWriteRepository(TWriter writer)
     {
         this.writer = writer;
     }

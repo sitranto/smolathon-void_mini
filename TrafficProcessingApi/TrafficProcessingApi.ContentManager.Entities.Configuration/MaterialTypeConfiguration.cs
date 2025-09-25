@@ -10,6 +10,6 @@ public class MaterialTypeConfiguration : IEntityTypeConfiguration<MaterialType>,
 {
     public void Configure(EntityTypeBuilder<MaterialType> builder)
     {
-        builder.ToTable("Tag");
+        builder.ToTable("MaterialType");
     }
 }

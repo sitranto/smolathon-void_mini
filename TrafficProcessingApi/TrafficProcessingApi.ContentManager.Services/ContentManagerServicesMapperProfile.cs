@@ -4,10 +4,13 @@ using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
-public class CmsMapperProfile : Profile
+public class ContentManagerServicesMapperProfile : Profile
 {
-    public CmsMapperProfile()
+    public ContentManagerServicesMapperProfile()
     {
         CreateMap<Resource, ResourceModel>(MemberList.Destination).ReverseMap();
+        CreateMap<TextContent, TextContentModel>(MemberList.Destination)
+            .ForMember(x => x.Name, opt => opt.MapFrom(x => x.Id))
+            .ReverseMap();
     }
 }

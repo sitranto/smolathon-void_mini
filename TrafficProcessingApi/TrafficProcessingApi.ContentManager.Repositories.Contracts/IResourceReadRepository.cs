@@ -2,6 +2,9 @@
 
 namespace TrafficProcessingApi.ContentManager.Repositories.Contracts;
 
+/// <summary>
+/// Репозиторий на чтение ресурсов
+/// </summary>
 public interface IResourceReadRepository
 {
     /// <summary>

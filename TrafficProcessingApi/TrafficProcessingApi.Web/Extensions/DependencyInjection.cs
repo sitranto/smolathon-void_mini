@@ -1,3 +1,4 @@
+
 using AutoMapper;
 
 namespace TrafficProcessingApi.Web.Extensions;
@@ -8,16 +9,17 @@ public static class DependencyInjection
     {
         services.AddSingleton<IMapper>(provider =>
         {
-            var profiles = provider.GetServices<Profile>();
-            var mapperConfig = new MapperConfiguration(mc =>
+            var profiles = provider.GetServices<Profile>().ToList();
+        
+            var config = new MapperConfiguration(cfg =>
             {
                 foreach (var profile in profiles)
                 {
-                    mc.AddProfile(profile);
+                    cfg.AddProfile(profile); // ✅ Эта перегрузка принимает экземпляр Profile
                 }
-            }, null);
-            var mapper = mapperConfig.CreateMapper();
-            return mapper;
+            });
+
+            return config.CreateMapper();
         });
         
         return services;

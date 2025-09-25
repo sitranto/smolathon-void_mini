@@ -5,7 +5,8 @@ using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 
 namespace TrafficProcessingApi.ContentManager.Repositories;
 
-public class ResourceReadRepository(IContentManagerReader reader) : IResourceReadRepository
+/// <inheritdoc cref="IResourceReadRepository" />
+public class ResourceReadRepository(IContentManagerReader reader) : IResourceReadRepository, IContentManagerRepositoriesAnchor
 {
     Task<Resource?> IResourceReadRepository.GetResourceByFileName(string name, CancellationToken cancellationToken) 
         => reader.Read<Resource>().SingleOrDefaultAsync(r => r.Name == name, cancellationToken);

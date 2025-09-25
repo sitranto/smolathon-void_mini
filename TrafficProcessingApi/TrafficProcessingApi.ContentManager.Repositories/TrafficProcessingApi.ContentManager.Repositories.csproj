@@ -7,8 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Repositories\TrafficProcessingApi.Common.Repositories.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Context.Contracts\TrafficProcessingApi.ContentManager.Context.Contracts.csproj" />
-      <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Entities\TrafficProcessingApi.ContentManager.Entities.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Repositories.Contracts\TrafficProcessingApi.ContentManager.Repositories.Contracts.csproj" />
     </ItemGroup>
 

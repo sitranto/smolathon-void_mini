@@ -1,0 +1,32 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using TrafficProcessingApi.Common.Mvc;
+using TrafficProcessingApi.Common.Mvc.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
+
+namespace TrafficProcessingApi.ContentManager.Web;
+
+public class ContentManagerExceptionFilter : BaseExceptionFilter
+{
+    public override void OnException(ExceptionContext context)
+    {
+        if (context.Exception is not ContentManagerException exception)
+        {
+            return;
+        }
+
+        switch (exception)
+        {
+            case ContentManagerNotFoundException ex:
+                SetDataToContext(new NotFoundObjectResult(new ApiExceptionDetail(ex.Message))
+                {
+                    StatusCode = StatusCodes.Status404NotFound
+                }, context);
+                break;
+            default:
+                SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(exception.Message)), context);
+                break;
+        }
+    }
+}

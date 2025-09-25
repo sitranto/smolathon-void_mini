@@ -25,6 +25,7 @@ public class Program
         builder.Services.AddControllers(opts =>
         {
             opts.Filters.Add<AuthExceptionFilter>();
+            opts.Filters.Add<ContentManagerExceptionFilter>();
         });
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
