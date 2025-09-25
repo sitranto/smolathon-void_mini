@@ -34,16 +34,21 @@ export function Header() {
             </div>
 
             {/* Main navigation */}
-            <div className="container mx-auto py-4">
+            <div className="container mx-auto py-4 px-2">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center space-x-4">
                         <div className="flex items-center space-x-3">
                             <Image src="/logo.svg" alt="Лого" width={49} height={49} />
                             <div>
-                                <h1 className="text-lg font-semibold text-gray-900">
+                                <h1 className="text-lg font-semibold text-gray-900 hidden md:block">
                                     Центр организации дорожного движения
                                 </h1>
-                                <p className="text-sm text-gray-600">города Смоленска</p>
+                                <h1 className="text-lg font-semibold text-gray-900 md:hidden">
+                                    ЦОДД
+                                </h1>
+                                <p className="text-sm text-gray-600">
+                                    города Смоленска
+                                </p>
                             </div>
                         </div>
                     </div>
