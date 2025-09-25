@@ -27,7 +27,6 @@ public class TextContentService(
 
     async Task ITextContentService.CreateOrUpdateTextContent(string name, string newVal, CancellationToken cancellationToken)
     {
-        Console.WriteLine(identityProvider.Role ?? "Нет роли");
         if (identityProvider.Role != IdentityConstants.AdminRole && identityProvider.Role != IdentityConstants.EditorRole)
         {
             throw new ContentManagerAccessException();
