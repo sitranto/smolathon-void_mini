@@ -11,6 +11,6 @@ public class ResourceReadRepository(IContentManagerReader reader) : IResourceRea
     Task<Resource?> IResourceReadRepository.GetResourceByFileName(string name, CancellationToken cancellationToken) 
         => reader.Read<Resource>().SingleOrDefaultAsync(r => r.Name == name, cancellationToken);
 
-    Task<List<Resource>> IResourceReadRepository.GetAllResources(CancellationToken cancellationToken) 
-        => reader.Read<Resource>().ToListAsync(cancellationToken);
+    Task<List<Resource>> IResourceReadRepository.GetAllResources(ResourceFilter filter, CancellationToken cancellationToken) 
+        => reader.Read<Resource>().Filter(filter).ToListAsync(cancellationToken);
 }

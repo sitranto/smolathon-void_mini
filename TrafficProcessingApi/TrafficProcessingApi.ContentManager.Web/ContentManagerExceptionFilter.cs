@@ -19,9 +19,18 @@ public class ContentManagerExceptionFilter : BaseExceptionFilter
         switch (exception)
         {
             case ContentManagerNotFoundException ex:
-                SetDataToContext(new NotFoundObjectResult(new ApiExceptionDetail(ex.Message))
+                SetDataToContext(new NotFoundObjectResult(new ApiExceptionDetail(ex.Message)), context);
+                break;
+            case ContentManagerEntityIsExistsException ex:
+                SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(ex.Message))
                 {
-                    StatusCode = StatusCodes.Status404NotFound
+                    StatusCode = StatusCodes.Status406NotAcceptable
+                }, context);
+                break;
+            case ContentManagerFileIsEmptyOrNotProcessingException ex:
+                SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(ex.Message))
+                {
+                    StatusCode = StatusCodes.Status406NotAcceptable
                 }, context);
                 break;
             default:

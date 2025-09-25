@@ -12,9 +12,9 @@ namespace TrafficProcessingApi.ContentManager.Services;
 public class ResourceService(IResourceReadRepository readRepository, IResourceWriteRepository writeRepository,
     IMapper mapper, IContentManagerUnitOfWork contentManagerUnitOfWork) : IResourceService, IContentManagerServicesAnchor
 {
-    public async Task<List<ResourceModel>> GetAll(CancellationToken cancellationToken)
+    public async Task<List<ResourceModel>> GetAll(ResourceFilter filter ,CancellationToken cancellationToken)
     {
-        var resources = await readRepository.GetAllResources(cancellationToken);
+        var resources = await readRepository.GetAllResources(filter, cancellationToken);
         
         return mapper.Map<List<ResourceModel>>(resources);
     }
@@ -37,7 +37,7 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
 
         if (model.FileStream.Length == 0)
         {
-            throw new Exception(); // TODO: сделать норм искл
+            throw new ContentManagerFileIsEmptyOrNotProcessingException();
         }
 
         var resourceEntity = new Resource
