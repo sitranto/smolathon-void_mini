@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/
 import { Badge } from "@/ui/Badge";
 import Button from "@/ui/Button";
 import { MapPin, Clock, GraduationCap, Briefcase } from "lucide-react";
+import Image from "next/image";
 
 export default function VacanciesPage() {
   const vacancies = [
@@ -135,9 +136,10 @@ export default function VacanciesPage() {
               </p>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src="/Vacantion/mainPicture.png"
                 alt="Вакансии ЦОДД"
+                fill
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
             </div>

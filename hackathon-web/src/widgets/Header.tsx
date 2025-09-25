@@ -1,13 +1,24 @@
 "use client";
 
 import { Phone, Mail } from "lucide-react";
-import { PageType } from "@/types/main";
-import {useState} from "react";
-import MenuButton from "@/components/MenuButton";
+import { usePathname } from "next/navigation";
+import MobileNavBar from "@/components/MobileNavBar";
 import Image from "next/image";
+import DesktopNavBar from "@/components/DesctopNavBar";
 
 export function Header() {
-    const [currentPage, setCurrentPage] = useState<PageType>("home");
+    const pathname = usePathname();
+
+    const navItems = [
+        { href: "/", label: "Главная" },
+        { href: "/about", label: "О нас" },
+        { href: "/services", label: "Услуги" },
+        { href: "/projects", label: "Проекты" },
+        { href: "/documents", label: "Документы" },
+        { href: "/statistics", label: "Статистика" },
+        { href: "/news", label: "Новости" },
+        { href: "/vacancy", label: "Вакансии" },
+    ];
 
     return (
         <header className="bg-white shadow-sm">
@@ -45,99 +56,16 @@ export function Header() {
                                 <h1 className="text-lg font-semibold text-gray-900 md:hidden">
                                     ЦОДД
                                 </h1>
-                                <p className="text-sm text-gray-600">
-                                    города Смоленска
-                                </p>
+                                <p className="text-sm text-gray-600">города Смоленска</p>
                             </div>
                         </div>
                     </div>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center space-x-6">
-                        <button
-                            onClick={() => setCurrentPage('home')}
-                            className={`transition-colors ${
-                                currentPage === 'home'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Главная
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('about')}
-                            className={`transition-colors ${
-                                currentPage === 'about'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            О нас
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('services')}
-                            className={`transition-colors ${
-                                currentPage === 'services'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Услуги
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('projects')}
-                            className={`transition-colors ${
-                                currentPage === 'projects'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Проекты
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('documents')}
-                            className={`transition-colors ${
-                                currentPage === 'documents'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Документы
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('statistics')}
-                            className={`transition-colors ${
-                                currentPage === 'statistics'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Статистика
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('news')}
-                            className={`transition-colors ${
-                                currentPage === 'news'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Новости
-                        </button>
-                        <button
-                            onClick={() => setCurrentPage('vacancies')}
-                            className={`transition-colors ${
-                                currentPage === 'vacancies'
-                                    ? 'text-primary font-medium'
-                                    : 'text-gray-700 hover:text-primary'
-                            }`}
-                        >
-                            Вакансии
-                        </button>
-                    </nav>
+                    <DesktopNavBar pathname={pathname} navItems={navItems} />
 
                     {/* Mobile menu button */}
-                    <MenuButton />
+                    <MobileNavBar pathname={pathname} navItems={navItems}/>
                 </div>
             </div>
         </header>
