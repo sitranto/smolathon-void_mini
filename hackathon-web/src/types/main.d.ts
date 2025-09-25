@@ -1,1 +1,0 @@
-export type PageType = 'home' | 'about' | 'statistics' | 'services' | 'news' | 'projects' | 'documents' | 'vacancies';
