@@ -61,10 +61,14 @@ erDiagram
         guid Id PK
         string Name
     }
-    MaterialResource {
+    MaterialPicture {
         guid Id PK
         guid MaterialId FK
-        guid ResourceId FK
+        guid PictureId FK
+    }
+    Picture {
+        guid Id PK
+        string FilePath
     }
     MaterialTag{
         guid Id PK
@@ -89,8 +93,8 @@ erDiagram
     
     Material }|--|| MaterialType : "describes"
     
-    MaterialResource }|--|| Material : "has"
-    MaterialResource }|--|| Resource : ""
+    MaterialPicture }|--|| Material : "has"
+    MaterialPicture }|--|| Picture : ""
     
     MaterialTag }|--|| Material : "has"
     MaterialTag }|--|| Tag : ""
