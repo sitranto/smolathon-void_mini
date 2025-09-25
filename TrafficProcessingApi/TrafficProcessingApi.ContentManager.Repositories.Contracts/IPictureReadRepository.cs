@@ -17,4 +17,13 @@ public interface IPictureReadRepository
     /// </summary>
     public Task<Picture?> GetById(Guid pictureId, CancellationToken cancellationToken);
     
+    /// <summary>
+    /// Получить изображение по названию
+    /// </summary>
+    /// <param name="pictureName"></param>
+    /// <param name="filter"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    public Task<Picture?> GetByName(string pictureName, CancellationToken cancellationToken);
+    
 }

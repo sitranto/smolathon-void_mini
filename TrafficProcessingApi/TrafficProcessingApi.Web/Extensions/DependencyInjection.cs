@@ -21,7 +21,7 @@ public static class DependencyInjection
             {
                 foreach (var profile in profiles)
                 {
-                    cfg.AddProfile(profile); // ✅ Эта перегрузка принимает экземпляр Profile
+                    cfg.AddProfile(profile);
                 }
             });
 
