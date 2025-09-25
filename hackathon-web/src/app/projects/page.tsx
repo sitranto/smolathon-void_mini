@@ -15,7 +15,7 @@ export default function ProjectsPage() {
       budget: "15 млн руб.",
       participants: "Администрация города, подрядчик ООО 'ТехСвет'",
       progress: 65,
-      image: "Projects/projectOne.png"
+      image: "/Projects/projectOne.png"
     },
     {
       id: 2,
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
       budget: "25 млн руб.",
       participants: "ЦОДД Смоленска, НИИ Транспорта",
       progress: 10,
-      image: "Projects/projectTwo.png"
+      image: "/Projects/projectTwo.png"
     },
     {
       id: 3,
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
       budget: "8 млн руб.",
       participants: "ЦОДД, МУП 'Смоленскпассажиртранс'",
       progress: 100,
-      image: "Projects/projectThree.png"
+      image: "/Projects/projectThree.png"
     },
     {
       id: 4,
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
       budget: "12 млн руб.",
       participants: "Администрация, экологические организации",
       progress: 40,
-      image: "Projects/projectFour.png"
+      image: "/Projects/projectFour.png"
     }
   ];
 
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
                 Проекты развития транспортной инфраструктуры
               </h1>
               <p className="text-lg text-gray-600 mb-8">
-                Информация о текущих и планируемых проектах по развитию транспортной инфраструктуры 
+                Информация о текущих и планируемых проектах по развитию транспортной инфраструктуры
                 и оптимизации дорожного движения в городе Смоленске.
               </p>
             </div>
@@ -145,31 +145,31 @@ export default function ProjectsPage() {
                   </Badge>
                 </div>
               </div>
-              
+
               <CardHeader>
                 <CardTitle className="text-xl">{project.title}</CardTitle>
                 <CardDescription className="text-sm">
                   {project.description}
                 </CardDescription>
               </CardHeader>
-              
+
               <CardContent>
                 <div className="space-y-3">
                   <div className="flex items-center text-sm text-gray-600">
                     <Calendar className="w-4 h-4 mr-2" />
                     <span>{project.startDate} - {project.endDate}</span>
                   </div>
-                  
+
                   <div className="flex items-center text-sm text-gray-600">
                     <MapPin className="w-4 h-4 mr-2" />
                     <span>Бюджет: {project.budget}</span>
                   </div>
-                  
+
                   <div className="flex items-start text-sm text-gray-600">
                     <Users className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
                     <span>{project.participants}</span>
                   </div>
-                  
+
                   {/* Progress Bar */}
                   <div className="mt-4">
                     <div className="flex justify-between text-sm mb-2">
@@ -177,7 +177,7 @@ export default function ProjectsPage() {
                       <span className="text-primary">{project.progress}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className="bg-primary h-2 rounded-full transition-all duration-300"
                         style={{ width: `${project.progress}%` }}
                       ></div>

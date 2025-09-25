@@ -116,8 +116,8 @@ export function PartnersSection() {
                                     <Image
                                         src={partner.logo}
                                         alt={`Логотип ${partner.name}`}
-                                        width={800}
-                                        height={600}
+                                        width={600}
+                                        height={400}
                                         className="w-full h-full object-cover"
                                     />
                                 </div>
