@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TrafficProcessingApi.Common.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;

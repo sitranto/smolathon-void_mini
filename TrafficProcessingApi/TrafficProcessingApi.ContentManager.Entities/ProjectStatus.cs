@@ -7,5 +7,8 @@ namespace TrafficProcessingApi.ContentManager.Entities;
 /// </summary>
 public class ProjectStatus : EntityBase
 {
+    /// <summary>
+    /// Название
+    /// </summary>
     public required string Name { get; set; }
 }

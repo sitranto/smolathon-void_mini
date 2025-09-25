@@ -46,4 +46,9 @@ public class Project : EntityBase
     /// Навигационное свойство статуса проекта
     /// </summary>
     public required ProjectStatus ProjectStatus { get; set; }
+
+    /// <summary>
+    /// Идентификатор картинки
+    /// </summary>
+    public Guid PictureId { get; set; }
 }
