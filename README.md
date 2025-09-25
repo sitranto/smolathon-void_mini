@@ -70,6 +70,25 @@ erDiagram
         guid Id PK
         string Name
     }
+    Project {
+        guid Id PK
+        string Name
+        string Description
+        string Executor
+        DateOnly StartDate
+        DateOnly EndDate
+        int Progress
+        guid ProjectStatusId FK
+    }
+    ProjectStatus {
+        guid Id PK
+        string Name
+    }
+    ProjectPicture {
+        guid Id PK
+        guid ProjectId FK
+        guid PictureId FK
+    }
     MaterialTag{
         guid Id PK
         guid MaterialId FK
@@ -95,6 +114,11 @@ erDiagram
     
     MaterialPicture }|--|| Material : "has"
     MaterialPicture }|--|| Picture : ""
+    
+    Project }|--|| ProjectStatus : "describes"
+
+    ProjectPicture }|--|| Project : "has"
+    ProjectPicture }|--|| Picture : ""
     
     MaterialTag }|--|| Material : "has"
     MaterialTag }|--|| Tag : ""
