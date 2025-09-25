@@ -116,8 +116,8 @@ export default function StatisticsPage() {
               </p>
             </div>
             <div className="relative">
-              <Image
-                src="https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzJTIwc3RhdGlzdGljcyUyMGNoYXJ0c3xlbnwxfHx8fDE3NTg4MTE2MDR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              <img
+                src="/Statistic/mainPicture.png"
                 alt="Статистика ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />

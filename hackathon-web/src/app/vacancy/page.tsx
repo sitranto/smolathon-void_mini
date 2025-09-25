@@ -1,8 +1,9 @@
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
 import Button from "@/ui/Button";
-import Image from "next/image";
-import { MapPin, Clock, Users, DollarSign, GraduationCap, Briefcase } from "lucide-react";
+import { MapPin, Clock, GraduationCap, Briefcase } from "lucide-react";
 
 export default function VacanciesPage() {
   const vacancies = [
@@ -134,8 +135,8 @@ export default function VacanciesPage() {
               </p>
             </div>
             <div className="relative">
-              <Image
-                src="https://images.unsplash.com/photo-1758518731694-41ea7fa6a2d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqb2IlMjBoaXJpbmclMjBjYXJlZXIlMjBvZmZpY2V8ZW58MXx8fHwxNzU4ODExNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              <img
+                src="/Vacantion/mainPicture.png"
                 alt="Вакансии ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />

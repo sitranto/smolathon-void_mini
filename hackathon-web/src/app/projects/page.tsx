@@ -15,7 +15,7 @@ export default function ProjectsPage() {
       budget: "15 млн руб.",
       participants: "Администрация города, подрядчик ООО 'ТехСвет'",
       progress: 65,
-      image: "https://images.unsplash.com/photo-1614058427323-4959d1ddfe0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg0Nzd8MHwxfHNlYXJjaHwxfHxyb2FkJTIwY29uc3RydWN0aW9uJTIwcHJvamVjdHxlbnwxfHx8fDE3NTg3MjA2Mjd8MA&ixlib=rb-4.1.0&q=80&w=400"
+      image: "Projects/projectOne.png"
     },
     {
       id: 2,
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
       budget: "25 млн руб.",
       participants: "ЦОДД Смоленска, НИИ Транспорта",
       progress: 10,
-      image: "https://images.unsplash.com/photo-1546440554-353aee3985b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg0Nzd8MHwxfHNlYXJjaHwxfHxzbWFydCUyMHRyYWZmaWMlMjBzeXN0ZW18ZW58MXx8fHwxNzU4NzIwNjM3fDA&ixlib=rb-4.1.0&q=80&w=400"
+      image: "Projects/projectTwo.png"
     },
     {
       id: 3,
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
       budget: "8 млн руб.",
       participants: "ЦОДД, МУП 'Смоленскпассажиртранс'",
       progress: 100,
-      image: "https://images.unsplash.com/photo-1670039765868-a9d357257559?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg0Nzd8MHwxfHNlYXJjaHwxfHxwdWJsaWMlMjB0cmFuc3BvcnQlMjBidXN8ZW58MXx8fHwxNzU4NzA0NzA5fDA&ixlib=rb-4.1.0&q=80&w=400"
+      image: "Projects/projectThree.png"
     },
     {
       id: 4,
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
       budget: "12 млн руб.",
       participants: "Администрация, экологические организации",
       progress: 40,
-      image: "https://images.unsplash.com/photo-1680281700795-d5905cfa4dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg0Nzd8MHwxfHNlYXJjaHwxfHxiaWN5Y2xlJTIwbGFuZSUyMGluZnJhc3RydWN0dXJlfGVufDF8fHx8MTc1ODcyMDY1MXww&ixlib=rb-4.1.0&q=80&w=400"
+      image: "Projects/projectFour.png"
     }
   ];
 
@@ -85,8 +85,8 @@ export default function ProjectsPage() {
               </p>
             </div>
             <div className="relative">
-              <Image
-                src="https://images.unsplash.com/photo-1553760844-46bed5c3143f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cmFmZmljJTIwbWFuYWdlbWVudCUyMHByb2plY3RzJTIwY29uc3RydWN0aW9ufGVufDF8fHx8MTc1ODgxMTU5Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+              <img
+                src="/Projects/mainPicture.png"
                 alt="Проекты ЦОДД"
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
@@ -130,7 +130,7 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <Card key={project.id} className="overflow-hidden">
               <div className="relative h-48">
-                <Image
+                <img
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover"

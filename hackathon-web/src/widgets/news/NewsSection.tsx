@@ -143,7 +143,7 @@ export function NewsSection() {
                 <div className="text-center">
                     <Button type={"button"}>
                         <div className={"flex items-center py-2 px-4"}>
-                            Все новости
+                            Читать новости
                             <ArrowRight className="w-4 h-4 ml-2"/>
                         </div>
                     </Button>
