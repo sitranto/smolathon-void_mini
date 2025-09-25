@@ -1,4 +1,5 @@
 ﻿using TrafficProcessingApi.ContentManager.Entities;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 
@@ -10,11 +11,11 @@ public interface IResourceService
     /// <summary>
     /// Получить данные ресурса по идентификатору
     /// </summary>
-    public Task<Resource?> GetById(Guid id, CancellationToken cancellationToken);
+    public Task<List<ResourceModel>> GetAll(CancellationToken cancellationToken);
     
     /// <summary>
     /// Получить данные ресурса по имени
     /// </summary>
-    public Task<Resource?> GetByName(string name, CancellationToken cancellationToken);
+    public Task<ResourceModel?> GetByName(string name, CancellationToken cancellationToken);
     
 }

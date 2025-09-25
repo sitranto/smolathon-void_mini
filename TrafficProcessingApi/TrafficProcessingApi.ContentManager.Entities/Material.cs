@@ -10,12 +10,12 @@ public class Material : EntityBase
     /// <summary>
     /// Название
     /// </summary>
-    public string Name { get; set; } = string.Empty;
+    public required string Title { get; set; }
     
     /// <summary>
     /// Содержание материала
     /// </summary>
-    public string Content { get; set; } = string.Empty;
+    public required string Content { get; set; }
     
     /// <summary>
     /// Является ли материал активным

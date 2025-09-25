@@ -1,22 +1,24 @@
-﻿using TrafficProcessingApi.ContentManager.Entities;
+﻿using AutoMapper;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using IResourceService = TrafficProcessingApi.ContentManager.Services.Contracts.IResourceService;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
-public class ResourceService(IResourceReadRepository readRepository) : IResourceService
+public class ResourceService(IResourceReadRepository readRepository, IMapper mapper) : IResourceService
 {
-    public async Task<Resource?> GetById(Guid id, CancellationToken cancellationToken)
+    public async Task<List<ResourceModel>> GetAll(CancellationToken cancellationToken)
     {
-        var resource = await readRepository.GetResourceById(id,  cancellationToken)
-                       ?? throw new Exception(); // TODO: Сделать кастомные исключения
-        return resource;
+        var resources = await readRepository.GetAllResources(cancellationToken);
+        
+        return mapper.Map<List<ResourceModel>>(resources);
     }
 
-    public async Task<Resource?> GetByName(string name, CancellationToken cancellationToken)
+    public async Task<ResourceModel?> GetByName(string name, CancellationToken cancellationToken)
     {
         var resource = await readRepository.GetResourceByFileName(name,  cancellationToken)
                        ?? throw new Exception(); // TODO: Сделать кастомные исключения
-        return resource;
+        
+        return mapper.Map<ResourceModel>(resource);
     }
 }

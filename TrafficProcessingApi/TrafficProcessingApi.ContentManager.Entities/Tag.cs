@@ -10,5 +10,5 @@ public class Tag : EntityBase
     /// <summary>
     /// Название
     /// </summary>
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; set; }
 }

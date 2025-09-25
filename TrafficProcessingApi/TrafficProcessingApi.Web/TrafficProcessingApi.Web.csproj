@@ -7,6 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="AutoMapper" Version="15.0.1" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -18,6 +19,8 @@
       <ProjectReference Include="..\TrafficProcessingApi.Auth.Context\TrafficProcessingApi.Auth.Context.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Auth.Services\TrafficProcessingApi.Auth.Services.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Auth.Web\TrafficProcessingApi.Auth.Web.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Context\TrafficProcessingApi.ContentManager.Context.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Web\TrafficProcessingApi.ContentManager.Web.csproj" />
     </ItemGroup>
 
 </Project>

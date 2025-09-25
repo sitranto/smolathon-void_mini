@@ -7,13 +7,9 @@ namespace TrafficProcessingApi.ContentManager.Repositories;
 
 public class ResourceReadRepository(IContentManagerReader reader) : IResourceReadRepository
 {
-    public async Task<Resource?> GetResourceByFileName(string name, CancellationToken cancellationToken)
-    {
-        return await reader.Read<Resource>().SingleOrDefaultAsync(r => r.Name == name, cancellationToken);
-    }
+    Task<Resource?> IResourceReadRepository.GetResourceByFileName(string name, CancellationToken cancellationToken) 
+        => reader.Read<Resource>().SingleOrDefaultAsync(r => r.Name == name, cancellationToken);
 
-    public async Task<Resource?> GetResourceById(Guid id, CancellationToken cancellationToken)
-    {
-        return await reader.Read<Resource>().SingleOrDefaultAsync(r => r.Id == id, cancellationToken);
-    }
+    Task<List<Resource>> IResourceReadRepository.GetAllResources(CancellationToken cancellationToken) 
+        => reader.Read<Resource>().ToListAsync(cancellationToken);
 }

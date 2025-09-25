@@ -4,5 +4,5 @@ using TrafficProcessingApi.ContentManager.Entities.Configuration;
 
 namespace TrafficProcessingApi.ContentManager.Context;
 
-public class ContentManagerContext(DbContextOptions<ContentManagerContext> options)
+public class ContentManagerDbContext(DbContextOptions<ContentManagerDbContext> options)
     : DbContextBase<IContentManagerConfiguration>(options);

@@ -10,12 +10,12 @@ public class Resource : EntityBase
     /// <summary>
     /// Название файла
     /// </summary>
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; set; }
     
     /// <summary>
     /// Описание файла
     /// </summary>
-    public string Description { get; set; } = string.Empty;
+    public required string Description { get; set; }
     
     /// <summary>
     /// Размер файла в байтах
@@ -23,7 +23,7 @@ public class Resource : EntityBase
     public int BytesCount { get; set; }
     
     /// <summary>
-    /// Дата добавляение
+    /// Дата добавления
     /// </summary>
     public DateTime CreatedDate { get; set; }
     

@@ -12,5 +12,8 @@ public class MaterialConfiguration : IContentManagerConfiguration, IEntityTypeCo
     {
         builder.ToTable("Material");
         
+        builder.HasOne(x => x.MaterialType)
+            .WithMany()
+            .HasForeignKey(x => x.MaterialTypeId);
     }
 }
