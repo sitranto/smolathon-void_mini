@@ -7,16 +7,10 @@ import {Input} from "@/ui/Input";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription} from "@/components/Dialog";
 import {
     Calendar,
-    Clock,
-    User,
     ArrowRight,
-    Tag,
-    Eye,
-    Share2,
     Search,
     Filter,
-    Bookmark,
-    X
+    Bookmark
 } from "lucide-react";
 import {useState} from "react";
 import Image from "next/image";
@@ -187,9 +181,11 @@ export default function NewsPage() {
                             </div>
                         </div>
                         <div className="relative">
-                            <img
+                            <Image
                                 src="/News/mainPicture.png"
                                 alt="Новости ЦОДД"
+                                width={800}
+                                height={600}
                                 className="w-full h-96 object-cover rounded-lg shadow-xl"
                             />
                         </div>
@@ -209,9 +205,11 @@ export default function NewsPage() {
                     <Card className="overflow-hidden shadow-2xl border-primary/20">
                         <div className="grid lg:grid-cols-2">
                             <div className="relative h-64 lg:h-auto">
-                                <img
+                                <Image
                                     src={featuredNews.image}
                                     alt={featuredNews.title}
+                                    width={800}
+                                    height={600}
                                     className="w-full h-full object-cover"
                                 />
                                 <div className="absolute top-4 left-4">
@@ -304,9 +302,11 @@ export default function NewsPage() {
                                     <Card key={news.id}
                                           className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
                                         <div className="relative h-48 overflow-hidden">
-                                            <img
+                                            <Image
                                                 src={news.image}
                                                 alt={news.title}
+                                                width={800}
+                                                height={600}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                             />
                                             <div

@@ -3,6 +3,7 @@
 import {Card, CardContent, CardHeader, CardTitle} from "@/ui/Card";
 import Button from "@/ui/Button";
 import {ExternalLink} from "lucide-react";
+import Image from "next/image";
 
 const partners = [
     {
@@ -112,9 +113,11 @@ export function PartnersSection() {
                         <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300">
                             <CardHeader className="pb-4">
                                 <div className="w-full h-24 bg-gray-100 rounded-lg mb-4 overflow-hidden">
-                                    <img
+                                    <Image
                                         src={partner.logo}
                                         alt={`Логотип ${partner.name}`}
+                                        width={800}
+                                        height={600}
                                         className="w-full h-full object-cover"
                                     />
                                 </div>

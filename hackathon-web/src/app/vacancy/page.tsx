@@ -139,7 +139,8 @@ export default function VacanciesPage() {
               <Image
                 src="/Vacantion/mainPicture.png"
                 alt="Вакансии ЦОДД"
-                fill
+                width={800}
+                height={600}
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
             </div>

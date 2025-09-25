@@ -85,9 +85,11 @@ export default function ProjectsPage() {
               </p>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src="/Projects/mainPicture.png"
                 alt="Проекты ЦОДД"
+                width={800}
+                height={600}
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
             </div>
@@ -130,9 +132,11 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <Card key={project.id} className="overflow-hidden">
               <div className="relative h-48">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  width={800}
+                  height={600}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4">

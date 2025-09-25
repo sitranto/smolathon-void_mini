@@ -6,6 +6,7 @@ import {Input} from "@/ui/Input";
 import Button from "@/ui/Button";
 import {FileText, Download, Search, Calendar, Eye} from "lucide-react";
 import {useState} from "react";
+import Image from "next/image";
 
 export default function Page() {
     const [searchTerm, setSearchTerm] = useState("");
@@ -152,9 +153,11 @@ export default function Page() {
                             </p>
                         </div>
                         <div className="relative">
-                            <img
+                            <Image
                                 src="/Documents/mainPicture.png"
                                 alt="Документы ЦОДД"
+                                width={800}
+                                height={600}
                                 className="w-full h-96 object-cover rounded-lg shadow-xl"
                             />
                         </div>

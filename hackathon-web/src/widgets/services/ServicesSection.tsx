@@ -5,7 +5,6 @@ import Button from "@/ui/Button";
 import {
     Car,
     MapPin,
-    Camera,
     FileText,
     ArrowRight
 } from "lucide-react";

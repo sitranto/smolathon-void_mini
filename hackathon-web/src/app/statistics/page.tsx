@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/Tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/Select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import { 
-  TrendingUp, TrendingDown, Download, Camera, AlertTriangle, FileText, Users, Car, Settings, Clock
+  TrendingUp, TrendingDown, Download, Camera, AlertTriangle, FileText, Users
 } from "lucide-react";
 import Image from "next/image";
 
@@ -116,9 +116,11 @@ export default function StatisticsPage() {
               </p>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src="/Statistic/mainPicture.png"
                 alt="Статистика ЦОДД"
+                width={800}
+                height={600}
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
             </div>
