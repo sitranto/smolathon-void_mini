@@ -1,0 +1,81 @@
+services:
+  api:
+    image: prtsiehackhathon/traffic-processing-api
+    build:
+      context: ../
+      dockerfile: Dockerfile
+      network: host
+    ports:
+      - "1337:5000"
+    depends_on:
+      authdb:
+        condition: service_healthy
+      cmsdb:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__AuthDbConnection=Host=authdb;Port=5432;Database=auth;Username=postgres;Password=${POSTGRESPASS}
+      - ConnectionStrings__CmsDbConnection=Host=cmsdb;Port=5432;Database=cms;Username=postgres;Password=${POSTGRESPASS}
+    networks:
+      - app-network
+    restart: on-failure
+
+  migrations:
+    image: traffic_processing_api
+    build:
+      context: ../
+      dockerfile: Dockerfile
+      network: host
+    command: ["--migrate"]
+    depends_on:
+      authdb:
+        condition: service_healthy
+      cmsdb:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__AuthDbConnection=Host=authdb;Port=5432;Database=auth;Username=postgres;Password=${POSTGRESPASS}
+      - ConnectionStrings__CmsDbConnection=Host=cmsdb;Port=5432;Database=cms;Username=postgres;Password=${POSTGRESPASS}
+    networks:
+      - app-network
+    profiles: ["migrate"]
+
+  authdb:
+    image: postgres:latest
+    container_name: authdb_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRESPASS}
+      POSTGRES_DB: auth
+    ports:
+      - "5434:5432"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auth"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  cmsdb:
+    image: postgres:latest
+    container_name: cmsdb_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRESPASS}
+      POSTGRES_DB: cms
+    ports:
+      - "5433:5432"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+networks:
+  app-network:
+    driver: bridge
