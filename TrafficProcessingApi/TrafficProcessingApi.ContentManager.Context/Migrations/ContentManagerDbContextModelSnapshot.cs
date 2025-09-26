@@ -49,7 +49,7 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EmploymentType");
+                    b.ToTable("EmploymentType", (string)null);
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Material", b =>

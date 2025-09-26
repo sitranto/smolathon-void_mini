@@ -29,7 +29,14 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
 
     public async Task Create(VacancyCreateModel vacancyCreate, CancellationToken cancellationToken)
     {
-        ThrowIfCannotChangeProjects();
+        ThrowIfCannotChangeVacancy();
+        
+        _ = await educationReadRepository.GetById(vacancyCreate.EducationId, cancellationToken) 
+            ?? throw new ContentManagerNotFoundException();
+        
+        _ = await employmentTypeReadRepository.GetById(vacancyCreate.EmploymentTypeId, cancellationToken) 
+            ?? throw new ContentManagerNotFoundException();
+        
         var vacancy = mapper.Map<VacancyCreateModel, Vacancy>(vacancyCreate);
         
         vacancyWriteRepository.Add(vacancy);
@@ -39,7 +46,7 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
 
     public async Task Update(VacancyUpdateModel vacancyUpdate, CancellationToken cancellationToken)
     {
-        ThrowIfCannotChangeProjects();
+        ThrowIfCannotChangeVacancy();
         var vacancy = await vacancyReadRepository.GetById(vacancyUpdate.Id, cancellationToken) 
                       ?? throw new ContentManagerNotFoundException();
 
@@ -66,7 +73,7 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
 
     public async Task Delete(Guid id, CancellationToken cancellationToken)
     {
-        ThrowIfCannotChangeProjects();
+        ThrowIfCannotChangeVacancy();
         var vacancy = await vacancyReadRepository.GetById(id, cancellationToken) 
                       ?? throw new ContentManagerNotFoundException();
         
@@ -75,7 +82,7 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
     
-    private void ThrowIfCannotChangeProjects()
+    private void ThrowIfCannotChangeVacancy()
     {
         if (identityProvider.Role != IdentityConstants.EditorRole && identityProvider.Role != IdentityConstants.AdminRole)
         {

@@ -60,6 +60,7 @@ public class VacancyController(IVacancyService vacancyService, IMapper mapper) :
     /// </summary>
     [HttpPost]
     [ApiOk]
+    [ApiNotFound]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
