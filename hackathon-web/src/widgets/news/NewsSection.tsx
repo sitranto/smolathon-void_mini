@@ -5,6 +5,7 @@ import Button from "@/ui/Button";
 import {Badge} from "@/ui/Badge";
 import {Calendar, ArrowRight} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const news = [
     {
@@ -140,13 +141,11 @@ export function NewsSection() {
                     </div>
                 </div>
 
-                <div className="text-center">
-                    <Button type={"button"}>
-                        <div className={"flex items-center py-2 px-4"}>
-                            Читать новости
-                            <ArrowRight className="w-4 h-4 ml-2"/>
-                        </div>
-                    </Button>
+                <div className="text-center mt-8">
+                    <Link href="/news" className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                        Читать новости
+                        <ArrowRight className="w-4 h-4" />
+                    </Link>
                 </div>
             </div>
         </section>

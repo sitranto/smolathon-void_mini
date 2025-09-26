@@ -9,6 +9,7 @@ import {
     ArrowRight
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const services = [
     {
@@ -91,9 +92,9 @@ export function ServicesSection() {
                 </div>
 
                 <div className="text-center mt-12">
-                    <Button type={"button"} onClick={() => {}} className="bg-primary hover:bg-primary/90 py-3 px-5">
+                    <Link href="/services" className="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-5 rounded-md transition-colors">
                         Все услуги
-                    </Button>
+                    </Link>
                 </div>
             </div>
         </section>
