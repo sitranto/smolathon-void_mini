@@ -15,13 +15,13 @@ public class PictureService(
     IIdentityProvider identityProvider,
     IPictureWriteRepository writeRepository) : IPictureService, IContentManagerServicesAnchor
 {
-    private readonly string CurrentDirectory =  Path.Combine(Directory.GetCurrentDirectory(), "Images");
+    private readonly string CurrentDirectory =  Path.Combine("/Images");
     async Task<PictureFileModel> IPictureService.GetPictureById(Guid id, CancellationToken cancellationToken)
     {
         var result = await readRepository.GetById(id, cancellationToken)
                ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(CurrentDirectory, result.Name);
+        var filePath = $"/Images/{result.Name}";
 
         if (!File.Exists(filePath))
         {
@@ -59,12 +59,12 @@ public class PictureService(
         };
         
 
-        if (!Directory.Exists(CurrentDirectory))
+        if (!Directory.Exists("/Images"))
         {
-            Directory.CreateDirectory(CurrentDirectory);
+            Directory.CreateDirectory("/Images");
         }
 
-        var filePath = Path.Combine(CurrentDirectory, model.Name);
+        var filePath = $"/Images/{model.Name}";
 
         await using var stream = new FileStream(filePath, FileMode.Create);
         await model.FileStream.CopyToAsync(stream, cancellationToken);
@@ -84,7 +84,7 @@ public class PictureService(
         var result = await readRepository.GetById(id, cancellationToken)
                      ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(CurrentDirectory, result.Name);
+        var filePath = $"/Images/{result.Name}";
         if (!File.Exists(filePath))
         {
             throw new ContentManagerNotFoundException();
