@@ -1,10 +1,11 @@
 "use client";
 
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Card";
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import Button from "@/ui/Button";
-import {Badge} from "@/ui/Badge";
-import {Input} from "@/ui/Input";
-import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription} from "@/components/Dialog";
+import { Badge } from "@/ui/Badge";
+import { Input } from "@/ui/Input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/Dialog";
 import {
     Calendar,
     ArrowRight,
@@ -12,7 +13,6 @@ import {
     Filter,
     Bookmark
 } from "lucide-react";
-import {useState} from "react";
 import Image from "next/image";
 
 const featuredNews = {
@@ -120,14 +120,14 @@ const newsItems = [
 ];
 
 const categories = [
-    {name: "Все новости", count: 26},
-    {name: "Технологии", count: 8},
-    {name: "Инфраструктура", count: 6},
-    {name: "Изменения", count: 4},
-    {name: "Статистика", count: 3},
-    {name: "Модернизация", count: 2},
-    {name: "Экология", count: 1},
-    {name: "Статьи", count: 2}
+    { name: "Все новости", count: 26 },
+    { name: "Технологии", count: 8 },
+    { name: "Инфраструктура", count: 6 },
+    { name: "Изменения", count: 4 },
+    { name: "Статистика", count: 3 },
+    { name: "Модернизация", count: 2 },
+    { name: "Экология", count: 1 },
+    { name: "Статьи", count: 2 }
 ];
 
 export default function NewsPage() {
@@ -135,6 +135,8 @@ export default function NewsPage() {
     const [selectedCategory, setSelectedCategory] = useState("Все новости");
     const [selectedNews, setSelectedNews] = useState<typeof featuredNews | typeof newsItems[0] | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const newsPerPage = 6;
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
@@ -145,12 +147,40 @@ export default function NewsPage() {
         });
     };
 
-    const filteredNews = newsItems.filter(news => {
+    // Фильтрация новостей
+    const allFilteredNews = newsItems.filter(news => {
         const matchesSearch = news.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
             news.description.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesCategory = selectedCategory === "Все новости" || news.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
+
+    // Расчет общего числа страниц
+    const totalPages = Math.ceil(allFilteredNews.length / newsPerPage);
+
+    // Получение новостей для текущей страницы
+    const paginatedNews = allFilteredNews.slice(
+        (currentPage - 1) * newsPerPage,
+        currentPage * newsPerPage
+    );
+
+    function goUp() {
+        const newsList = document.getElementById('news-list');
+        if (newsList) {
+            // Вариант 1: плавная прокрутка к началу блока
+            newsList.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+    }
+
+    // Сброс на 1-ю страницу при изменении фильтра
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, selectedCategory]);
+
+    // Прокрутка к началу списка новостей при изменении фильтра или страницы
+    useEffect(() => {
+        goUp()
+    }, [searchTerm, selectedCategory, currentPage]);
 
     const handleReadNews = (news: typeof newsItems[0] | typeof featuredNews) => {
         setSelectedNews(news);
@@ -286,7 +316,7 @@ export default function NewsPage() {
                         </div>
 
                         {/* News List */}
-                        <div className="lg:col-span-3">
+                        <div className="lg:col-span-3" id="news-list">
                             <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
                                 <h2 className="text-2xl font-bold text-gray-900">Все новости</h2>
                                 <div className="relative w-full md:w-64">
@@ -302,10 +332,12 @@ export default function NewsPage() {
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-8">
-                                {filteredNews.map((news) => (
-                                    <Card key={news.id}
-                                          className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
-                                        <div className="relative h-48 overflow-hidden">
+                                {paginatedNews.map((news) => (
+                                    <Card
+                                        key={news.id}
+                                        className="group hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-[420px]"
+                                    >
+                                        <div className="relative h-58 overflow-hidden">
                                             <Image
                                                 src={news.image}
                                                 alt={news.title}
@@ -313,39 +345,35 @@ export default function NewsPage() {
                                                 height={600}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                             />
-                                            <div
-                                                className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"/>
+                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300" />
                                             <div className="absolute top-4 left-4">
-                                                <Badge className="bg-white/90 text-gray-900">
-                                                    {news.category}
-                                                </Badge>
+                                                <Badge className="bg-white/90 text-gray-900">{news.category}</Badge>
                                             </div>
                                         </div>
 
-                                        <CardHeader>
+                                        <CardHeader className="p-4 flex-1">
                                             <div className="flex items-center space-x-2 mb-2 text-sm text-gray-600">
-                                                <Calendar className="w-4 h-4"/>
+                                                <Calendar className="w-4 h-4" />
                                                 <span>{formatDate(news.date)}</span>
                                             </div>
-                                            <CardTitle
-                                                className="group-hover:text-primary transition-colors line-clamp-2">
+                                            <CardTitle className="group-hover:text-primary transition-colors line-clamp-2 h-12">
                                                 {news.title}
                                             </CardTitle>
-                                            <CardDescription className="line-clamp-3">
+                                            <CardDescription className="line-clamp-3 mt-2 h-16">
                                                 {news.description}
                                             </CardDescription>
                                         </CardHeader>
 
-                                        <CardContent className="pt-0">
+                                        <CardContent className="p-4 pt-0">
                                             <div className="flex justify-end">
                                                 <Button
                                                     type="button"
-                                                    className="bg-primary hover:bg-primary-foreground text-white px-1.5 py-1"
+                                                    className="bg-white group-hover:!text-primary !text-black px-1.5 py-1 hover:bg-gray-200"
                                                     onClick={() => handleReadNews(news)}
                                                 >
                                                     <div className={"flex items-center space-x-2"}>
                                                         Читать
-                                                        <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"/>
+                                                        <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                                                     </div>
                                                 </Button>
                                             </div>
@@ -354,7 +382,7 @@ export default function NewsPage() {
                                 ))}
                             </div>
 
-                            {filteredNews.length === 0 && (
+                            {allFilteredNews.length === 0 && (
                                 <div className="text-center py-12">
                                     <Search className="w-16 h-16 text-gray-300 mx-auto mb-4"/>
                                     <h3 className="text-lg mb-2 text-gray-900">Новости не найдены</h3>
@@ -365,16 +393,47 @@ export default function NewsPage() {
                             )}
 
                             {/* Pagination */}
-                            {filteredNews.length > 0 && (
+                            {allFilteredNews.length > 0 && (
                                 <div className="flex justify-center mt-12">
                                     <div className="flex items-center space-x-2">
-                                        <Button type="button" className={"py-1 px-1.5"}>
+                                        <Button
+                                            type="button"
+                                            className={`py-2 px-3.5 !bg-white !border-1 !border-border !text-black ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            onClick={() => {
+                                                setCurrentPage(prev => Math.max(prev - 1, 1))
+                                                goUp()
+                                            }}
+                                            disabled={currentPage === 1}
+                                        >
                                             Предыдущая
                                         </Button>
-                                        <Button type="button" className="bg-primary py-1 px-1.5">1</Button>
-                                        <Button type="button" className={"py-1 px-1.5"}>2</Button>
-                                        <Button type="button" className={"py-1 px-1.5"}>3</Button>
-                                        <Button type="button" className={"py-1 px-1.5"}>
+
+                                        {[...Array(totalPages)].map((_, i) => {
+                                            const pageNum = i + 1;
+                                            return (
+                                                <Button
+                                                    key={pageNum}
+                                                    type="button"
+                                                    className={`py-2 px-4  ${currentPage === pageNum ? '!bg-primary !text-white' : '!border-1 !border-border !bg-white !text-black'}`}
+                                                    onClick={() => {
+                                                        setCurrentPage(pageNum)
+                                                        goUp()
+                                                    }}
+                                                >
+                                                    {pageNum}
+                                                </Button>
+                                            );
+                                        })}
+
+                                        <Button
+                                            type="button"
+                                            className={`py-2 px-3.5 !bg-white !border-1 !border-border !text-black ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            onClick={() => {
+                                                setCurrentPage(prev => Math.min(prev + 1, totalPages))
+                                                goUp()
+                                            }}
+                                            disabled={currentPage === totalPages}
+                                        >
                                             Следующая
                                         </Button>
                                     </div>
@@ -400,9 +459,9 @@ export default function NewsPage() {
                                 <input
                                     type="email"
                                     placeholder="Ваш email"
-                                    className="flex-1 px-4 py-3 rounded-lg text-gray-900"
+                                    className="flex-1 px-4 py-3 rounded-lg text-gray-900 !border-2 border-white"
                                 />
-                                <Button type="button">
+                                <Button type="button" className={"!bg-white !text-black text-md px-4"}>
                                     Подписаться
                                 </Button>
                             </div>

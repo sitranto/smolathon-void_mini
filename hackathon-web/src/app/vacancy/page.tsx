@@ -180,9 +180,6 @@ export default function VacanciesPage() {
                   <div className="flex-1">
                     <CardTitle className="text-xl mb-2">
                       {vacancy.title}
-                      {vacancy.isNew && (
-                        <Badge className="ml-2 bg-green-100 text-green-800">Новая</Badge>
-                      )}
                     </CardTitle>
                     <CardDescription>{vacancy.department}</CardDescription>
                   </div>
@@ -250,8 +247,8 @@ export default function VacanciesPage() {
                   </div>
                 </div>
                 
-                <div className="flex gap-4 mt-6 pt-4 border-t">
-                  <Button type="button" className="flex-1 sm:flex-none py-1 px-1.5"
+                <div className="flex gap-4 mt-6 pt-4 border-t border-border">
+                  <Button type="button" className="flex-1 sm:flex-none py-2 px-4 text-sm font-medium text-black duration-200 hover:bg-primary/90"
                   onClick={() => { window.open(`${vacancy.link}`, '_blank', 'noopener,noreferrer'); }}>
                     Откликнуться на вакансию
                   </Button>

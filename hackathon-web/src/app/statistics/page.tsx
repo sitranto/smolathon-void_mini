@@ -159,28 +159,28 @@ export default function StatisticsPage() {
             <div className="container mx-auto px-4 py-8">
 
                 <Tabs defaultValue="violations" className="space-y-6">
-                    <TabsList className="flex w-full bg-gray-300 rounded-md p-1">
+                    <TabsList className="flex w-full bg-gray-300 rounded-full p-1">
                         <TabsTrigger
                             value="violations"
-                            className="flex-1 py-2 px-4 text-sm font-medium text-gray-700 rounded-md transition-colors duration-200 data-[state=active]:bg-white data-[state=active]:text-black"
+                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
                         >
                             Нарушения ПДД
                         </TabsTrigger>
                         <TabsTrigger
                             value="accidents"
-                            className="flex-1 py-2 px-4 text-sm font-medium text-gray-700 rounded-md transition-colors duration-200 data-[state=active]:bg-white data-[state=active]:text-black"
+                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
                         >
                             ДТП
                         </TabsTrigger>
                         <TabsTrigger
                             value="equipment"
-                            className="flex-1 py-2 px-4 text-sm font-medium text-gray-700 rounded-md transition-colors duration-200 data-[state=active]:bg-white data-[state=active]:text-black"
+                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
                         >
                             Оборудование
                         </TabsTrigger>
                         <TabsTrigger
                             value="evacuation"
-                            className="flex-1 py-2 px-4 text-sm font-medium text-gray-700 rounded-md transition-colors duration-200 data-[state=active]:bg-white data-[state=active]:text-black"
+                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
                         >
                             Эвакуация
                         </TabsTrigger>
@@ -202,13 +202,13 @@ export default function StatisticsPage() {
                                                 <SelectItem value="2025">2025 год</SelectItem>
                                             </SelectContent>
                                         </Select>
-                                        <Button type="button"
+                                        {/*<Button type="button"
                                                 className={"py-1 px-1.5 bg-white border border-border !text-black hover:!bg-gray-200"}>
                                             <div className="flex items-center space-x-4">
                                                 <Download className="w-4 h-4 mr-2"/>
                                                 Экспорт
                                             </div>
-                                        </Button>
+                                        </Button>*/}
                                     </div>
                                 </CardTitle>
                             </CardHeader>
@@ -241,7 +241,7 @@ export default function StatisticsPage() {
                                         }*/
                                     ].map((stat, index) => (
                                         <Card key={index}>
-                                            <CardContent className="p-4">
+                                            <CardContent className="p-4 border-border">
                                                 <div className="flex items-center space-x-2 mb-2">
                                                     <stat.icon className="w-4 h-4 text-primary"/>
                                                     <span className="text-sm text-gray-600">{stat.title}</span>
@@ -306,19 +306,19 @@ export default function StatisticsPage() {
                                     <CardHeader>
                                         <CardTitle className="flex items-center justify-between">
                                             <span>Сводная таблица по периодам</span>
-                                            <Button type="button"
+                                            {/*<Button type="button"
                                                     className={"py-1 px-1.5 bg-white border border-border !text-black hover:!bg-gray-200"}>
                                                 <div className={"items-center flex items-center space-x-4"}>
                                                     <Download className="w-4 h-4 mr-2"/>
                                                     Экспорт
                                                 </div>
-                                            </Button>
+                                            </Button>*/}
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent>
                                         <Table>
                                             <TableHeader>
-                                                <TableRow>
+                                                <TableRow className={"border-border "}>
                                                     <TableHead className={"text-black font-bold"}>Период</TableHead>
                                                     <TableHead className={"text-black font-bold"}>Зафиксировано
                                                         нарушений</TableHead>
@@ -348,7 +348,7 @@ export default function StatisticsPage() {
                                                         }
                                                     ].map((row, index) => (
                                                         <TableRow key={index}
-                                                                  className={index === 2 ? 'bg-gray-50' : ''}>
+                                                                  className={`border-border ${index === 2 ? 'bg-gray-50' : ''}`}>
                                                             <TableCell
                                                                 className={index === 2 ? 'font-medium' : ''}>{row.period}</TableCell>
                                                             <TableCell>{typeof row.violations === 'number' ? row.violations.toLocaleString() : row.violations}</TableCell>
@@ -458,7 +458,7 @@ export default function StatisticsPage() {
                                     <span>Реестр светофоров и камер</span>
                                     <div className="flex items-center space-x-4">
                                         <Select value={equipmentFilter} onValueChange={setEquipmentFilter}>
-                                            <SelectTrigger className="w-40">
+                                            <SelectTrigger className="w-35">
                                                 <SelectValue placeholder="Тип оборудования"/>
                                             </SelectTrigger>
                                             <SelectContent>
@@ -469,7 +469,7 @@ export default function StatisticsPage() {
                                         </Select>
 
                                         <Select value={yearFilter} onValueChange={setYearFilter}>
-                                            <SelectTrigger className="w-32">
+                                            <SelectTrigger className="w-28">
                                                 <SelectValue placeholder="Год установки"/>
                                             </SelectTrigger>
                                             <SelectContent>
@@ -486,21 +486,21 @@ export default function StatisticsPage() {
                                 </CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <div className="rounded-md border">
+                                <div className="rounded-md border !border-border">
                                     <Table>
                                         <TableHeader>
-                                            <TableRow>
-                                                <TableHead>№</TableHead>
-                                                <TableHead>Тип оборудования</TableHead>
-                                                <TableHead>Адрес</TableHead>
-                                                <TableHead>Год установки</TableHead>
-                                                <TableHead>Район</TableHead>
-                                                <TableHead>Статус</TableHead>
+                                            <TableRow className={"border-border "}>
+                                                <TableHead className={"!text-black !font-bold"}>№</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Тип оборудования</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Адрес</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Год установки</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Район</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Статус</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {filteredEquipment.map((item) => (
-                                                <TableRow key={item.id}>
+                                                <TableRow key={item.id} className={"border-border "}>
                                                     <TableCell>{item.id}</TableCell>
                                                     <TableCell>{item.type}</TableCell>
                                                     <TableCell>{item.address}</TableCell>
@@ -565,33 +565,33 @@ export default function StatisticsPage() {
                                     <CardHeader>
                                         <CardTitle className="flex items-center justify-between">
                                             <span>Сравнительная таблица по периодам</span>
-                                            <Button type="button"
+                                            {/*<Button type="button"
                                                     className={"py-1 px-1.5 bg-white border border-border !text-black hover:!bg-gray-200"}>
                                                 <div className="flex items-center justify-between">
                                                     <Download className="w-4 h-4 mr-2"/>
                                                     Экспорт
                                                 </div>
-                                            </Button>
+                                            </Button>*/}
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent>
                                         <Table>
                                             <TableHeader>
-                                                <TableRow>
-                                                    <TableHead>Период</TableHead>
-                                                    <TableHead>Количество вызовов</TableHead>
-                                                    <TableHead>Количество эвакуаций</TableHead>
-                                                    <TableHead>Сумма поступлений</TableHead>
+                                                <TableRow className={"border-border "}>
+                                                    <TableHead className={"font-bold text-black"}>Период</TableHead>
+                                                    <TableHead className={"font-bold text-black"}>Количество вызовов</TableHead>
+                                                    <TableHead className={"font-bold text-black"}>Количество эвакуаций</TableHead>
+                                                    <TableHead className={"font-bold text-black"}>Сумма поступлений</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
-                                                <TableRow>
+                                                <TableRow className={"border-border "}>
                                                     <TableCell>2024 (с 01.01.2024 по 31.07.2024)</TableCell>
                                                     <TableCell>{evacuationData2024.calls.toLocaleString()}</TableCell>
                                                     <TableCell>{evacuationData2024.evacuations.toLocaleString()}</TableCell>
                                                     <TableCell>{evacuationData2024.revenue.toLocaleString()}</TableCell>
                                                 </TableRow>
-                                                <TableRow>
+                                                <TableRow className={"border-border "}>
                                                     <TableCell>2025 (с 01.01.2025 по 31.07.2025)</TableCell>
                                                     <TableCell>{evacuationData2025.calls.toLocaleString()}</TableCell>
                                                     <TableCell>{evacuationData2025.evacuations.toLocaleString()}</TableCell>
