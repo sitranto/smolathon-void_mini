@@ -17,7 +17,7 @@ services:
     restart: on-failure
 
   migrations:
-    image: traffic_processing_api
+    image: prtsiehackhathon/traffic-processing-api
     command: ["--migrate"]
     depends_on:
       authdb:
