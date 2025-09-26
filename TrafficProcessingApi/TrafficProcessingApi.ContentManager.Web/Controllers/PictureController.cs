@@ -34,6 +34,21 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     }
 
     /// <summary>
+    /// Удалить изображение по идентификатору
+    /// </summary>
+    [HttpDelete("{id:guid}")]
+    [ApiOk]
+    [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        await pictureService.Delete(id, cancellationToken);
+        return Ok();
+    }
+    
+    /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
     [HttpGet("{id:guid}")]

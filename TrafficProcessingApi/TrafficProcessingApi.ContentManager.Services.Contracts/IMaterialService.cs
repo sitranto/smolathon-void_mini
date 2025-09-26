@@ -36,9 +36,6 @@ public interface IMaterialService
     /// <summary>
     /// Удалить новость по идентификатору
     /// </summary>
-    /// <param name="id"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
     public Task Delete(Guid id, CancellationToken cancellationToken);
     
     /// <summary>

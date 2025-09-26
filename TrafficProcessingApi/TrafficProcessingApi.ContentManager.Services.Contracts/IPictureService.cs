@@ -22,4 +22,9 @@ public interface IPictureService
     /// Получить все модели изображений
     /// </summary>
     public Task<ICollection<Picture>> GetPicturAll(CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Удалить изображение по идентификатору
+    /// </summary>
+    public Task Delete(Guid id, CancellationToken cancellationToken);
 }

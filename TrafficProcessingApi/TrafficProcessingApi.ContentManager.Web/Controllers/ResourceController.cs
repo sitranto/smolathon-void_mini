@@ -39,17 +39,29 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     }
 
     /// <summary>
+    /// Удалить ресурс по идентификатору
+    /// </summary>
+    [HttpDelete("{id:guid}")]
+    [ApiNotAcceptable]
+    [ApiOk]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
+    public async Task<IActionResult> Remove(Guid id, CancellationToken cancellationToken)
+    {
+        CheckRole();
+        await resourceService.DeleteById(id, cancellationToken);
+        return Ok();
+    }
+    
+    /// <summary>
     /// Получить данные ресурса по его названию
     /// </summary>
     [HttpGet]
     [ApiOk(typeof(ResourceModel))]
     [ApiNotFound]
-    [ApiForbidden]
-    [ApiUnauthorized]
-    [Authorize]
     public async Task<IActionResult> GetResourceByName([FromQuery] string name, CancellationToken cancellationToken)
     {
-        CheckRole();
         var fileModel = await resourceService.GetByName(name, cancellationToken);
 
         return Ok(fileModel);
@@ -60,12 +72,8 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// </summary>
     [HttpGet("all")]
     [ApiOk(typeof(List<ResourceModel>))]
-    [ApiForbidden]
-    [ApiUnauthorized]
-    [Authorize]
     public async Task<IActionResult> GetResourceAll([FromQuery] ResourceFilter filter ,CancellationToken cancellationToken)
     {
-        CheckRole();
         var fileModel = await resourceService.GetAll(filter, cancellationToken);
 
         return Ok(fileModel);
@@ -77,12 +85,8 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     [HttpGet("file")]
     [ApiOk]
     [ApiNotFound]
-    [ApiForbidden]
-    [ApiUnauthorized]
-    [Authorize]
     public async Task<IActionResult> GetFileByName([FromQuery] string name, CancellationToken cancellationToken)
     {
-        CheckRole();
         var fileModel = await resourceService.GetStreamByFileName(name, cancellationToken);
         
         return File(fileModel.FileStream, fileModel.MimeType, fileModel.FileName );
@@ -90,7 +94,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     
     private void CheckRole()
     {
-        if (identityProvider.Role != IdentityConstants.AdminRole)
+        if (identityProvider.Role != IdentityConstants.AdminRole && identityProvider.Role != IdentityConstants.EditorRole)
         {
             throw new ContentManagerAccessException();
         }

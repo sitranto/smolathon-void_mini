@@ -16,4 +16,9 @@ public interface IResourceReadRepository
     /// Получить все ресурсы
     /// </summary>
     Task<List<Resource>> GetAllResources(ResourceFilter filter ,CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Получить ресурс по идентификатору
+    /// </summary>
+    Task<Resource?> GetResourceById(Guid id, CancellationToken cancellationToken);
 }

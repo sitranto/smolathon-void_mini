@@ -28,4 +28,9 @@ public interface IResourceService
     /// </summary>
     public Task<ResourceFileModel> GetStreamByFileName(string name, CancellationToken cancellationToken);
     
+    /// <summary>
+    /// Удалить ресурс по идентификатору
+    /// </summary>
+    public Task DeleteById(Guid id, CancellationToken cancellationToken);
+    
 }
