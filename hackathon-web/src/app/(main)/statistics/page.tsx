@@ -3,12 +3,11 @@
 import {useState, useMemo} from 'react';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Card";
 import {Badge} from "@/ui/Badge";
-import Button from "@/ui/Button";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/Tabs";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/Select";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/Table";
 import {
-    TrendingUp, TrendingDown, Download, Camera, AlertTriangle, FileText, Users
+     Camera, AlertTriangle, FileText, Users
 } from "lucide-react";
 import Image from "next/image";
 

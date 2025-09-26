@@ -189,8 +189,8 @@ export default function ServicesPage() {
                                 src="/Services/main.png"
                                 alt="Услуги ЦОДД"
                                 className="w-full h-96 object-cover rounded-lg shadow-xl"
-                                width={200}
-                                height={200}
+                                width={600}
+                                height={400}
                             />
                         </div>
                     </div>
@@ -216,8 +216,8 @@ export default function ServicesPage() {
                                                 src={service.image}
                                                 alt={service.title}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                                width={200}
-                                                height={200}
+                                                width={600}
+                                                height={400}
                                             />
                                             <div
                                                 className="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300"/>

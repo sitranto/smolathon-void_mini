@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import {useState, useEffect, useRef} from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import Button from "@/ui/Button";
 import { Badge } from "@/ui/Badge";
@@ -172,14 +172,20 @@ export default function NewsPage() {
         }
     }
 
-    // Сброс на 1-ю страницу при изменении фильтра
+    const hasMounted = useRef(false);
+
+// Сброс на 1-ю страницу при изменении фильтра
     useEffect(() => {
         setCurrentPage(1);
     }, [searchTerm, selectedCategory]);
 
-    // Прокрутка к началу списка новостей при изменении фильтра или страницы
+// Прокрутка к началу списка новостей ПОСЛЕ первой загрузки
     useEffect(() => {
-        goUp()
+        if (hasMounted.current) {
+            goUp();
+        } else {
+            hasMounted.current = true;
+        }
     }, [searchTerm, selectedCategory, currentPage]);
 
     const handleReadNews = (news: typeof newsItems[0] | typeof featuredNews) => {

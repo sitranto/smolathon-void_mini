@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import React from "react";
 import {Header} from "@/widgets/Header";
 import Footer from "@/widgets/Footer";
@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description: "Центр организации дорожного движения города Смоленска",
 };
 
-export default function RootLayout({
+export default function EditLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body>
         <Header />
         <main className="bg-white">
