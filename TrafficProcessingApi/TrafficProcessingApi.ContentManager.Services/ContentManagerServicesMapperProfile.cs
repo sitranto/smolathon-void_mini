@@ -12,5 +12,8 @@ public class ContentManagerServicesMapperProfile : Profile
         CreateMap<TextContent, TextContentModel>(MemberList.Destination)
             .ForMember(x => x.Name, opt => opt.MapFrom(x => x.Id))
             .ReverseMap();
+        CreateMap<ProjectCreateModel, Project>(MemberList.Source);
+        CreateMap<Project, ProjectModel>(MemberList.Destination);
+        CreateMap<ProjectStatus, ProjectStatusModel>(MemberList.Destination);
     }
 }
