@@ -9,7 +9,7 @@ namespace TrafficProcessingApi.ContentManager.Repositories.Projects;
 /// <inheritdoc cref="IProjectReadRepository" />
 public class ProjectReadRepository(IContentManagerReader reader) : IProjectReadRepository, IContentManagerRepositoriesAnchor
 {
-    public Task<List<ProjectDbModel>> GetAllProjects(CancellationToken cancellationToken)
+    Task<List<ProjectDbModel>> IProjectReadRepository.GetAllProjects(CancellationToken cancellationToken)
         => reader.Read<Project>()
             .Select(x => new ProjectDbModel
             {
@@ -20,9 +20,16 @@ public class ProjectReadRepository(IContentManagerReader reader) : IProjectReadR
                 EndDate = x.EndDate,
                 Id = x.Id,
                 Progress = x.Progress,
-                StartDate = x.StartDate
+                StartDate = x.StartDate,
+                PictureId = x.PictureId
             }).ToListAsync(cancellationToken);
 
-    public Task<Project?> GetProjectById(Guid id, CancellationToken cancellationToken) 
+    Task<Project?> IProjectReadRepository.GetProjectById(Guid id, CancellationToken cancellationToken) 
         => reader.Read<Project>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+    Task<bool> IProjectReadRepository.AnyWithStatusId(Guid id, CancellationToken cancellationToken) 
+        => reader.Read<Project>().AnyAsync(x => x.ProjectStatusId == id, cancellationToken);
+
+    Task<Project?> IProjectReadRepository.GetProjectByName(string name, CancellationToken cancellationToken)
+        => reader.Read<Project>().SingleOrDefaultAsync(x => x.Name == name, cancellationToken);
 }

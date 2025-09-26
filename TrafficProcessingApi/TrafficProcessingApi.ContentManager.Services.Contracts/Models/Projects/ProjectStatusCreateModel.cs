@@ -1,4 +1,4 @@
-namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 
 /// <summary>
 /// Модель создания статуса для проекта

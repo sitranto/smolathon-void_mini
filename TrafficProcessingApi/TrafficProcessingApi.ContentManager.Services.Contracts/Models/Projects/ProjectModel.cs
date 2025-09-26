@@ -1,5 +1,8 @@
-namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 
+/// <summary>
+/// Модель проекта для сервисов
+/// </summary>
 public class ProjectModel
 {
     /// <summary>
@@ -38,7 +41,12 @@ public class ProjectModel
     public int Progress { get; set; }
 
     /// <summary>
-    /// Навигационное свойство статуса проекта
+    /// Идентификатор картинки
+    /// </summary>
+    public Guid PictureId { get; set; }
+
+    /// <summary>
+    /// Статус проекта
     /// </summary>
     public required ProjectStatusModel ProjectStatus { get; set; }
 }

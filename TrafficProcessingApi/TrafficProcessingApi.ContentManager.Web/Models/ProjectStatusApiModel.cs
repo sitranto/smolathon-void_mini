@@ -1,9 +1,9 @@
-namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+namespace TrafficProcessingApi.ContentManager.Web.Models;
 
 /// <summary>
-/// DTO-модель статуса проекта для сервисов
+/// API-модель статуса проекта
 /// </summary>
-public class ProjectStatusModel
+public class ProjectStatusApiModel
 {
     /// <summary>
     /// Идентификатор

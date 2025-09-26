@@ -135,6 +135,65 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.ToTable("Picture", (string)null);
                 });
 
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Project", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Executor")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("PictureId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Progress")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("ProjectStatusId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name");
+
+                    b.HasIndex("PictureId");
+
+                    b.HasIndex("ProjectStatusId");
+
+                    b.ToTable("Project", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.ProjectStatus", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProjectStatus", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Resource", b =>
                 {
                     b.Property<Guid>("Id")
@@ -243,6 +302,23 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.Navigation("Material");
 
                     b.Navigation("Tag");
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Project", b =>
+                {
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Picture", null)
+                        .WithMany()
+                        .HasForeignKey("PictureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.ProjectStatus", "ProjectStatus")
+                        .WithMany()
+                        .HasForeignKey("ProjectStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProjectStatus");
                 });
 #pragma warning restore 612, 618
         }

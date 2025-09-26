@@ -8,7 +8,7 @@ namespace TrafficProcessingApi.Common.Context;
 /// <summary>
 /// Базовый класс контекста для доступа к базам данных
 /// </summary>
-public abstract class DbContextBase<TConfigurationsAnchor> : DbContext, IReader, IWriter, IUnitOfWork
+public abstract class DbContextBase<TConfigurationsAnchor> : DbContextBase, IReader, IWriter, IUnitOfWork
 {
     public DbContextBase(DbContextOptions options)
         : base(options)

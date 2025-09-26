@@ -37,12 +37,8 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// Получить изображение по идентификатору
     /// </summary>
     [HttpGet("{id:guid}")]
-    [ApiNotAcceptable]
     [ApiOk]
-    [ApiForbidden]
     [ApiNotFound]
-    [ApiUnauthorized]
-    [Authorize]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
     {
         var model = await pictureService.GetPictureStreamById(id, cancellationToken);
@@ -53,11 +49,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// Получить все модели изображений
     /// </summary>
     [HttpGet]
-    [ApiNotAcceptable]
     [ApiOk(typeof(Picture))]
-    [ApiForbidden]
-    [ApiUnauthorized]
-    [Authorize]
     public async Task<IActionResult> GetAllPictures(CancellationToken cancellationToken)
     {
         var pictures = await pictureService.GetPicturAll(cancellationToken);

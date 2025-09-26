@@ -13,4 +13,9 @@ public interface IProjectStatusReadRepository
     /// Получить картинку по идентификатору
     /// </summary>
     Task<ProjectStatus?> GetById(Guid id, CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Получить статус по названию
+    /// </summary>
+    Task<ProjectStatus?> GetByName(string name, CancellationToken cancellationToken);
 }
