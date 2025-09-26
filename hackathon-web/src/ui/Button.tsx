@@ -1,3 +1,5 @@
+"use client";
+
 interface ButtonProps {
     children: string | React.ReactNode;
     type: "submit" | "reset" | "button";

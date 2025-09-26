@@ -3,6 +3,7 @@
 import {Card, CardContent, CardHeader, CardTitle} from "@/ui/Card";
 import Button from "@/ui/Button";
 import {ExternalLink} from "lucide-react";
+import Image from "next/image";
 
 const partners = [
     {
@@ -22,36 +23,12 @@ const partners = [
         category: "Муниципальные органы"
     },
     {
-        id: 3,
-        name: "УГИБДД УМВД России по Смоленской области",
-        description: "Управление Государственной инспекции безопасности дорожного движения",
-        website: "#",
-        logo: "https://images.unsplash.com/photo-1591341405209-5b59c0fa6bfb?w=200&h=100&fit=crop&crop=center",
-        category: "Правоохранительные органы"
-    },
-    {
         id: 4,
         name: "ГУ ЦОДД г. Москвы",
         description: "Государственное учреждение «Центр организации дорожного движения Правительства Москвы»",
         website: "https://moscow.center",
         logo: "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?w=200&h=100&fit=crop&crop=center",
         category: "Профильные организации"
-    },
-    {
-        id: 5,
-        name: "НИИ Транспорта и дорожного хозяйства",
-        description: "Научно-исследовательский институт по вопросам транспортной инфраструктуры",
-        website: "#",
-        logo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=100&fit=crop&crop=center",
-        category: "Научные организации"
-    },
-    {
-        id: 6,
-        name: "МУП «Смоленскпассажиртранс»",
-        description: "Муниципальное унитарное предприятие общественного транспорта",
-        website: "#",
-        logo: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=200&h=100&fit=crop&crop=center",
-        category: "Транспортные предприятия"
     }
 ];
 
@@ -112,9 +89,11 @@ export function PartnersSection() {
                         <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300">
                             <CardHeader className="pb-4">
                                 <div className="w-full h-24 bg-gray-100 rounded-lg mb-4 overflow-hidden">
-                                    <img
+                                    <Image
                                         src={partner.logo}
                                         alt={`Логотип ${partner.name}`}
+                                        width={600}
+                                        height={400}
                                         className="w-full h-full object-cover"
                                     />
                                 </div>
@@ -184,7 +163,7 @@ export function PartnersSection() {
                             </div>
 
                             <div className="text-center lg:text-right">
-                                <Button type={"button"} className="mb-4">
+                                <Button type={"button"} className="mb-4" onClick={() => window.open('mailto:codd@smolensk.ru', '_blank')}>
                                     <div className="flex items-center">
                                         Предложить сотрудничество
                                         <ExternalLink className="w-4 h-4 ml-2"/>

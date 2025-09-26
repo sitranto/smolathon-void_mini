@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Section from "@/components/main/Section";
+import Section from "@/components/Section";
 
 export function BannerSection() {
     return (
@@ -21,7 +21,7 @@ export function BannerSection() {
                         <h1 className="text-4xl md:text-5xl font-bold mb-6">
                             Центр организации дорожного движения в Смоленске
                         </h1>
-                        <p className="text-xl mb-8 text-white/90">
+                        <p className="text-xl mb-8 text-neutral-600">
                             Обеспечиваем безопасность и эффективность дорожного движения,
                             координируем транспортные потоки и развиваем инфраструктуру города
                         </p>

@@ -5,6 +5,7 @@ import Button from "@/ui/Button";
 import {Badge} from "@/ui/Badge";
 import {Calendar, ArrowRight} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const news = [
     {
@@ -88,13 +89,6 @@ export function NewsSection() {
                                 <CardDescription className="text-white/90 mb-4">
                                     {news[0].description}
                                 </CardDescription>
-                                <Button type={"button"}
-                                        className="border-white text-white hover:bg-white hover:text-primary">
-                                    <div className={"flex items-center py-2 px-4"}>
-                                        Читать далее
-                                        <ArrowRight className="w-4 h-4 ml-2"/>
-                                    </div>
-                                </Button>
                             </div>
                         </div>
                     </Card>
@@ -140,13 +134,11 @@ export function NewsSection() {
                     </div>
                 </div>
 
-                <div className="text-center">
-                    <Button type={"button"}>
-                        <div className={"flex items-center py-2 px-4"}>
-                            Все новости
-                            <ArrowRight className="w-4 h-4 ml-2"/>
-                        </div>
-                    </Button>
+                <div className="text-center mt-8">
+                    <Link href="/news" className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                        Читать новости
+                        <ArrowRight className="w-4 h-4" />
+                    </Link>
                 </div>
             </div>
         </section>
