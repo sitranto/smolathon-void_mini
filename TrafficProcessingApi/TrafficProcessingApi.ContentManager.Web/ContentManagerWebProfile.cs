@@ -3,6 +3,7 @@ using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Vacancies;
 using TrafficProcessingApi.ContentManager.Web.Models;
 
 namespace TrafficProcessingApi.ContentManager.Web;
@@ -38,5 +39,8 @@ public class ContentManagerWebProfile : Profile
         
         CreateMap<AddMaterialRequest, UpdateMaterialModel>(MemberList.Destination)
             .ForMember(x => x.Id, opt => opt.Ignore());
+
+        CreateMap<AddVacancyRequest, VacancyCreateModel>(MemberList.Destination);
+        CreateMap<UpdateVacancyRequest, VacancyUpdateModel>(MemberList.Destination);
     }
 }

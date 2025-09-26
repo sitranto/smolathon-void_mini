@@ -1,3 +1,4 @@
+using System.Threading.Channels;
 using AutoMapper;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts.Models;
@@ -5,6 +6,7 @@ using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Vacancies;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
@@ -25,5 +27,9 @@ public class ContentManagerServicesMapperProfile : Profile
         CreateMap<ProjectDbModel, ProjectModel>(MemberList.Destination);
         CreateMap<ProjectStatus, ProjectStatusModel>(MemberList.Destination);
         CreateMap<ProjectStatusCreateModel, ProjectStatus>(MemberList.Source);
+        
+        CreateMap<Vacancy, VacancyModel>(MemberList.Destination).ReverseMap();
+        CreateMap<VacancyCreateModel, Vacancy>(MemberList.Destination);
+
     }
 }

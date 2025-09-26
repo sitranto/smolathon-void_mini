@@ -13,11 +13,11 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
     IMapper mapper, IContentManagerUnitOfWork contentManagerUnitOfWork) : IResourceService, IContentManagerServicesAnchor
 {
     private readonly string CurrentDirectory =  Path.Combine(Directory.GetCurrentDirectory(), "Resources");
-    public async Task<List<ResourceModel>> GetAll(ResourceFilter filter ,CancellationToken cancellationToken)
+    public async Task<ICollection<ResourceModel>> GetAll(ResourceFilter filter ,CancellationToken cancellationToken)
     {
         var resources = await readRepository.GetAllResources(filter, cancellationToken);
         
-        return mapper.Map<List<ResourceModel>>(resources);
+        return mapper.Map<ICollection<ResourceModel>>(resources);
     }
 
     public async Task<ResourceModel?> GetByName(string name, CancellationToken cancellationToken)

@@ -71,7 +71,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Получить все данные ресурсов
     /// </summary>
     [HttpGet("All")]
-    [ApiOk(typeof(List<ResourceModel>))]
+    [ApiOk(typeof(ICollection<ResourceModel>))]
     public async Task<IActionResult> GetResourceAll([FromQuery] ResourceFilter filter ,CancellationToken cancellationToken)
     {
         var fileModel = await resourceService.GetAll(filter, cancellationToken);

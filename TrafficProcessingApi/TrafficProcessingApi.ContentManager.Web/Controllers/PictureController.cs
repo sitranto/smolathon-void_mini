@@ -25,7 +25,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
-    public async Task<IActionResult> AddPicture( IFormFile file, CancellationToken cancellationToken)
+    public async Task<IActionResult> AddPicture(IFormFile file, CancellationToken cancellationToken)
     {
         var fileStream = file.OpenReadStream();
         var model = new AddPictureModel { Name = file.FileName, FileStream = fileStream,  MimeType = file.ContentType };
@@ -64,7 +64,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// Получить все модели изображений
     /// </summary>
     [HttpGet]
-    [ApiOk(typeof(Picture))]
+    [ApiOk(typeof(ICollection<Picture>))]
     public async Task<IActionResult> GetAllPictures(CancellationToken cancellationToken)
     {
         var pictures = await pictureService.GetPicturAll(cancellationToken);
