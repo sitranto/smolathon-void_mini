@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Context\TrafficProcessingApi.Common.Context.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Analytics.Context.Contracts\TrafficProcessingApi.Analytics.Context.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Analytics.Entities.Configuration\TrafficProcessingApi.Analytics.Entities.Configuration.csproj" />
+    </ItemGroup>
+
+</Project>

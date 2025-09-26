@@ -1,0 +1,3 @@
+namespace TrafficProcessingApi.Analytics.Repositories;
+
+public interface IAnalyticsRepositoriesAnchor;

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="AutoMapper" Version="13.0.1" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.9" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Analytics.Repositories\TrafficProcessingApi.Analytics.Repositories.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Analytics.Services\TrafficProcessingApi.Analytics.Services.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Mvc\TrafficProcessingApi.Common.Mvc.csproj" />
+    </ItemGroup>
+
+</Project>
