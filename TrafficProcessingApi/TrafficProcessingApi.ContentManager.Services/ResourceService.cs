@@ -3,7 +3,7 @@ using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 using IResourceService = TrafficProcessingApi.ContentManager.Services.Contracts.IResourceService;
 
 namespace TrafficProcessingApi.ContentManager.Services;
@@ -12,11 +12,12 @@ namespace TrafficProcessingApi.ContentManager.Services;
 public class ResourceService(IResourceReadRepository readRepository, IResourceWriteRepository writeRepository,
     IMapper mapper, IContentManagerUnitOfWork contentManagerUnitOfWork) : IResourceService, IContentManagerServicesAnchor
 {
-    public async Task<List<ResourceModel>> GetAll(ResourceFilter filter ,CancellationToken cancellationToken)
+    private readonly string CurrentDirectory =  Path.Combine(Directory.GetCurrentDirectory(), "Resources");
+    public async Task<ICollection<ResourceModel>> GetAll(ResourceFilter filter ,CancellationToken cancellationToken)
     {
         var resources = await readRepository.GetAllResources(filter, cancellationToken);
         
-        return mapper.Map<List<ResourceModel>>(resources);
+        return mapper.Map<ICollection<ResourceModel>>(resources);
     }
 
     public async Task<ResourceModel?> GetByName(string name, CancellationToken cancellationToken)
@@ -48,15 +49,14 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
             MimeType = model.MimeType,
             CreatedDate = DateTime.UtcNow,
         };
+        
 
-        var directoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Resources");
-
-        if (!Directory.Exists(directoryPath))
+        if (!Directory.Exists("/Resources/"))
         {
-            Directory.CreateDirectory(directoryPath);
+            Directory.CreateDirectory("/Resources/");
         }
 
-        var filePath = Path.Combine(directoryPath, model.FileName);
+        var filePath = $"/Resources/{model.FileName}";
 
         await using var stream = new FileStream(filePath, FileMode.Create);
         await model.FileStream.CopyToAsync(stream, cancellationToken);
@@ -71,7 +71,7 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
         var resource = await readRepository.GetResourceByFileName(name,  cancellationToken)
                        ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Resources", name);
+        var filePath = $"/Resources/{name}";
 
         if (!File.Exists(filePath))
         {
@@ -87,5 +87,23 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
             FileStream = stream,
         };
         return model;
+    }
+
+    public async Task DeleteById(Guid id, CancellationToken cancellationToken)
+    {
+        var resource = await readRepository.GetResourceById(id, cancellationToken)
+                        ?? throw new ContentManagerNotFoundException();
+        
+        var filePath = $"/Resources/{resource.Name}";
+
+        if (!File.Exists(filePath))
+        {
+            throw new ContentManagerNotFoundException();
+        }
+        
+        writeRepository.Delete(resource);
+        await contentManagerUnitOfWork.SaveChangesAsync(cancellationToken);
+        
+        File.Delete(filePath);
     }
 }

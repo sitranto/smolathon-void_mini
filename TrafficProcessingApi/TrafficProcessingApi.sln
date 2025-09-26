@@ -62,6 +62,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.Common
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.Common.Core", "TrafficProcessingApi.Common.Core\TrafficProcessingApi.Common.Core.csproj", "{A03660A0-0E3C-46EA-B370-5E5DD7720859}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.ContentManager.Entities.Contracts", "TrafficProcessingApi.ContentManager.Entities.Contracts\TrafficProcessingApi.ContentManager.Entities.Contracts.csproj", "{3EDDC216-6B29-42AE-A2AB-DAFEEA700077}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Analytics", "Analytics", "{3FF688E3-5B48-4D5A-A9F4-80E04FB95B2D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficProcessingApi.Analytics.Context", "TrafficProcessingApi.Analytics.Context\TrafficProcessingApi.Analytics.Context.csproj", "{AFA9935C-90D4-4376-AC4C-987E4D101EF9}"
@@ -200,6 +202,10 @@ Global
 		{A03660A0-0E3C-46EA-B370-5E5DD7720859}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A03660A0-0E3C-46EA-B370-5E5DD7720859}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A03660A0-0E3C-46EA-B370-5E5DD7720859}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EDDC216-6B29-42AE-A2AB-DAFEEA700077}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EDDC216-6B29-42AE-A2AB-DAFEEA700077}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EDDC216-6B29-42AE-A2AB-DAFEEA700077}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EDDC216-6B29-42AE-A2AB-DAFEEA700077}.Release|Any CPU.Build.0 = Release|Any CPU
 		{AFA9935C-90D4-4376-AC4C-987E4D101EF9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AFA9935C-90D4-4376-AC4C-987E4D101EF9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AFA9935C-90D4-4376-AC4C-987E4D101EF9}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -274,5 +280,6 @@ Global
 		{E964F5F4-B66B-4BA4-A735-0E49330B1112} = {3FF688E3-5B48-4D5A-A9F4-80E04FB95B2D}
 		{BCFA5D3C-1548-4599-A430-29C8E2D53256} = {3FF688E3-5B48-4D5A-A9F4-80E04FB95B2D}
 		{CAC2CDD4-0309-4406-B769-1C0916B06D6A} = {3FF688E3-5B48-4D5A-A9F4-80E04FB95B2D}
+		{3EDDC216-6B29-42AE-A2AB-DAFEEA700077} = {86B05253-969E-451D-B5B4-17F824792CC0}
 	EndGlobalSection
 EndGlobal

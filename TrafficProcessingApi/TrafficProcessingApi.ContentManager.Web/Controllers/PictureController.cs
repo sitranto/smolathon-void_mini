@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Common.Mvc.Attributes;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 namespace TrafficProcessingApi.ContentManager.Web.Controllers;
 
@@ -25,7 +25,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
-    public async Task<IActionResult> AddPicture( IFormFile file, CancellationToken cancellationToken)
+    public async Task<IActionResult> AddPicture(IFormFile file, CancellationToken cancellationToken)
     {
         var fileStream = file.OpenReadStream();
         var model = new AddPictureModel { Name = file.FileName, FileStream = fileStream,  MimeType = file.ContentType };
@@ -34,6 +34,21 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     }
 
     /// <summary>
+    /// Удалить изображение по идентификатору
+    /// </summary>
+    [HttpDelete("{id:guid}")]
+    [ApiOk]
+    [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        await pictureService.Delete(id, cancellationToken);
+        return Ok();
+    }
+    
+    /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
     [HttpGet("{id:guid}")]
@@ -41,7 +56,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     [ApiNotFound]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
     {
-        var model = await pictureService.GetPictureStreamById(id, cancellationToken);
+        var model = await pictureService.GetPictureById(id, cancellationToken);
         return File(model.FileStream, model.MimeType, model.FileName);
     }
 
@@ -49,7 +64,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// Получить все модели изображений
     /// </summary>
     [HttpGet]
-    [ApiOk(typeof(Picture))]
+    [ApiOk(typeof(ICollection<Picture>))]
     public async Task<IActionResult> GetAllPictures(CancellationToken cancellationToken)
     {
         var pictures = await pictureService.GetPicturAll(cancellationToken);

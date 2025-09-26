@@ -22,6 +22,36 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Education", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Education", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.EmploymentType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmploymentType", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Material", b =>
                 {
                     b.Property<Guid>("Id")
@@ -41,9 +71,15 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.Property<Guid>("MaterialTypeId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("PictureId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Preview")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<Guid>("TagId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -53,49 +89,11 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
 
                     b.HasIndex("MaterialTypeId");
 
-                    b.ToTable("Material", (string)null);
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("MaterialId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("PictureId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MaterialId");
-
                     b.HasIndex("PictureId");
-
-                    b.ToTable("MaterialPicture", (string)null);
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("MaterialId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TagId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MaterialId");
 
                     b.HasIndex("TagId");
 
-                    b.ToTable("MaterialTag", (string)null);
+                    b.ToTable("Material", (string)null);
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialType", b =>
@@ -255,22 +253,58 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.ToTable("TextContent", (string)null);
                 });
 
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Vacancy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("EducationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EmploymentTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Experience")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PlaceWork")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Requirements")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Responsibilities")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Salary")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EducationId");
+
+                    b.HasIndex("EmploymentTypeId");
+
+                    b.ToTable("Vacancy", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Material", b =>
                 {
                     b.HasOne("TrafficProcessingApi.ContentManager.Entities.MaterialType", "MaterialType")
                         .WithMany()
                         .HasForeignKey("MaterialTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("MaterialType");
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
-                {
-                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Material", "Material")
-                        .WithMany()
-                        .HasForeignKey("MaterialId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -280,26 +314,15 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Material");
-
-                    b.Navigation("Picture");
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>
-                {
-                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Material", "Material")
-                        .WithMany()
-                        .HasForeignKey("MaterialId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("TrafficProcessingApi.ContentManager.Entities.Tag", "Tag")
                         .WithMany()
                         .HasForeignKey("TagId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Material");
+                    b.Navigation("MaterialType");
+
+                    b.Navigation("Picture");
 
                     b.Navigation("Tag");
                 });
@@ -319,6 +342,25 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .IsRequired();
 
                     b.Navigation("ProjectStatus");
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Vacancy", b =>
+                {
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Education", "Education")
+                        .WithMany()
+                        .HasForeignKey("EducationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.EmploymentType", "EmploymentType")
+                        .WithMany()
+                        .HasForeignKey("EmploymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Education");
+
+                    b.Navigation("EmploymentType");
                 });
 #pragma warning restore 612, 618
         }

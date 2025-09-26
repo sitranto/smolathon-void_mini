@@ -1,5 +1,5 @@
 ﻿using TrafficProcessingApi.ContentManager.Entities;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 
@@ -11,7 +11,7 @@ public interface IPictureService
     /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
-    public Task<PictureFileModel> GetPictureStreamById(Guid id, CancellationToken cancellationToken);
+    public Task<PictureFileModel> GetPictureById(Guid id, CancellationToken cancellationToken);
     
     /// <summary>
     /// Загрузить изображение 
@@ -22,4 +22,9 @@ public interface IPictureService
     /// Получить все модели изображений
     /// </summary>
     public Task<ICollection<Picture>> GetPicturAll(CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Удалить изображение по идентификатору
+    /// </summary>
+    public Task Delete(Guid id, CancellationToken cancellationToken);
 }
