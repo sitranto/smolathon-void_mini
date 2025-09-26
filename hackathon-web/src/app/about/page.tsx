@@ -17,6 +17,11 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
+interface TeamMember {
+  name: string;
+  position: string;
+}
+
 const stats = [
   { number: "50+", label: "Сотрудников" },
   { number: "100+", label: "Проектов" },
@@ -44,6 +49,25 @@ const achievements = [
     description:
       "Через сайт и приложения мы оперативно делимся информацией: где сейчас пробка, какой участок дороги закрыт на ремонт, как лучше объехать. Вы всегда в курсе событий!",
   },
+];
+
+const teamMembers: TeamMember[] = [
+  {
+    name: "Иванов Иван",
+    position: "Заместитель руководителя учреждения — руководитель контрактной службы"
+  },
+  {
+    name: "Петров Сергей",
+    position: "Первый заместитель руководителя по стратегическому развитию дорожно-транспортной инфраструктуры"
+  },
+  {
+    name: "Гусев Павел",
+    position: "Заместитель руководителя по внутреннему контролю"
+  },
+  {
+    name: "Колобов Виктор",
+    position: "Заместитель руководителя по строительству и эксплуатации объектов инфраструктуры"
+  }
 ];
 
 export default function AboutPage() {
@@ -214,29 +238,30 @@ export default function AboutPage() {
         </div>
         <br/>
 
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 text-center bg-white shadow-lg">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Иванов Иван</h3>
-                <p className="text-gray-600">Заместитель руководителя учреждения — руководитель контрактной службы</p>
-              </Card>
-
-              <Card className="p-6 text-center bg-white shadow-lg">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Петров Сергей</h3>
-                <p className="text-gray-600">Первый заместитель руководителя по стратегическому развитию дорожно-транспортной инфраструктуры</p>
-              </Card>
-
-              <Card className="p-6 text-center bg-white shadow-lg">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Гусев Павел</h3>
-                <p className="text-gray-600">Заместитель руководителя по внутреннему контролю</p>
-              </Card>
-
-              <Card className="p-6 text-center bg-white shadow-lg">
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Колобов Виктор</h3>
-                <p className="text-gray-600">Заместитель руководителя по строительству и эксплуатации объектов инфраструктуры</p>
-              </Card>
-            </div>
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Руководство
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Профессиональная команда, обеспечивающая эффективное управление дорожным движением и развитие инфраструктуры Смоленска
+            </p>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {teamMembers.map((member, index) => (
+                <Card
+                    key={index}
+                    className="p-6 text-center bg-white shadow-lg !border-gray-300"
+                >
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    {member.name}
+                  </h3>
+                  <p className="text-gray-600">{member.position}</p>
+                </Card>
+            ))}
+          </div>
+        </div>
 
       </section>
 
@@ -297,7 +322,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <Card>
+            <Card className={"!border-gray-300"}>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <MapPin className="w-6 h-6 text-primary" />
@@ -315,7 +340,7 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card  className={"!border-gray-300"}>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <Phone className="w-6 h-6 text-primary" />
@@ -329,7 +354,7 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card  className={"!border-gray-300"}>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <Clock className="w-6 h-6 text-primary" />
