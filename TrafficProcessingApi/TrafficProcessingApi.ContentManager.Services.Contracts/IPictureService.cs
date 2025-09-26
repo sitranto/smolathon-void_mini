@@ -1,5 +1,5 @@
 ﻿using TrafficProcessingApi.ContentManager.Entities;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 

@@ -3,7 +3,7 @@ using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Resources;
 using IResourceService = TrafficProcessingApi.ContentManager.Services.Contracts.IResourceService;
 
 namespace TrafficProcessingApi.ContentManager.Services;

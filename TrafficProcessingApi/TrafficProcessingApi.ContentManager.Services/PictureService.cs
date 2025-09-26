@@ -4,7 +4,7 @@ using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 

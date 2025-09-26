@@ -6,7 +6,7 @@ using TrafficProcessingApi.Common.Mvc.Attributes;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Resources;
 using TrafficProcessingApi.ContentManager.Web.Models;
 
 namespace TrafficProcessingApi.ContentManager.Web.Controllers;

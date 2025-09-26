@@ -1,6 +1,7 @@
 ﻿using TrafficProcessingApi.ContentManager.Entities;
+using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 
-namespace TrafficProcessingApi.ContentManager.Repositories.Contracts;
+namespace TrafficProcessingApi.ContentManager.Repositories;
 
 /// <summary>
 /// Фильтр для фильтрации
