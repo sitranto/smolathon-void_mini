@@ -53,7 +53,7 @@ export function ServicesSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-8">
                     {services.map((service, index) => (
-                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300">
+                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300 !flex !flex-col">
                             <div className="relative h-48 overflow-hidden">
                                 <Image
                                     src={service.image}
@@ -70,23 +70,25 @@ export function ServicesSection() {
                                 </div>
                             </div>
 
-                            <CardHeader>
-                                <CardTitle className="group-hover:text-primary transition-colors">
-                                    {service.title}
-                                </CardTitle>
-                                <CardDescription className="text-gray-600">
-                                    {service.description}
-                                </CardDescription>
-                            </CardHeader>
+                            <div className="flex-1 flex flex-col justify-between p-6"> {/* ← добавил p-6 здесь */}
+                                <CardHeader>
+                                    <CardTitle className="group-hover:text-primary transition-colors">
+                                        {service.title}
+                                    </CardTitle>
+                                    <CardDescription className="text-gray-600">
+                                        {service.description}
+                                    </CardDescription>
+                                </CardHeader>
 
-                            <CardContent className="pt-0">
-                                <Button type={"button"} onClick={() => {}} className="p-2 h-auto bg-primary hover:bg-primary">
-                                    <div className="flex items-center justify-center">
-                                    Подробнее
-                                    <ArrowRight className="w-4 h-4 ml-0 group-hover:translate-x-1 transition-transform" />
-                                    </div>
-                                </Button>
-                            </CardContent>
+                                <CardContent className="pt-0 mt-auto">
+                                    <Button type={"button"} onClick={() => {}} className="p-2 h-auto bg-white !text-black group-hover:!text-primary">
+                                        <div className="flex items-center justify-center">
+                                            Подробнее
+                                            <ArrowRight className="w-4 h-4 ml-3 group-hover:translate-x-1 transition-transform" />
+                                        </div>
+                                    </Button>
+                                </CardContent>
+                            </div>
                         </Card>
                     ))}
                 </div>

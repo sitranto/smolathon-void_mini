@@ -58,11 +58,10 @@ export function NewsSection() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                    {/* Featured news */}
                     <Card
-                        className="lg:row-span-2 group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300 h-[400px] lg:h-96 flex flex-col"
+                        className="lg:row-span-2 group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300 h-[400px] sm:h-[500px] lg:h-130 flex flex-col"
                     >
-                        <div className="relative h-80 lg:h-96 overflow-hidden">
+                        <div className="relative h-[400px] sm:h-[500px] lg:h-130 overflow-hidden">
                             <Image
                                 src={news[0].image}
                                 alt={news[0].title}
@@ -71,27 +70,34 @@ export function NewsSection() {
                                 priority
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <div
-                                className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"/>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"/>
+
+                            {/* Категория — левый верхний угол */}
                             <div className="absolute top-4 left-4">
                                 <Badge className="bg-primary hover:bg-primary">
                                     {news[0].category}
                                 </Badge>
                             </div>
+
+                            {/* Дата — правый верхний угол */}
+                            <div className="absolute top-4 right-4 flex items-center space-x-1 text-xs text-white">
+                                <Calendar className="w-3 h-3"/>
+                                <span>{news[0].date}</span>
+                            </div>
+
+                            {/* Заголовок и описание — внизу */}
                             <div className="absolute bottom-6 left-6 right-6 text-white">
-                                <div className="flex items-center space-x-2 text-sm mb-3">
-                                    <Calendar className="w-4 h-4"/>
-                                    <span>{news[0].date}</span>
-                                </div>
-                                <CardTitle className="text-white mb-3 text-xl leading-tight">
+                                <CardTitle className="text-white mb-2 sm:mb-3 text-xl leading-tight break-words max-w-full">
                                     {news[0].title}
                                 </CardTitle>
-                                <CardDescription className="text-white/90 mb-4">
+                                <CardDescription className="text-white/90 mb-2 sm:mb-4 break-words max-w-full">
                                     {news[0].description}
                                 </CardDescription>
-                                <Button type={"button"}
-                                        className="border-white text-white hover:bg-white hover:text-primary">
-                                    <div className={"flex items-center py-2 px-4"}>
+                                <Button
+                                    type="button"
+                                    className="border-white text-white hover:bg-white hover:text-primary"
+                                >
+                                    <div className="flex items-center py-2 px-4">
                                         Читать далее
                                         <ArrowRight className="w-4 h-4 ml-2"/>
                                     </div>
@@ -105,10 +111,10 @@ export function NewsSection() {
                         {news.slice(1).map((item) => (
                             <Card
                                 key={item.id}
-                                className="group hover:shadow-lg transition-all duration-300 overflow-hidden !border-gray-300 !flex !flex-col !gap-0"
+                                className="group hover:shadow-lg transition-all duration-300 overflow-hidden !border-gray-300 !flex !flex-col !gap-0 min-h-[120px] sm:min-h-[150px]"
                             >
                                 <div className="flex">
-                                    <div className="relative w-32 h-32 flex-shrink-0 overflow-hidden">
+                                    <div className="relative w-32 sm:w-48 h-40 sm:h-38.5 flex-shrink-0 overflow-hidden">
                                         <Image
                                             src={item.image}
                                             alt={item.title}
@@ -117,8 +123,8 @@ export function NewsSection() {
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                         />
                                     </div>
-                                    <div className="flex-1 p-6">
-                                        <div className="flex items-center justify-between mb-2">
+                                    <div className="p-3 sm:p-4 flex-1"> {/* ← добавил flex-1, чтобы текст растянулся */}
+                                        <div className="flex items-center justify-between mb-1">
                                             <Badge variant="secondary" className="text-xs">
                                                 {item.category}
                                             </Badge>
@@ -127,11 +133,10 @@ export function NewsSection() {
                                                 <span>{item.date}</span>
                                             </div>
                                         </div>
-                                        <CardTitle
-                                            className="text-lg leading-tight mb-2 group-hover:text-primary transition-colors">
+                                        <CardTitle className="text-base sm:text-lg leading-tight mb-1 group-hover:text-primary transition-colors">
                                             {item.title}
                                         </CardTitle>
-                                        <CardDescription className="text-sm line-clamp-2">
+                                        <CardDescription className="text-xs sm:text-sm break-words line-clamp-2">
                                             {item.description}
                                         </CardDescription>
                                     </div>
@@ -144,7 +149,6 @@ export function NewsSection() {
                 <div className="text-center mt-8">
                     <Link href="/news" className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-md transition-colors">
                         Читать новости
-                        <ArrowRight className="w-4 h-4" />
                     </Link>
                 </div>
             </div>

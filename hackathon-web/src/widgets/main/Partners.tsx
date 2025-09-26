@@ -18,7 +18,7 @@ const partners = [
         id: 2,
         name: "Администрация города Смоленска",
         description: "Исполнительно-распорядительный орган местного самоуправления",
-        website: "https://smolensk-city.ru",
+        website: "https://www.smoladmin.ru/",
         logo: "https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=200&h=100&fit=crop&crop=center",
         category: "Муниципальные органы"
     },
@@ -26,17 +26,9 @@ const partners = [
         id: 3,
         name: "УГИБДД УМВД России по Смоленской области",
         description: "Управление Государственной инспекции безопасности дорожного движения",
-        website: "#",
+        website: "https://67.xn--b1aew.xn--p1ai/",
         logo: "https://images.unsplash.com/photo-1591341405209-5b59c0fa6bfb?w=200&h=100&fit=crop&crop=center",
         category: "Правоохранительные органы"
-    },
-    {
-        id: 4,
-        name: "ГУ ЦОДД г. Москвы",
-        description: "Государственное учреждение «Центр организации дорожного движения Правительства Москвы»",
-        website: "https://moscow.center",
-        logo: "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?w=200&h=100&fit=crop&crop=center",
-        category: "Профильные организации"
     },
     {
         id: 5,
@@ -110,7 +102,7 @@ export function PartnersSection() {
                 {/* Partners Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {partners.map((partner) => (
-                        <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300">
+                        <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300 !border-gray-300">
                             <CardHeader className="pb-4">
                                 <div className="w-full h-24 bg-gray-100 rounded-lg mb-4 overflow-hidden">
                                     <Image
@@ -187,7 +179,7 @@ export function PartnersSection() {
                             </div>
 
                             <div className="text-center lg:text-right">
-                                <Button type={"button"} className="mb-4">
+                                <Button type={"button"} className="mb-4 bg-white hover:bg-gray-200 !text-black px-4 py-2">
                                     <div className="flex items-center">
                                         Предложить сотрудничество
                                         <ExternalLink className="w-4 h-4 ml-2"/>

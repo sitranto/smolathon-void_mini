@@ -64,7 +64,7 @@ export default function MobileNavBar({ pathname, navItems }: MobileNavBarProps) 
                 <div className="p-4 border-b border-gray-200 flex justify-end">
                     <Button
                         type="button"
-                        className="p-2 rounded-md hover:bg-gray-100"
+                        className="p-1 px-2.5 rounded-md hover:bg-gray-100"
                         onClick={() => setIsOpen(false)}
                         aria-label="Закрыть меню"
                     >
