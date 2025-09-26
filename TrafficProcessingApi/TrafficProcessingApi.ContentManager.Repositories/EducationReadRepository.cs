@@ -11,4 +11,9 @@ public class EducationReadRepository(IContentManagerReader reader) : IEducationR
     {
         return await reader.Read<Education>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
     }
+
+    public async Task<ICollection<Education>> GetAll(CancellationToken cancellationToken)
+    {
+        return await reader.Read<Education>().ToListAsync(cancellationToken);
+    }
 }

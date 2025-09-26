@@ -34,7 +34,7 @@ public class MaterialService(IContentManagerUnitOfWork unitOfWork, IMaterialRead
     public async Task<ICollection<MaterialModel>> GetAll(string materialTypeName, CancellationToken cancellationToken)
     {
         var materials = await materialReadRepository.GetAllMaterials(cancellationToken); 
-        return mapper.Map<ICollection<MaterialModel>>(materials.Where(m => m.MaterialType.Name == materialTypeName));
+        return mapper.Map<ICollection<MaterialModel>>(materials.Where(m => m.MaterialType.Name == materialTypeName).OrderByDescending(x => x.CreatedDate));
     }
 
     public async Task Create(AddMaterialModel material, CancellationToken cancellationToken)

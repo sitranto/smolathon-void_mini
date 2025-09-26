@@ -21,4 +21,8 @@ public interface IVacancyService
     public Task Update(VacancyUpdateModel vacancyUpdate, CancellationToken cancellationToken);
     
     public Task Delete(Guid id, CancellationToken cancellationToken);
+    
+    public Task<ICollection<Education>> GetEducationAll(CancellationToken cancellationToken);
+    
+    public Task<ICollection<EmploymentType>> GetEmploymentTypeAll(CancellationToken cancellationToken);
 }
