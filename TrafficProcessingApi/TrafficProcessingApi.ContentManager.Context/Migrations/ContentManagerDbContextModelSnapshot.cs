@@ -32,11 +32,18 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
                     b.Property<Guid>("MaterialTypeId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Preview")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -49,7 +56,7 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.ToTable("Material", (string)null);
                 });
 
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialResource", b =>
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -58,16 +65,16 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.Property<Guid>("MaterialId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("ResourceId")
+                    b.Property<Guid>("PictureId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
                     b.HasIndex("MaterialId");
 
-                    b.HasIndex("ResourceId");
+                    b.HasIndex("PictureId");
 
-                    b.ToTable("MaterialResource", (string)null);
+                    b.ToTable("MaterialPicture", (string)null);
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>
@@ -104,6 +111,28 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MaterialType", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Picture", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MimeType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Picture", (string)null);
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Resource", b =>
@@ -178,7 +207,7 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.Navigation("MaterialType");
                 });
 
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialResource", b =>
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
                 {
                     b.HasOne("TrafficProcessingApi.ContentManager.Entities.Material", "Material")
                         .WithMany()
@@ -186,15 +215,15 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Resource", "Resource")
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Picture", "Picture")
                         .WithMany()
-                        .HasForeignKey("ResourceId")
+                        .HasForeignKey("PictureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Material");
 
-                    b.Navigation("Resource");
+                    b.Navigation("Picture");
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>

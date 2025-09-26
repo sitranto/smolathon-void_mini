@@ -8,5 +8,7 @@ public class PictureConfiguration : IEntityTypeConfiguration<Picture>, IContentM
     public void Configure(EntityTypeBuilder<Picture> builder)
     {
         builder.ToTable("Picture");
+        
+        builder.HasIndex(x => x.Name).IsUnique();
     }
 }
