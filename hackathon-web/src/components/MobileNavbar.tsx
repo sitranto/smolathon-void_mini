@@ -39,7 +39,7 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
             {/* Кнопка открытия меню */}
             <Button
                 type="button"
-                className="lg:hidden rounded-xs bg-white border border-gray-300 p-1"
+                className="lg:hidden rounded-xs bg-white p-1"
                 onClick={() => setIsOpen(true)}
                 aria-label="Открыть меню"
             >
@@ -77,6 +77,22 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
                     <div className="space-y-2">
                         {navItems.map((item) => {
                             const isActive = pathname === item.href;
+
+                            // Особый стиль для "Редактор"
+                            if (item.label === 'Войти') {
+                                return (
+                                    <Link
+                                        key={item.href}
+                                        href={item.href}
+                                        onClick={handleNavigation}
+                                        className="block px-4 py-3 text-base font-medium rounded-md bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors"
+                                    >
+                                        {item.label}
+                                    </Link>
+                                );
+                            }
+
+                            // Обычный стиль для всех остальных
                             return (
                                 <Link
                                     key={item.href}
