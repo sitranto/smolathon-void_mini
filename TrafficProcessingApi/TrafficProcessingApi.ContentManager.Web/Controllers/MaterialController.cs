@@ -30,6 +30,17 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     }
 
     /// <summary>
+    /// Получить все типы материалов
+    /// </summary>
+    [HttpGet("material-types")]
+    [ApiOk(typeof(ICollection<MaterialType>))]
+    public async Task<IActionResult> GetAllMaterialTypes(CancellationToken cancellationToken)
+    {
+        var materialTypes = await materialService.GetAllMaterialTypes(cancellationToken);
+        return Ok(materialTypes);
+    }
+
+    /// <summary>
     /// Получить все теги
     /// </summary>
     [HttpGet("tags")]
@@ -45,7 +56,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpGet("news")]
     [ApiOk(typeof(ICollection<MaterialModel>))]
-    public async Task<IActionResult> GetAllsNews(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAllNews(CancellationToken cancellationToken)
     {
         var materials = await materialService.GetAll(MaterialTypeConstants.NewsName,  cancellationToken);
         return Ok(materials);
@@ -56,7 +67,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpGet("articles")]
     [ApiOk(typeof(ICollection<MaterialModel>))]
-    public async Task<IActionResult> GetAllsArticles(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAllArticles(CancellationToken cancellationToken)
     {
         var materials = await materialService.GetAll(MaterialTypeConstants.ArticleName, cancellationToken);
         return Ok(materials);
@@ -67,6 +78,9 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpDelete("{id:guid}")]
     [ApiOk]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {
         await materialService.Delete(id, cancellationToken);
@@ -94,6 +108,9 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpPut("{id:guid}")]
     [ApiOk]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> Update(Guid id, AddMaterialRequest materialRequest,
         CancellationToken cancellationToken)
     {

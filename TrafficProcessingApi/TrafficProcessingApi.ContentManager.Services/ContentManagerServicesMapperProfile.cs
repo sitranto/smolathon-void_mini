@@ -17,8 +17,7 @@ public class ContentManagerServicesMapperProfile : Profile
             .ForMember(x => x.Name, opt => opt.MapFrom(x => x.Id))
             .ReverseMap();
 
-        CreateMap<Material, MaterialModel>(MemberList.Destination)
-            .ForMember(x => x.MaterialTypeName, opt => opt.MapFrom(x => x.MaterialType.Name));
+        CreateMap<Material, MaterialModel>(MemberList.Destination);
 
         CreateMap<AddMaterialModel, Material>(MemberList.Destination)
             .ForMember(x => x.CreatedDate, opt => opt.MapFrom(x => DateTime.UtcNow));

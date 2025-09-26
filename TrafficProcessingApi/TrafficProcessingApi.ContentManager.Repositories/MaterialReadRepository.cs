@@ -22,9 +22,4 @@ public class MaterialReadRepository(IContentManagerReader reader) : IMaterialRea
             .Include(x => x.Tag)
             .ToListAsync(cancellationToken);
     }
-
-    public async Task<ICollection<Tag>> GetTags(CancellationToken cancellationToken)
-    {
-        return await reader.Read<Tag>().ToListAsync(cancellationToken);
-    }
 }

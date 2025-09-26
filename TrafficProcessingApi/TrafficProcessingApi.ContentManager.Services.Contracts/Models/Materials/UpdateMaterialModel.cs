@@ -1,11 +1,13 @@
 ﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
 
+/// <summary>
+/// Модель на обновление материала
+/// </summary>
 public class UpdateMaterialModel
 {
     /// <summary>
     /// Идентификатор материала
     /// </summary>
-    /// <returns></returns>
     public Guid Id  { get; set; }
     
     /// <summary>

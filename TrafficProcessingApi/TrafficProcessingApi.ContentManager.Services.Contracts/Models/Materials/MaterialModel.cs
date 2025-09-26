@@ -1,5 +1,10 @@
-﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
+﻿using TrafficProcessingApi.ContentManager.Entities;
 
+namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
+
+/// <summary>
+/// Модель материала
+/// </summary>
 public class MaterialModel
 {
     /// <summary>
@@ -40,20 +45,10 @@ public class MaterialModel
     /// <summary>
     /// Тип материала
     /// </summary>
-    public required string MaterialTypeName { get; set; }
-    
-    /// <summary>
-    /// Идентификатор типа материала
-    /// </summary>
-    public Guid MaterialTypeId { get; set; }
-    
-    /// <summary>
-    /// Идентификатор тега
-    /// </summary>
-    public Guid TagId { get; set; }
+    public required MaterialType MaterialType { get; set; }
     
     /// <summary>
     /// Тег материала
     /// </summary>
-    public required string TagName { get; set; }
+    public required Tag Tag { get; set; }
 }

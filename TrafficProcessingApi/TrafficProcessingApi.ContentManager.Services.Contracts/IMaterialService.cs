@@ -19,6 +19,11 @@ public interface IMaterialService
     public Task<ICollection<Tag>> GetTags(CancellationToken cancellationToken);
     
     /// <summary>
+    /// Получить все типы материалов
+    /// </summary>
+    public Task<ICollection<MaterialType>> GetAllMaterialTypes(CancellationToken cancellationToken);
+    
+    /// <summary>
     /// Получить все материалы по названию типа
     /// </summary>
     public Task<ICollection<MaterialModel>> GetAll(string materialTypeName, CancellationToken cancellationToken);

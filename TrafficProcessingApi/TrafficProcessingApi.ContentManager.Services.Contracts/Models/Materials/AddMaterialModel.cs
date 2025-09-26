@@ -1,5 +1,8 @@
 ﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
 
+/// <summary>
+/// Модель на добавление материала
+/// </summary>
 public class AddMaterialModel
 {
     /// <summary>
