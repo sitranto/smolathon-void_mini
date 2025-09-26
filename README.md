@@ -54,21 +54,21 @@ erDiagram
         guid Id PK
         string Title
         string Content
+        string Preview
         bool isActive
+        DateTime CreatedDate
         guid MaterialTypeId FK
+        guid PictureId FK
+        guid TagId FK
     }
     MaterialType {
         guid Id PK
         string Name
     }
-    MaterialPicture {
-        guid Id PK
-        guid MaterialId FK
-        guid PictureId FK
-    }
     Picture {
         guid Id PK
         string Name
+        string MimeType
     }
     Project {
         guid Id PK
@@ -79,22 +79,13 @@ erDiagram
         DateOnly EndDate
         int Progress
         guid ProjectStatusId FK
+        guid PictureId FK
     }
     ProjectStatus {
         guid Id PK
         string Name
     }
-    ProjectPicture {
-        guid Id PK
-        guid ProjectId FK
-        guid PictureId FK
-    }
-    MaterialTag{
-        guid Id PK
-        guid MaterialId FK
-        guid TagId FK
-    }
-    Tag{
+    Tag {
         guid Id PK
         string Name
     }
@@ -103,7 +94,7 @@ erDiagram
         string Name
         string Description
         int BytesCount
-        DateTimeOffset CreatedDate
+        DateTime CreatedDate
     }
     TextContent {
         string Id PK
@@ -111,17 +102,13 @@ erDiagram
     }
     
     Material }|--|| MaterialType : "describes"
-    
-    MaterialPicture }|--|| Material : "has"
-    MaterialPicture }|--|| Picture : ""
+    Material }|--|| Tag : ""
+    Material }|--|| Picture : ""
     
     Project }|--|| ProjectStatus : "describes"
+    Project }|--|| Picture : ""
 
-    ProjectPicture }|--|| Project : "has"
-    ProjectPicture }|--|| Picture : ""
-    
-    MaterialTag }|--|| Material : "has"
-    MaterialTag }|--|| Tag : ""
+
 ```
 
 ### База данных для аналитической информации
