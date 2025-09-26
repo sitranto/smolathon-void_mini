@@ -1,4 +1,4 @@
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 
@@ -20,7 +20,7 @@ public interface IProjectService
     /// <summary>
     /// Обновить информацию о проекте
     /// </summary>
-    Task UpdateProject(Guid id, ProjectCreateModel updateModel, CancellationToken cancellationToken);
+    Task UpdateProject(ProjectUpdateModel updateModel, CancellationToken cancellationToken);
     
     /// <summary>
     /// Удалить проект
@@ -40,7 +40,7 @@ public interface IProjectService
     /// <summary>
     /// Обновить статус для проекта
     /// </summary>
-    Task UpdateProjectStatus(Guid id, ProjectStatusCreateModel updateModel, CancellationToken cancellationToken);
+    Task UpdateProjectStatus(ProjectStatusUpdateModel updateModel, CancellationToken cancellationToken);
     
     /// <summary>
     /// Удалить статус для проекта

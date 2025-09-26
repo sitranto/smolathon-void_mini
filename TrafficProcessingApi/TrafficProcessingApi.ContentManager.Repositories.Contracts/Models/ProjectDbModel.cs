@@ -43,7 +43,7 @@ public class ProjectDbModel
     public int Progress { get; set; }
 
     /// <summary>
-    /// Навигационное свойство статуса проекта
+    /// Статус проекта
     /// </summary>
     public required ProjectStatus ProjectStatus { get; set; }
 

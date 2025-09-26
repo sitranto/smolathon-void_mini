@@ -6,7 +6,7 @@ using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts.Projects;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
@@ -43,11 +43,11 @@ public class ProjectService(
     }
 
 
-    async Task IProjectService.UpdateProject(Guid id, ProjectCreateModel updateModel, CancellationToken cancellationToken)
+    async Task IProjectService.UpdateProject(ProjectUpdateModel updateModel, CancellationToken cancellationToken)
     {
         ThrowIfCannotChangeProjects();
         
-        var project = await GetProjectOrThrow(id, cancellationToken);
+        var project = await GetProjectOrThrow(updateModel.Id, cancellationToken);
         await GetLinkedEntitiesOrThrow(updateModel, cancellationToken);
         
         project.Name = updateModel.Name;
@@ -89,10 +89,11 @@ public class ProjectService(
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    async Task IProjectService.UpdateProjectStatus(Guid id, ProjectStatusCreateModel updateModel, CancellationToken cancellationToken)
+    async Task IProjectService.UpdateProjectStatus(ProjectStatusUpdateModel updateModel,
+        CancellationToken cancellationToken)
     {
         ThrowIfCannotChangeProjects();
-        var status = await GetStatusOrThrow(id, cancellationToken);
+        var status = await GetStatusOrThrow(updateModel.Id, cancellationToken);
         
         status.Name = updateModel.Name;
         
@@ -104,6 +105,11 @@ public class ProjectService(
     async Task IProjectService.RemoveProjectStatus(Guid id, CancellationToken cancellationToken)
     {
         ThrowIfCannotChangeProjects();
+        if (await projectReadRepository.AnyWithStatusId(id, cancellationToken))
+        {
+            throw new ContentManagerInvalidOperationException("Невозможно удалить статус, установленный на каких-то проектах");
+        }
+        
         var status = await GetStatusOrThrow(id, cancellationToken);
         
         projectStatusWriteRepository.Delete(status);

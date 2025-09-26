@@ -1,9 +1,9 @@
-namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+namespace TrafficProcessingApi.ContentManager.Web.Models;
 
 /// <summary>
-/// Модель создания проекта
+/// API-модель создания проекта
 /// </summary>
-public class ProjectCreateModel
+public class ProjectCreateApiModel
 {
     /// <summary>
     /// Название
@@ -36,12 +36,12 @@ public class ProjectCreateModel
     public int Progress { get; set; }
 
     /// <summary>
-    /// Идентификатор статуса проекта
-    /// </summary>
-    public Guid ProjectStatusId { get; set; }
-
-    /// <summary>
     /// Идентификатор картинки
     /// </summary>
     public Guid PictureId { get; set; }
+
+    /// <summary>
+    /// Идентификатор статуса
+    /// </summary>
+    public Guid ProjectStatusId { get; set; }
 }

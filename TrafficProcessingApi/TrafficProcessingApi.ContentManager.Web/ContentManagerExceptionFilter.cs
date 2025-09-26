@@ -35,6 +35,20 @@ public class ContentManagerExceptionFilter : BaseExceptionFilter
                     StatusCode = StatusCodes.Status406NotAcceptable
                 }, context);
                 break;
+            case ContentManagerAccessException ex:
+                SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(ex.Message))
+                {
+                    StatusCode = StatusCodes.Status403Forbidden
+                }, context);
+                break;
+            case ContentManagerValidationException ex:
+                SetDataToContext(
+                    new BadRequestObjectResult(new ApiValidationExceptionDetail { Errors = ex.Errors, })
+                    {
+                        StatusCode = StatusCodes.Status422UnprocessableEntity
+                    },
+                    context);
+                break;
             default:
                 SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(exception.Message)), context);
                 break;

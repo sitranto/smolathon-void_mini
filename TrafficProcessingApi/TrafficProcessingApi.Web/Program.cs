@@ -1,25 +1,46 @@
 using System.Xml.Linq;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using TrafficProcessingApi.Auth.Context;
 using TrafficProcessingApi.Auth.Web;
+using TrafficProcessingApi.Common.Context;
 using TrafficProcessingApi.Common.Context.Extensions;
 using TrafficProcessingApi.Common.Mvc;
 using TrafficProcessingApi.ContentManager.Context;
 using TrafficProcessingApi.ContentManager.Web;
 using TrafficProcessingApi.Web.Extensions;
+
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
 namespace TrafficProcessingApi.Web;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
         var authDbConnectionString = builder.Configuration.GetConnectionString("AuthDbConnection")!;
         var cmsDbConnectionString = builder.Configuration.GetConnectionString("CmsDbConnection")!;
 
+        if (args.Contains("--migrate"))
+        {
+            Console.WriteLine("Выполнение миграций");
+            DbContextBase[] contextList =
+            [
+                new AuthDbContext(BuildOptions<AuthDbContext>(authDbConnectionString)),
+                new ContentManagerDbContext(BuildOptions<ContentManagerDbContext>(cmsDbConnectionString))
+            ];
+
+            foreach (var context in contextList)
+            {
+                await context.MigrateAsync();
+            }
+            
+            Console.WriteLine("Выполнено!");
+            return;
+        }
+        
         builder.Services.AddContext<AuthDbContext>(authDbConnectionString);
         builder.Services.AddContext<ContentManagerDbContext>(cmsDbConnectionString);
 
@@ -101,4 +122,7 @@ public class Program
 
         app.Run();
     }
+
+    private static DbContextOptions<T> BuildOptions<T>(string connectionString) where T : DbContextBase 
+        => new DbContextOptionsBuilder<T>().UseNpgsql(connectionString).Options;
 }

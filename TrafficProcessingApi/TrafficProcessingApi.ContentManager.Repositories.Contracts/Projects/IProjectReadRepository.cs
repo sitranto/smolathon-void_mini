@@ -17,4 +17,14 @@ public interface IProjectReadRepository
     /// Модель не заполнена связанными сущностями
     /// </remarks>
     Task<Project?> GetProjectById(Guid id, CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Есть ли в БД проект с определенным статусом по айди статуса
+    /// </summary>
+    Task<bool> AnyWithStatusId(Guid id, CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Получить неполную модель проекта по имени
+    /// </summary>
+    Task<Project?> GetProjectByName(string name, CancellationToken cancellationToken);
 }
