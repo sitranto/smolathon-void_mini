@@ -102,7 +102,7 @@ export function PartnersSection() {
                 {/* Partners Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {partners.map((partner) => (
-                        <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300 !border-gray-300">
+                        <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300">
                             <CardHeader className="pb-4">
                                 <div className="w-full h-24 bg-gray-100 rounded-lg mb-4 overflow-hidden">
                                     <Image

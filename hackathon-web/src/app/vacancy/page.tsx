@@ -247,7 +247,7 @@ export default function VacanciesPage() {
                 </div>
                 
                 <div className="flex gap-4 mt-6 pt-4 border-t">
-                  <Button type="button" className="flex-1 sm:flex-none" onClick={() => { /* TODO добавить редирект */ }}>
+                  <Button type="button" className="flex-1 sm:flex-none py-1 px-1.5" onClick={() => { /* TODO добавить редирект */ }}>
                     Откликнуться на вакансию
                   </Button>
                 </div>

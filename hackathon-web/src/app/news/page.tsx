@@ -174,9 +174,11 @@ export default function NewsPage() {
                                 транспортной инфраструктуры города.
                             </p>
                             <div className="flex flex-wrap gap-4">
-                                <Button type="button" className="bg-primary hover:bg-primary/90">
-                                    <Bookmark className="w-4 h-4 mr-2"/>
-                                    Подписаться на новости
+                                <Button type="button" className="bg-primary hover:bg-primary/90 py-1 px-1.5">
+                                    <div className={"items-center flex"}>
+                                        <Bookmark className="w-4 h-4 mr-2"/>
+                                        Подписаться на новости
+                                    </div>
                                 </Button>
                             </div>
                         </div>
@@ -235,11 +237,13 @@ export default function NewsPage() {
 
                                 <Button
                                     type="button"
-                                    className="bg-primary hover:bg-primary/90"
+                                    className="bg-primary hover:bg-primary/90 py-1 px-1.5"
                                     onClick={() => handleReadNews(featuredNews)}
                                 >
-                                    Читать полностью
-                                    <ArrowRight className="w-4 h-4 ml-2"/>
+                                    <div className={"items-center flex"}>
+                                        Читать полностью
+                                        <ArrowRight className="w-4 h-4 ml-2"/>
+                                    </div>
                                 </Button>
                             </div>
                         </div>
@@ -336,12 +340,13 @@ export default function NewsPage() {
                                             <div className="flex justify-end">
                                                 <Button
                                                     type="button"
-                                                    className="group-hover:text-primary"
+                                                    className="bg-primary hover:bg-primary-foreground text-white px-1.5 py-1"
                                                     onClick={() => handleReadNews(news)}
                                                 >
-                                                    Читать
-                                                    <ArrowRight
-                                                        className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"/>
+                                                    <div className={"flex items-center space-x-2"}>
+                                                        Читать
+                                                        <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"/>
+                                                    </div>
                                                 </Button>
                                             </div>
                                         </CardContent>
@@ -363,13 +368,13 @@ export default function NewsPage() {
                             {filteredNews.length > 0 && (
                                 <div className="flex justify-center mt-12">
                                     <div className="flex items-center space-x-2">
-                                        <Button type="button">
+                                        <Button type="button" className={"py-1 px-1.5"}>
                                             Предыдущая
                                         </Button>
-                                        <Button type="button" className="bg-primary">1</Button>
-                                        <Button type="button">2</Button>
-                                        <Button type="button">3</Button>
-                                        <Button type="button">
+                                        <Button type="button" className="bg-primary py-1 px-1.5">1</Button>
+                                        <Button type="button" className={"py-1 px-1.5"}>2</Button>
+                                        <Button type="button" className={"py-1 px-1.5"}>3</Button>
+                                        <Button type="button" className={"py-1 px-1.5"}>
                                             Следующая
                                         </Button>
                                     </div>

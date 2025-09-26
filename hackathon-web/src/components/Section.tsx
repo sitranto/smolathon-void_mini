@@ -6,7 +6,7 @@ export default function Section() {
         <div className="relative -mt-20 pb-16">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <Card className="p-6 text-center bg-white shadow-lg !border-gray-300">
+                    <Card className="p-6 text-center bg-white shadow-lg">
                         <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                             <Activity className="w-6 h-6 text-primary" />
                         </div>
@@ -14,7 +14,7 @@ export default function Section() {
                         <p className="text-gray-600">Светофорных объектов</p>
                     </Card>
 
-                    <Card className="p-6 text-center bg-white shadow-lg !border-gray-300">
+                    <Card className="p-6 text-center bg-white shadow-lg">
                         <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                             <MapPin className="w-6 h-6 text-primary" />
                         </div>
@@ -22,7 +22,7 @@ export default function Section() {
                         <p className="text-gray-600">Парковочных зон</p>
                     </Card>
 
-                    <Card className="p-6 text-center bg-white shadow-lg !border-gray-300">
+                    <Card className="p-6 text-center bg-white shadow-lg">
                         <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                             <Clock className="w-6 h-6 text-primary" />
                         </div>
@@ -30,7 +30,7 @@ export default function Section() {
                         <p className="text-gray-600">Мониторинг трафика</p>
                     </Card>
 
-                    <Card className="p-6 text-center bg-white shadow-lg !border-gray-300">
+                    <Card className="p-6 text-center bg-white shadow-lg">
                         <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                             <Users className="w-6 h-6 text-primary" />
                         </div>

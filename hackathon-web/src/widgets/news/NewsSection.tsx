@@ -59,7 +59,7 @@ export function NewsSection() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
                     <Card
-                        className="lg:row-span-2 group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300 h-[400px] sm:h-[500px] lg:h-130 flex flex-col"
+                        className="lg:row-span-2 group hover:shadow-xl transition-all duration-300 overflow-hidden h-[400px] sm:h-[500px] lg:h-130 flex flex-col"
                     >
                         <div className="relative h-[400px] sm:h-[500px] lg:h-130 overflow-hidden">
                             <Image
@@ -111,7 +111,7 @@ export function NewsSection() {
                         {news.slice(1).map((item) => (
                             <Card
                                 key={item.id}
-                                className="group hover:shadow-lg transition-all duration-300 overflow-hidden !border-gray-300 !flex !flex-col !gap-0 min-h-[120px] sm:min-h-[150px]"
+                                className="group hover:shadow-lg transition-all duration-300 overflow-hidden !flex !flex-col !gap-0 min-h-[120px] sm:min-h-[150px]"
                             >
                                 <div className="flex">
                                     <div className="relative w-32 sm:w-48 h-40 sm:h-38.5 flex-shrink-0 overflow-hidden">

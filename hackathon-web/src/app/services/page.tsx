@@ -209,7 +209,7 @@ export default function ServicesPage() {
                                 {services[0].items.map((service, index) => (
                                     <Card
                                         key={index}
-                                        className="group hover:shadow-xl transition-all duration-300 overflow-hidden !flex !flex-col !border-gray-300"
+                                        className="group hover:shadow-xl transition-all duration-300 overflow-hidden !flex !flex-col"
                                     >
                                         <div className="relative h-48 overflow-hidden">
                                             <Image

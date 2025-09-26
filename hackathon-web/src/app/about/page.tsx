@@ -252,7 +252,7 @@ export default function AboutPage() {
             {teamMembers.map((member, index) => (
                 <Card
                     key={index}
-                    className="p-6 text-center bg-white shadow-lg !border-gray-300"
+                    className="p-6 text-center bg-white shadow-lg"
                 >
                   <h3 className="text-2xl font-bold text-gray-900 mb-2">
                     {member.name}
@@ -322,7 +322,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <Card className={"!border-gray-300"}>
+            <Card>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <MapPin className="w-6 h-6 text-primary" />
@@ -340,7 +340,7 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card  className={"!border-gray-300"}>
+            <Card>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <Phone className="w-6 h-6 text-primary" />
@@ -354,7 +354,7 @@ export default function AboutPage() {
               </CardContent>
             </Card>
 
-            <Card  className={"!border-gray-300"}>
+            <Card>
               <CardHeader className="text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
                   <Clock className="w-6 h-6 text-primary" />

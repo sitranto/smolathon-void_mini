@@ -187,7 +187,7 @@ export default function Page() {
                                 <select
                                     value={selectedCategory}
                                     onChange={(e) => setSelectedCategory(e.target.value)}
-                                    className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    className="w-full border-gray-300 p-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent"
                                 >
                                     {categories.map((category) => (
                                         <option key={category} value={category}>
@@ -203,58 +203,60 @@ export default function Page() {
                 {/* Documents Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                     {filteredDocuments.map((doc) => (
-                        <Card key={doc.id} className="hover:shadow-lg transition-shadow">
-                            <CardHeader>
-                                <div className="flex items-start justify-between">
-                                    <div className="flex-1 min-w-0">
-                                        <CardTitle className="text-lg line-clamp-2 mb-2">
-                                            {doc.title}
-                                            {doc.isNew && (
-                                                <Badge className="ml-2 bg-green-100 text-green-800">Новый</Badge>
-                                            )}
-                                        </CardTitle>
-                                        <CardDescription className="text-sm line-clamp-3">
-                                            {doc.description}
-                                        </CardDescription>
-                                    </div>
-                                    <FileText className="w-8 h-8 text-gray-400 flex-shrink-0 ml-2"/>
-                                </div>
-                            </CardHeader>
-
-                            <CardContent>
-                                <div className="space-y-3">
-                                    <div className="flex items-center justify-between text-sm">
-                                        <Badge variant="outline">{doc.category}</Badge>
-                                        <Badge className={getFormatColor(doc.format)}>
-                                            {doc.format}
-                                        </Badge>
-                                    </div>
-
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <Calendar className="w-4 h-4 mr-2"/>
-                                        <span>{doc.date}</span>
-                                    </div>
-
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <span>Размер: {doc.size}</span>
-                                    </div>
-
-                                    <div className="flex gap-2 pt-2">
-                                        <Button type="button" className="flex-1">
-                                            <div className={"flex items-center justify-center"}>
-                                                <Eye className="w-4 h-4 mr-2"/>
-                                                Просмотр
+                        <Card key={doc.id} className="hover:shadow-lg transition-shadow !flex !flex-col">
+                            <div className="flex-1 flex flex-col justify-between p-6">
+                                <div>
+                                    <CardHeader>
+                                        <div className="flex items-start justify-between">
+                                            <div className="flex-1 min-w-0">
+                                                <CardTitle className="text-lg line-clamp-2 mb-2">
+                                                    {doc.title}
+                                                    {doc.isNew && (
+                                                        <Badge className="ml-2 bg-green-100 text-green-800">Новый</Badge>
+                                                    )}
+                                                </CardTitle>
+                                                <CardDescription className="text-sm line-clamp-3">
+                                                    {doc.description}
+                                                </CardDescription>
                                             </div>
-                                        </Button>
-                                        <Button type="button" className="flex-1">
-                                            <div className={"flex items-center justify-center"}>
-                                                <Download className="w-4 h-4 mr-2"/>
-                                                Скачать
-                                            </div>
-                                        </Button>
-                                    </div>
+                                            <FileText className="w-8 h-8 text-gray-400 flex-shrink-0 ml-2"/>
+                                        </div>
+                                    </CardHeader>
+
+                                    <CardContent className="space-y-3 pt-4">
+                                        <div className="flex items-center justify-between text-sm">
+                                            <Badge variant="outline">{doc.category}</Badge>
+                                            <Badge className={getFormatColor(doc.format)}>
+                                                {doc.format}
+                                            </Badge>
+                                        </div>
+
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <Calendar className="w-4 h-4 mr-2"/>
+                                            <span>{doc.date}</span>
+                                        </div>
+
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <span>Размер: {doc.size}</span>
+                                        </div>
+                                    </CardContent>
                                 </div>
-                            </CardContent>
+
+                                <div className="flex gap-2 pt-2">
+                                    <Button type="button" className="flex-1">
+                                        <div className="flex items-center justify-center">
+                                            <Eye className="w-4 h-4 mr-2"/>
+                                            Просмотр
+                                        </div>
+                                    </Button>
+                                    <Button type="button" className="flex-1">
+                                        <div className="flex items-center justify-center">
+                                            <Download className="w-4 h-4 mr-2"/>
+                                            Скачать
+                                        </div>
+                                    </Button>
+                                </div>
+                            </div>
                         </Card>
                     ))}
                 </div>

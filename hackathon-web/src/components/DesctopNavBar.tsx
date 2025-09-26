@@ -14,8 +14,21 @@ export default function DesktopNavBar({ pathname, navItems }: DesktopNavBarProps
     return (
         <nav className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => {
-                const isActive = pathname === item.href;
+                // Особая обработка для "Редактор"
+                if (item.label === "Войти") {
+                    return (
+                        <Link
+                            key={item.href}
+                            href={item.href}
+                            className="px-4 py-2 bg-gray-100 text-gray-600 rounded-md font-medium hover:bg-gray-200 transition-colors"
+                        >
+                            {item.label}
+                        </Link>
+                    );
+                }
 
+                // Обычные пункты меню
+                const isActive = pathname === item.href;
                 return (
                     <Link
                         key={item.href}
