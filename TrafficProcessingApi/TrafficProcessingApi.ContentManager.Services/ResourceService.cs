@@ -51,12 +51,12 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
         };
         
 
-        if (!Directory.Exists(CurrentDirectory))
+        if (!Directory.Exists("/Resources/"))
         {
-            Directory.CreateDirectory(CurrentDirectory);
+            Directory.CreateDirectory("/Resources/");
         }
 
-        var filePath = Path.Combine(CurrentDirectory, model.FileName);
+        var filePath = $"/Resources/{model.FileName}";
 
         await using var stream = new FileStream(filePath, FileMode.Create);
         await model.FileStream.CopyToAsync(stream, cancellationToken);
@@ -71,7 +71,7 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
         var resource = await readRepository.GetResourceByFileName(name,  cancellationToken)
                        ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(CurrentDirectory, name);
+        var filePath = $"/Resources/{name}";
 
         if (!File.Exists(filePath))
         {
@@ -94,7 +94,7 @@ public class ResourceService(IResourceReadRepository readRepository, IResourceWr
         var resource = await readRepository.GetResourceById(id, cancellationToken)
                         ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(CurrentDirectory, resource.Name);
+        var filePath = $"/Resources/{resource.Name}";
 
         if (!File.Exists(filePath))
         {
