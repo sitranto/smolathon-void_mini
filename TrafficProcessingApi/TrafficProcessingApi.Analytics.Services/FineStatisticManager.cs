@@ -4,6 +4,7 @@ using TrafficProcessingApi.Analytics.Repositories.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts.Exceptions;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models.FineStatistic;
+using TrafficProcessingApi.Common.Core.Contracts;
 using TrafficProcessingApi.Context.Contracts;
 
 namespace TrafficProcessingApi.Analytics.Services;
@@ -12,6 +13,7 @@ public class FineStatisticManager(
     IFineStatisticReadRepository fineStatisticsReadRepository,
     IFineStatisticWriteRepository fineStatisticsWriteRepository,
     IAnalyticsUnitOfWork unitOfWork,
+    IIdentityProvider identityProvider,
     IMapper mapper) 
     : IFineStatisticManager,
     IAnalyticsServicesAnchor
@@ -26,6 +28,7 @@ public class FineStatisticManager(
 
     async Task IFineStatisticManager.AddFineStatistic(FineStatisticCreateModel createModel, CancellationToken cancellationToken)
     {
+        CheckRole();
         var entity = mapper.Map<FineStatistic>(createModel);
         fineStatisticsWriteRepository.Add(entity);
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -33,6 +36,7 @@ public class FineStatisticManager(
 
     async Task IFineStatisticManager.UpdateFineStatistic(FineStatisticUpdateModel updateModel, CancellationToken cancellationToken)
     {
+        CheckRole();
         var entity = await fineStatisticsReadRepository.GetById(updateModel.Id, cancellationToken)
                      ?? throw new AnalitycsNotFoundException();
         
@@ -48,10 +52,19 @@ public class FineStatisticManager(
 
     async Task IFineStatisticManager.RemoveFineStatistic(Guid id, CancellationToken cancellationToken)
     {
+        CheckRole();
         var entity = await fineStatisticsReadRepository.GetById(id, cancellationToken)
             ?? throw new AnalitycsNotFoundException();
         
         fineStatisticsWriteRepository.Delete(entity);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
+    private void CheckRole()
+    {
+        if (identityProvider.Role != IdentityConstants.AdminRole)
+        {
+            throw new AnalitycsAccessException();
+        }
     }
 }
