@@ -43,10 +43,10 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
         var vacancy = await vacancyReadRepository.GetById(vacancyUpdate.Id, cancellationToken) 
                       ?? throw new ContentManagerNotFoundException();
 
-        _ = await educationReadRepository.GetById(vacancy.EducationId, cancellationToken) 
+        _ = await educationReadRepository.GetById(vacancyUpdate.EducationId, cancellationToken) 
             ?? throw new ContentManagerNotFoundException();
         
-        _ = await employmentTypeReadRepository.GetById(vacancy.EmploymentTypeId, cancellationToken) 
+        _ = await employmentTypeReadRepository.GetById(vacancyUpdate.EmploymentTypeId, cancellationToken) 
             ?? throw new ContentManagerNotFoundException();
         
         vacancy.Name = vacancyUpdate.Name;
@@ -58,7 +58,6 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
         vacancy.EmploymentTypeId = vacancyUpdate.EmploymentTypeId;
         vacancy.EducationId = vacancyUpdate.EducationId;
         vacancy.Salary = vacancyUpdate.Salary;
-        vacancy.Id = vacancyUpdate.Id;
         
         vacancyWriteRepository.Update(vacancy);
         await unitOfWork.SaveChangesAsync(cancellationToken);

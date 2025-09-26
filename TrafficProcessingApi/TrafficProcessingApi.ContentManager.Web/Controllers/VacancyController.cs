@@ -79,7 +79,7 @@ public class VacancyController(IVacancyService vacancyService, IMapper mapper) :
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
-    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateVacancyRequest vacancy,
+    public async Task<IActionResult> Update(Guid id, UpdateVacancyRequest vacancy,
         CancellationToken cancellationToken)
     {
         var vacancyModel = mapper.Map<VacancyUpdateModel>(vacancy);
