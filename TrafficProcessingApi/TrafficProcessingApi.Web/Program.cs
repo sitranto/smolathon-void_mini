@@ -2,6 +2,8 @@ using System.Xml.Linq;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using TrafficProcessingApi.Analytics.Context;
+using TrafficProcessingApi.Analytics.Web;
 using TrafficProcessingApi.Auth.Context;
 using TrafficProcessingApi.Auth.Web;
 using TrafficProcessingApi.Common.Context;
@@ -22,6 +24,7 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
         var authDbConnectionString = builder.Configuration.GetConnectionString("AuthDbConnection")!;
         var cmsDbConnectionString = builder.Configuration.GetConnectionString("CmsDbConnection")!;
+        var analyticsDbConnectionString = builder.Configuration.GetConnectionString("AnalyticsDbConnection")!;
 
         if (args.Contains("--migrate"))
         {
@@ -29,7 +32,8 @@ public class Program
             DbContextBase[] contextList =
             [
                 new AuthDbContext(BuildOptions<AuthDbContext>(authDbConnectionString)),
-                new ContentManagerDbContext(BuildOptions<ContentManagerDbContext>(cmsDbConnectionString))
+                new ContentManagerDbContext(BuildOptions<ContentManagerDbContext>(cmsDbConnectionString)),
+                new AnalyticsDbContext(BuildOptions<AnalyticsDbContext>(analyticsDbConnectionString))
             ];
 
             foreach (var context in contextList)
@@ -43,9 +47,11 @@ public class Program
         
         builder.Services.AddContext<AuthDbContext>(authDbConnectionString);
         builder.Services.AddContext<ContentManagerDbContext>(cmsDbConnectionString);
+        builder.Services.AddContext<AnalyticsDbContext>(analyticsDbConnectionString);
 
         builder.Services.ConfigureAuth(builder.Configuration);
         builder.Services.ConfigureCms();
+        builder.Services.ConfigureAnalytics();
         builder.Services.AddCommon();
         builder.Services.RegisterAutoMapper();
         builder.Services.AddSwaggerGen(options =>
