@@ -7,8 +7,8 @@ namespace TrafficProcessingApi.ContentManager.Repositories;
 
 public class EducationReadRepository(IContentManagerReader reader) : IEducationReadRepository, IContentManagerRepositoriesAnchor
 {
-    public async Task<Education?> GetById(Guid vacancyId, CancellationToken cancellationToken)
+    public async Task<Education?> GetById(Guid id, CancellationToken cancellationToken)
     {
-        return await reader.Read<Education>().SingleOrDefaultAsync(x => x.Id == vacancyId, cancellationToken);
+        return await reader.Read<Education>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
     }
 }

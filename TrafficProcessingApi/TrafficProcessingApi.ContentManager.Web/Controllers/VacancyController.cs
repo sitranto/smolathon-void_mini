@@ -33,7 +33,7 @@ public class VacancyController(IVacancyService vacancyService, IMapper mapper) :
     /// Получить все вакансии
     /// </summary>
     [HttpGet("All")]
-    [ApiOk(typeof(ICollection<Vacancy>))]
+    [ApiOk(typeof(ICollection<VacancyModel>))]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
         var vacancies = await vacancyService.GetAll(cancellationToken);

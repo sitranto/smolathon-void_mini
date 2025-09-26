@@ -11,7 +11,7 @@ public interface IResourceService
     /// <summary>
     /// Получить данные ресурса по идентификатору
     /// </summary>
-    public Task<List<ResourceModel>> GetAll(ResourceFilter filter, CancellationToken cancellationToken);
+    public Task<ICollection<ResourceModel>> GetAll(ResourceFilter filter, CancellationToken cancellationToken);
     
     /// <summary>
     /// Получить данные ресурса по имени
