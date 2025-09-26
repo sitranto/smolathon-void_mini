@@ -17,23 +17,15 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription} fro
 import {
     Tabs,
     TabsContent,
-    TabsList,
-    TabsTrigger,
 } from "@/components/Tabs";
 import {
     Car,
     MapPin,
-    Camera,
     FileText,
-    Wrench,
-    Shield,
     ArrowRight,
     Clock,
     CheckCircle,
-    AlertCircle,
-    Download,
     Phone,
-    Mail,
     Calculator,
 } from "lucide-react";
 import {useState} from "react";
@@ -144,6 +136,12 @@ export default function ServicesPage() {
         }
     };
 
+    const isFormValidForCalculation =
+        formData.contactName.trim() !== "" &&
+        formData.contactPhone.trim() !== "" &&
+        formData.address.trim() !== "" &&
+        formData.vehicleType !== "";
+
     const handleFormSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         // Имитация отправки заявки
@@ -211,7 +209,7 @@ export default function ServicesPage() {
                                 {services[0].items.map((service, index) => (
                                     <Card
                                         key={index}
-                                        className="group hover:shadow-xl transition-all duration-300 overflow-hidden"
+                                        className="group hover:shadow-xl transition-all duration-300 overflow-hidden !flex !flex-col"
                                     >
                                         <div className="relative h-48 overflow-hidden">
                                             <Image
@@ -236,49 +234,53 @@ export default function ServicesPage() {
                                             </div>
                                         </div>
 
-                                        <CardHeader>
-                                            <CardTitle className="group-hover:text-primary transition-colors">
-                                                {service.title}
-                                            </CardTitle>
-                                            <CardDescription className="text-gray-600">
-                                                {service.description}
-                                            </CardDescription>
-                                        </CardHeader>
-
-                                        <CardContent className="space-y-4">
-                                            <div className="flex items-center space-x-2 text-sm text-gray-600">
-                                                <Clock className="w-4 h-4"/>
-                                                <span>{service.duration}</span>
-                                            </div>
-
+                                        <div className="flex-1 flex flex-col justify-between p-6">
                                             <div>
-                                                <h4 className="font-medium text-gray-900 mb-2">
-                                                    Необходимые документы:
-                                                </h4>
-                                                <ul className="space-y-1">
-                                                    {service.requirements.map(
-                                                        (req, reqIndex) => (
-                                                            <li
-                                                                key={reqIndex}
-                                                                className="flex items-center space-x-2 text-sm text-gray-600"
-                                                            >
-                                                                <CheckCircle className="w-3 h-3 text-primary"/>
-                                                                <span>{req}</span>
-                                                            </li>
-                                                        ),
-                                                    )}
-                                                </ul>
+                                                <CardHeader>
+                                                    <CardTitle className="group-hover:text-primary transition-colors">
+                                                        {service.title}
+                                                    </CardTitle>
+                                                    <CardDescription className="text-gray-600">
+                                                        {service.description}
+                                                    </CardDescription>
+                                                </CardHeader>
+
+                                                <CardContent className="space-y-4 pt-4">
+                                                    <div className="flex items-center space-x-2 text-sm text-gray-600">
+                                                        <Clock className="w-4 h-4"/>
+                                                        <span>{service.duration}</span>
+                                                    </div>
+
+                                                    <div>
+                                                        <h4 className="font-medium text-gray-900 mb-2">
+                                                            Необходимые документы:
+                                                        </h4>
+                                                        <ul className="space-y-1">
+                                                            {service.requirements.map((req, reqIndex) => (
+                                                                <li
+                                                                    key={reqIndex}
+                                                                    className="flex items-center space-x-2 text-sm text-gray-600"
+                                                                >
+                                                                    <CheckCircle className="w-3 h-3 text-primary"/>
+                                                                    <span>{req}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                </CardContent>
                                             </div>
 
                                             <Button
                                                 type="button"
-                                                className="w-full bg-primary hover:bg-primary/90"
+                                                className="w-full bg-primary hover:bg-primary/90 mt-auto py-1.5"
                                                 onClick={() => openForm(service.title)}
                                             >
-                                                Подать заявление
-                                                <ArrowRight className="w-4 h-4 ml-2"/>
+                                                <div className={"flex items-center justify-center"}>
+                                                    Подать заявление
+                                                    <ArrowRight className="w-4 h-4 ml-2"/>
+                                                </div>
                                             </Button>
-                                        </CardContent>
+                                        </div>
                                     </Card>
                                 ))}
                             </div>
@@ -353,10 +355,13 @@ export default function ServicesPage() {
 
             {/* Application Form Modal */}
             <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white">
                     <DialogHeader>
-                        <DialogTitle>Подача заявления на услугу</DialogTitle>
-                        <DialogDescription>
+                        {/* Основной заголовок — тёмный */}
+                        <DialogTitle className="text-gray-900">Подача заявления на услугу</DialogTitle>
+
+                        {/* Подзаголовок — тёмный */}
+                        <DialogDescription className="text-gray-700">
                             {selectedService && `Заполните форму для получения услуги: ${selectedService}`}
                         </DialogDescription>
                     </DialogHeader>
@@ -364,7 +369,10 @@ export default function ServicesPage() {
                     <form onSubmit={handleFormSubmit} className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                                <Label htmlFor="contactName">ФИО заявителя *</Label>
+                                {/* Label — тёмный */}
+                                <Label htmlFor="contactName" className="text-gray-900">
+                                    ФИО заявителя *
+                                </Label>
                                 <Input
                                     id="contactName"
                                     value={formData.contactName}
@@ -375,7 +383,9 @@ export default function ServicesPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="contactPhone">Телефон *</Label>
+                                <Label htmlFor="contactPhone" className="text-gray-900">
+                                    Телефон *
+                                </Label>
                                 <Input
                                     id="contactPhone"
                                     type="tel"
@@ -388,7 +398,9 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="contactEmail">Email</Label>
+                            <Label htmlFor="contactEmail" className="text-gray-900">
+                                Email
+                            </Label>
                             <Input
                                 id="contactEmail"
                                 type="email"
@@ -399,7 +411,9 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="address">Адрес *</Label>
+                            <Label htmlFor="address" className="text-gray-900">
+                                Адрес *
+                            </Label>
                             <Input
                                 id="address"
                                 value={formData.address}
@@ -410,7 +424,9 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="vehicleType">Тип транспортного средства *</Label>
+                            <Label htmlFor="vehicleType" className="text-gray-900">
+                                Тип транспортного средства *
+                            </Label>
                             <Select
                                 value={formData.vehicleType}
                                 onValueChange={(value: any) => {
@@ -432,7 +448,9 @@ export default function ServicesPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="description">Дополнительная информация</Label>
+                            <Label htmlFor="description" className="text-gray-900">
+                                Дополнительная информация
+                            </Label>
                             <Textarea
                                 id="description"
                                 value={formData.description}
@@ -445,13 +463,22 @@ export default function ServicesPage() {
                         {/* Cost Calculator */}
                         <div className="border rounded-lg p-4 bg-gray-50">
                             <div className="flex items-center justify-between mb-3">
+                                {/* Заголовок калькулятора — тёмный */}
                                 <h4 className="font-medium text-gray-900">Расчет стоимости услуги</h4>
                                 <Button
                                     type="button"
                                     onClick={calculateCost}
+                                    disabled={!isFormValidForCalculation}
+                                    className={`py-1 px-2 flex items-center justify-center ${
+                                        !isFormValidForCalculation
+                                            ? 'opacity-50 cursor-not-allowed bg-gray-200 text-gray-500 hover:bg-gray-200'
+                                            : ''
+                                    }`}
                                 >
-                                    <Calculator className="w-4 h-4 mr-2"/>
-                                    Рассчитать
+                                    <div className="flex items-center justify-center">
+                                        <Calculator className="w-4 h-4 mr-2"/>
+                                        Рассчитать
+                                    </div>
                                 </Button>
                             </div>
 
@@ -459,8 +486,7 @@ export default function ServicesPage() {
                                 <div className="bg-white p-3 rounded border">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-gray-600">Предварительная стоимость:</span>
-                                        <span
-                                            className="font-bold text-lg text-primary">{calculatedCost.toLocaleString()} ₽</span>
+                                        <span className="font-bold text-lg text-primary">{calculatedCost.toLocaleString()} ₽</span>
                                     </div>
                                     <p className="text-xs text-gray-500 mt-1">
                                         * Окончательная стоимость может изменяться в зависимости от конкретных условий
@@ -478,7 +504,18 @@ export default function ServicesPage() {
                         <div className="flex gap-4 pt-4">
                             <Button
                                 type="button"
-                                onClick={() => setIsFormOpen(false)}
+                                onClick={() => {
+                                    setIsFormOpen(false);
+                                    setFormData({
+                                        address: "",
+                                        vehicleType: "",
+                                        contactName: "",
+                                        contactPhone: "",
+                                        contactEmail: "",
+                                        description: ""
+                                    });
+                                    setCalculatedCost(null);
+                                }}
                                 className="flex-1"
                             >
                                 Отмена
