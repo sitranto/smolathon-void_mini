@@ -11,4 +11,9 @@ public class EmploymentTypeReadRepository(IContentManagerReader reader) :  IEmpl
     {
         return await reader.Read<EmploymentType>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
     }
+
+    public async Task<ICollection<EmploymentType>> GetAll(CancellationToken cancellationToken)
+    {
+        return await reader.Read<EmploymentType>().ToListAsync(cancellationToken);
+    }
 }

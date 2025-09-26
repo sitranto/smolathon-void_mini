@@ -32,7 +32,7 @@ public class VacancyController(IVacancyService vacancyService, IMapper mapper) :
     /// <summary>
     /// Получить все вакансии
     /// </summary>
-    [HttpGet("All")]
+    [HttpGet]
     [ApiOk(typeof(ICollection<VacancyModel>))]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
@@ -53,6 +53,28 @@ public class VacancyController(IVacancyService vacancyService, IMapper mapper) :
     {
         await vacancyService.Delete(id, cancellationToken);
         return Ok();
+    }
+
+    /// <summary>
+    /// Получить все уровни образования
+    /// </summary>
+    [HttpGet("Educations")]
+    [ApiOk(typeof(ICollection<Education>))]
+    public async Task<IActionResult> GetEducationAll(CancellationToken cancellationToken)
+    {
+        var educations = await vacancyService.GetEducationAll(cancellationToken);
+        return Ok(educations);
+    }
+    
+    /// <summary>
+    /// Получить все типы занятости
+    /// </summary>
+    [HttpGet("EmploymentTypes")]
+    [ApiOk(typeof(ICollection<EmploymentType>))]
+    public async Task<IActionResult> GetEmploymentTypeAll(CancellationToken cancellationToken)
+    {
+        var employmentTypes = await vacancyService.GetEmploymentTypeAll(cancellationToken);
+        return Ok(employmentTypes);
     }
 
     /// <summary>

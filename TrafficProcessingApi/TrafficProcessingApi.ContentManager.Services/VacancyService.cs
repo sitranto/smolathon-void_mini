@@ -81,7 +81,17 @@ public class VacancyService(IContentManagerUnitOfWork unitOfWork, IVacancyReadRe
         
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
-    
+
+    public async Task<ICollection<Education>> GetEducationAll(CancellationToken cancellationToken)
+    {
+        return await educationReadRepository.GetAll(cancellationToken);
+    }
+
+    public async Task<ICollection<EmploymentType>> GetEmploymentTypeAll(CancellationToken cancellationToken)
+    {
+        return await employmentTypeReadRepository.GetAll(cancellationToken);
+    }
+
     private void ThrowIfCannotChangeVacancy()
     {
         if (identityProvider.Role != IdentityConstants.EditorRole && identityProvider.Role != IdentityConstants.AdminRole)
