@@ -1,0 +1,3 @@
+﻿namespace TrafficProcessingApi.Analytics.Services;
+
+public interface IAnalyticsServicesAnchor;
