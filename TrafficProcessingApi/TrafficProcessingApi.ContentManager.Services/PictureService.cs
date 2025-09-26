@@ -4,7 +4,7 @@ using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 namespace TrafficProcessingApi.ContentManager.Services;
 
@@ -15,12 +15,13 @@ public class PictureService(
     IIdentityProvider identityProvider,
     IPictureWriteRepository writeRepository) : IPictureService, IContentManagerServicesAnchor
 {
-    async Task<PictureFileModel> IPictureService.GetPictureStreamById(Guid id, CancellationToken cancellationToken)
+    private readonly string CurrentDirectory =  Path.Combine(Directory.GetCurrentDirectory(), "Images");
+    async Task<PictureFileModel> IPictureService.GetPictureById(Guid id, CancellationToken cancellationToken)
     {
         var result = await readRepository.GetById(id, cancellationToken)
                ?? throw new ContentManagerNotFoundException();
         
-        var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Pictures", result.Name);
+        var filePath = Path.Combine(CurrentDirectory, result.Name);
 
         if (!File.Exists(filePath))
         {
@@ -57,14 +58,13 @@ public class PictureService(
             MimeType = model.MimeType
         };
         
-        var directoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Images");
 
-        if (!Directory.Exists(directoryPath))
+        if (!Directory.Exists(CurrentDirectory))
         {
-            Directory.CreateDirectory(directoryPath);
+            Directory.CreateDirectory(CurrentDirectory);
         }
 
-        var filePath = Path.Combine(directoryPath, model.Name);
+        var filePath = Path.Combine(CurrentDirectory, model.Name);
 
         await using var stream = new FileStream(filePath, FileMode.Create);
         await model.FileStream.CopyToAsync(stream, cancellationToken);
@@ -77,5 +77,22 @@ public class PictureService(
     async Task<ICollection<Picture>> IPictureService.GetPicturAll(CancellationToken cancellationToken)
     {
         return await readRepository.GetAll(cancellationToken);
+    }
+
+    public async Task Delete(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await readRepository.GetById(id, cancellationToken)
+                     ?? throw new ContentManagerNotFoundException();
+        
+        var filePath = Path.Combine(CurrentDirectory, result.Name);
+        if (!File.Exists(filePath))
+        {
+            throw new ContentManagerNotFoundException();
+        }
+        
+        writeRepository.Delete(result);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        
+        File.Delete(filePath);
     }
 }

@@ -10,4 +10,5 @@
       <ProjectReference Include="..\TrafficProcessingApi.Common.Entities.Contracts\TrafficProcessingApi.Common.Entities.Contracts.csproj" />
     </ItemGroup>
 
+
 </Project>

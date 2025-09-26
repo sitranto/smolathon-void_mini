@@ -1,23 +1,23 @@
-﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 /// <summary>
-/// Модель файла ресурса
+/// Модель файла изображения
 /// </summary>
-public class ResourceFileModel
+public class PictureFileModel
 {
     /// <summary>
-    /// Поток файла
+    /// Поток изображения
     /// </summary>
     public required Stream FileStream { get; set; }
     
     /// <summary>
-    /// Название файла
+    /// Название изображения
     /// </summary>
     public required string FileName { get; set; }
     
     /// <summary>
-    /// Mime type ресурса
+    /// Mime type изображения
     /// </summary>
     public required string MimeType { get; set; }
-    
+
 }

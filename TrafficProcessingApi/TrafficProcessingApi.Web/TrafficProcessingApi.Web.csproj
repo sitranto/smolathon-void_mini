@@ -24,4 +24,9 @@
       <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Web\TrafficProcessingApi.ContentManager.Web.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Images\" />
+      <Folder Include="Resources\" />
+    </ItemGroup>
+
 </Project>
