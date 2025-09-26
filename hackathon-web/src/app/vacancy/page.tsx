@@ -31,7 +31,8 @@ export default function VacanciesPage() {
         "Подготовка технической документации"
       ],
       isNew: true,
-      deadline: "2024-04-15"
+      deadline: "2024-04-15",
+      link: "https://spb.hh.ru/"
     },
     {
       id: 2,
@@ -56,7 +57,8 @@ export default function VacanciesPage() {
         "Контроль выполнения работ по ОДД"
       ],
       isNew: false,
-      deadline: "2024-03-30"
+      deadline: "2024-03-30",
+      link: "https://spb.hh.ru/"
     },
     {
       id: 3,
@@ -81,7 +83,8 @@ export default function VacanciesPage() {
         "Проведение плановых осмотров"
       ],
       isNew: true,
-      deadline: "2024-04-20"
+      deadline: "2024-04-20",
+      link: "https://spb.hh.ru/"
     },
     {
       id: 4,
@@ -106,7 +109,8 @@ export default function VacanciesPage() {
         "Визуализация результатов анализа"
       ],
       isNew: false,
-      deadline: "2024-04-10"
+      deadline: "2024-04-10",
+      link: "https://spb.hh.ru/"
     }
   ];
 
@@ -247,7 +251,8 @@ export default function VacanciesPage() {
                 </div>
                 
                 <div className="flex gap-4 mt-6 pt-4 border-t">
-                  <Button type="button" className="flex-1 sm:flex-none py-1 px-1.5" onClick={() => { /* TODO добавить редирект */ }}>
+                  <Button type="button" className="flex-1 sm:flex-none py-1 px-1.5"
+                  onClick={() => { window.open(`${vacancy.link}`, '_blank', 'noopener,noreferrer'); }}>
                     Откликнуться на вакансию
                   </Button>
                 </div>
