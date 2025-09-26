@@ -1,5 +1,5 @@
 ﻿using TrafficProcessingApi.ContentManager.Repositories.Contracts;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 
@@ -27,5 +27,10 @@ public interface IResourceService
     /// Получить поток по имени файла
     /// </summary>
     public Task<ResourceFileModel> GetStreamByFileName(string name, CancellationToken cancellationToken);
+    
+    /// <summary>
+    /// Удалить ресурс по идентификатору
+    /// </summary>
+    public Task DeleteById(Guid id, CancellationToken cancellationToken);
     
 }

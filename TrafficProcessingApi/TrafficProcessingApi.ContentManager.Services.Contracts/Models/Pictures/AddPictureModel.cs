@@ -1,4 +1,4 @@
-﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.Pictures;
 
 /// <summary>
 /// Модель на добавление изображения

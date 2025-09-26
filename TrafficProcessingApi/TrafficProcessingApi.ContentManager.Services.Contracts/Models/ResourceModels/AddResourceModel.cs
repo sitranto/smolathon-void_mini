@@ -1,4 +1,4 @@
-﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models;
+﻿namespace TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 
 /// <summary>
 /// Модель на добавление ресурса

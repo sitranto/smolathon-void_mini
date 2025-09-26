@@ -15,5 +15,13 @@ public class MaterialConfiguration : IContentManagerConfiguration, IEntityTypeCo
         builder.HasOne(x => x.MaterialType)
             .WithMany()
             .HasForeignKey(x => x.MaterialTypeId);
+        
+        builder.HasOne(x => x.Picture)
+            .WithMany()
+            .HasForeignKey(x => x.PictureId);
+        
+        builder.HasOne(x => x.Tag)
+            .WithMany()
+            .HasForeignKey(x => x.TagId);
     }
 }

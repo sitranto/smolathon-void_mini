@@ -41,9 +41,15 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.Property<Guid>("MaterialTypeId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("PictureId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Preview")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<Guid>("TagId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -53,49 +59,11 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
 
                     b.HasIndex("MaterialTypeId");
 
-                    b.ToTable("Material", (string)null);
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("MaterialId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("PictureId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MaterialId");
-
                     b.HasIndex("PictureId");
-
-                    b.ToTable("MaterialPicture", (string)null);
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("MaterialId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("TagId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("MaterialId");
 
                     b.HasIndex("TagId");
 
-                    b.ToTable("MaterialTag", (string)null);
+                    b.ToTable("Material", (string)null);
                 });
 
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialType", b =>
@@ -263,33 +231,9 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("MaterialType");
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialPicture", b =>
-                {
-                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Material", "Material")
-                        .WithMany()
-                        .HasForeignKey("MaterialId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("TrafficProcessingApi.ContentManager.Entities.Picture", "Picture")
                         .WithMany()
                         .HasForeignKey("PictureId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Material");
-
-                    b.Navigation("Picture");
-                });
-
-            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.MaterialTag", b =>
-                {
-                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Material", "Material")
-                        .WithMany()
-                        .HasForeignKey("MaterialId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -299,7 +243,9 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Material");
+                    b.Navigation("MaterialType");
+
+                    b.Navigation("Picture");
 
                     b.Navigation("Tag");
                 });

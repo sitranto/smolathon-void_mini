@@ -28,6 +28,11 @@ public class Material : EntityBase
     public bool IsActive { get; set; } 
     
     /// <summary>
+    /// Идентификатор изображения
+    /// </summary>
+    public Guid PictureId { get; set; }
+    
+    /// <summary>
     /// Дата создания
     /// </summary>
     public DateTime CreatedDate { get; set; }
@@ -38,7 +43,22 @@ public class Material : EntityBase
     public Guid MaterialTypeId { get; set; }
     
     /// <summary>
+    /// Идентификатор тега
+    /// </summary>
+    public Guid TagId { get; set; }
+    
+    /// <summary>
     /// Навигационное свойство
     /// </summary>
     public required MaterialType MaterialType { get; set; }
+    
+    /// <summary>
+    /// Навигационное свойство
+    /// </summary>
+    public required Picture Picture { get; set; }
+    
+    /// <summary>
+    /// Навигационное свойство
+    /// </summary>
+    public required Tag Tag { get; set; }
 }

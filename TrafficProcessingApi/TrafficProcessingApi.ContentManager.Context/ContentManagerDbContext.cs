@@ -3,6 +3,7 @@ using TrafficProcessingApi.Common.Context;
 using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Entities.Configuration;
+using TrafficProcessingApi.ContentManager.Entities.Contracts;
 
 namespace TrafficProcessingApi.ContentManager.Context;
 
@@ -16,8 +17,8 @@ public class ContentManagerDbContext(DbContextOptions<ContentManagerDbContext> o
     {
         MaterialType[] materialTypes =
         [
-            new() { Name = "Новость" },
-            new() { Name = "Статья" }
+            new() { Name = MaterialTypeConstants.NewsName },
+            new() { Name = MaterialTypeConstants.ArticleName }
         ];
 
         Tag[] tags =

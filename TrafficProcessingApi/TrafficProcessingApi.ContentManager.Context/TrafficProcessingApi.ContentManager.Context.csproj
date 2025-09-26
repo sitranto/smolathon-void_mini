@@ -10,6 +10,7 @@
       <ProjectReference Include="..\TrafficProcessingApi.Common.Context\TrafficProcessingApi.Common.Context.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Context.Contracts\TrafficProcessingApi.ContentManager.Context.Contracts.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Entities.Configuration\TrafficProcessingApi.ContentManager.Entities.Configuration.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.ContentManager.Entities.Contracts\TrafficProcessingApi.ContentManager.Entities.Contracts.csproj" />
     </ItemGroup>
 
 </Project>
