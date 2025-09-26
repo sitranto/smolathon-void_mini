@@ -1,10 +1,6 @@
 services:
   api:
     image: prtsiehackhathon/traffic-processing-api
-    build:
-      context: ../
-      dockerfile: Dockerfile
-      network: host
     ports:
       - "1337:5000"
     depends_on:
@@ -21,11 +17,7 @@ services:
     restart: on-failure
 
   migrations:
-    image: traffic_processing_api
-    build:
-      context: ../
-      dockerfile: Dockerfile
-      network: host
+    image: prtsiehackhathon/traffic-processing-api
     command: ["--migrate"]
     depends_on:
       authdb:
