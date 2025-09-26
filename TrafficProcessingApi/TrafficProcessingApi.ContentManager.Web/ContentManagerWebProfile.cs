@@ -2,7 +2,7 @@ using AutoMapper;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Materials;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Projects;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Resources;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 using TrafficProcessingApi.ContentManager.Web.Models;
 
 namespace TrafficProcessingApi.ContentManager.Web;

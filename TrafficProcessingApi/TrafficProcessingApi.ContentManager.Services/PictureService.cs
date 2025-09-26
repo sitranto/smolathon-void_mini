@@ -16,7 +16,7 @@ public class PictureService(
     IPictureWriteRepository writeRepository) : IPictureService, IContentManagerServicesAnchor
 {
     private readonly string CurrentDirectory =  Path.Combine(Directory.GetCurrentDirectory(), "Images");
-    async Task<PictureFileModel> IPictureService.GetPictureStreamById(Guid id, CancellationToken cancellationToken)
+    async Task<PictureFileModel> IPictureService.GetPictureById(Guid id, CancellationToken cancellationToken)
     {
         var result = await readRepository.GetById(id, cancellationToken)
                ?? throw new ContentManagerNotFoundException();

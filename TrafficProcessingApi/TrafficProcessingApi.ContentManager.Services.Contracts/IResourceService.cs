@@ -1,5 +1,5 @@
 ﻿using TrafficProcessingApi.ContentManager.Repositories.Contracts;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Resources;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 
 namespace TrafficProcessingApi.ContentManager.Services.Contracts;
 

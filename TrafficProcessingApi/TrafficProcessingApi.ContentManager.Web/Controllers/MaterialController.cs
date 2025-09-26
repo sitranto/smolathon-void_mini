@@ -32,7 +32,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// <summary>
     /// Получить все типы материалов
     /// </summary>
-    [HttpGet("material-types")]
+    [HttpGet("MaterialTypes")]
     [ApiOk(typeof(ICollection<MaterialType>))]
     public async Task<IActionResult> GetAllMaterialTypes(CancellationToken cancellationToken)
     {
@@ -43,7 +43,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// <summary>
     /// Получить все теги
     /// </summary>
-    [HttpGet("tags")]
+    [HttpGet("Tags")]
     [ApiOk(typeof(ICollection<Tag>))]
     public async Task<IActionResult> GetAllTag(CancellationToken cancellationToken)
     {
@@ -54,7 +54,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// <summary>
     /// Получить все новости
     /// </summary>
-    [HttpGet("news")]
+    [HttpGet("News")]
     [ApiOk(typeof(ICollection<MaterialModel>))]
     public async Task<IActionResult> GetAllNews(CancellationToken cancellationToken)
     {
@@ -65,7 +65,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// <summary>
     /// Получить все статьи
     /// </summary>
-    [HttpGet("articles")]
+    [HttpGet("Articles")]
     [ApiOk(typeof(ICollection<MaterialModel>))]
     public async Task<IActionResult> GetAllArticles(CancellationToken cancellationToken)
     {
@@ -78,6 +78,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpDelete("{id:guid}")]
     [ApiOk]
+    [ApiNotFound]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
@@ -92,7 +93,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpPost]
     [ApiOk]
-    [ApiNotAcceptable]
+    [ApiNotFound]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]

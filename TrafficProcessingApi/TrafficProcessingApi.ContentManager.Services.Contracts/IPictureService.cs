@@ -11,7 +11,7 @@ public interface IPictureService
     /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
-    public Task<PictureFileModel> GetPictureStreamById(Guid id, CancellationToken cancellationToken);
+    public Task<PictureFileModel> GetPictureById(Guid id, CancellationToken cancellationToken);
     
     /// <summary>
     /// Загрузить изображение 

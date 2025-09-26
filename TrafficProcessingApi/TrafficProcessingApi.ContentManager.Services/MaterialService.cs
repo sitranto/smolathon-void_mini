@@ -30,12 +30,7 @@ public class MaterialService(IContentManagerUnitOfWork unitOfWork, IMaterialRead
     {
         return await materialTypeReadRepository.GetAll(cancellationToken);
     }
-
-    public async Task<ICollection<MaterialType>> GetMaterialTypes(Guid id, CancellationToken cancellationToken)
-    {
-        return await materialTypeReadRepository.GetAll(cancellationToken);
-    }
-
+    
     public async Task<ICollection<MaterialModel>> GetAll(string materialTypeName, CancellationToken cancellationToken)
     {
         var materials = await materialReadRepository.GetAllMaterials(cancellationToken); 
@@ -81,6 +76,10 @@ public class MaterialService(IContentManagerUnitOfWork unitOfWork, IMaterialRead
         
         _ = await pictureReadRepository.GetById(updateMaterialModel.PictureId, cancellationToken)
                         ?? throw new ContentManagerNotFoundException();
+        
+        _ = await tagReadRepository.GetById(updateMaterialModel.TagId, cancellationToken) 
+            ?? throw new ContentManagerNotFoundException();
+        
 
         materialEntity.Title = updateMaterialModel.Title;
         materialEntity.Content = updateMaterialModel.Content;
@@ -102,4 +101,5 @@ public class MaterialService(IContentManagerUnitOfWork unitOfWork, IMaterialRead
             throw new ContentManagerAccessException();
         }
     }
+    
 }

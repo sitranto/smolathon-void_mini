@@ -6,7 +6,7 @@ using TrafficProcessingApi.Common.Mvc.Attributes;
 using TrafficProcessingApi.ContentManager.Repositories.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts;
 using TrafficProcessingApi.ContentManager.Services.Contracts.Exceptions;
-using TrafficProcessingApi.ContentManager.Services.Contracts.Models.Resources;
+using TrafficProcessingApi.ContentManager.Services.Contracts.Models.ResourceModels;
 using TrafficProcessingApi.ContentManager.Web.Models;
 
 namespace TrafficProcessingApi.ContentManager.Web.Controllers;
@@ -23,7 +23,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// <summary>
     /// Добавить ресурс на сервер
     /// </summary>
-    [HttpPost("load")]
+    [HttpPost("Load")]
     [ApiNotAcceptable]
     [ApiOk]
     [ApiForbidden]
@@ -42,8 +42,8 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// Удалить ресурс по идентификатору
     /// </summary>
     [HttpDelete("{id:guid}")]
-    [ApiNotAcceptable]
     [ApiOk]
+    [ApiNotFound]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
@@ -70,7 +70,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// <summary>
     /// Получить все данные ресурсов
     /// </summary>
-    [HttpGet("all")]
+    [HttpGet("All")]
     [ApiOk(typeof(List<ResourceModel>))]
     public async Task<IActionResult> GetResourceAll([FromQuery] ResourceFilter filter ,CancellationToken cancellationToken)
     {
@@ -82,7 +82,7 @@ public class ResourceController(IResourceService resourceService, IMapper mapper
     /// <summary>
     /// Получить ресурс по название
     /// </summary>
-    [HttpGet("file")]
+    [HttpGet("File")]
     [ApiOk]
     [ApiNotFound]
     public async Task<IActionResult> GetFileByName([FromQuery] string name, CancellationToken cancellationToken)

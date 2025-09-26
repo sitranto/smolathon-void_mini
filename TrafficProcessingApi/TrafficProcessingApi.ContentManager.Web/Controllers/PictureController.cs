@@ -56,7 +56,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     [ApiNotFound]
     public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
     {
-        var model = await pictureService.GetPictureStreamById(id, cancellationToken);
+        var model = await pictureService.GetPictureById(id, cancellationToken);
         return File(model.FileStream, model.MimeType, model.FileName);
     }
 
