@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import {useRouter} from "next/navigation";
 
 const services = [
     {
@@ -38,6 +39,8 @@ const services = [
 ];
 
 export function ServicesSection() {
+    const { replace } = useRouter();
+
     return (
         <section id="services" className="py-16 bg-gray-50">
             <div className="container mx-auto px-4">
@@ -53,7 +56,7 @@ export function ServicesSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-8">
                     {services.map((service, index) => (
-                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden !border-gray-300">
+                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
                             <div className="relative h-48 overflow-hidden">
                                 <Image
                                     src={service.image}
@@ -79,10 +82,10 @@ export function ServicesSection() {
                                 </CardDescription>
                             </CardHeader>
 
-                            <CardContent className="pt-0">
-                                <Button type={"button"} onClick={() => {}} className="p-2 h-auto bg-primary hover:bg-primary">
+                            <CardContent className="pt-0 mt-auto">
+                                <Button type={"button"} onClick={() => {}} className="p-2 bg-primary hover:bg-primary">
                                     <div className="flex items-center justify-center">
-                                    Подробнее
+                                        <Link href={"/services"}>Подробнее</Link>
                                     <ArrowRight className="w-4 h-4 ml-0 group-hover:translate-x-1 transition-transform" />
                                     </div>
                                 </Button>

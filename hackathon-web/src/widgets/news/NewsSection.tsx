@@ -89,13 +89,6 @@ export function NewsSection() {
                                 <CardDescription className="text-white/90 mb-4">
                                     {news[0].description}
                                 </CardDescription>
-                                <Button type={"button"}
-                                        className="border-white text-white hover:bg-white hover:text-primary">
-                                    <div className={"flex items-center py-2 px-4"}>
-                                        Читать далее
-                                        <ArrowRight className="w-4 h-4 ml-2"/>
-                                    </div>
-                                </Button>
                             </div>
                         </div>
                     </Card>

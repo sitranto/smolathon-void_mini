@@ -5,12 +5,12 @@ interface NavItem {
     label: string;
 }
 
-interface DesktopNavBarProps {
+interface DesktopNavbarProps {
     pathname: string;
     navItems: NavItem[];
 }
 
-export default function DesktopNavBar({ pathname, navItems }: DesktopNavBarProps) {
+export default function DesktopNavbar({ pathname, navItems }: DesktopNavbarProps) {
     return (
         <nav className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => {

@@ -2,9 +2,9 @@
 
 import { Phone, Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
-import MobileNavBar from "@/components/MobileNavBar";
+import MobileNavbar from "@/components/MobileNavbar";
 import Image from "next/image";
-import DesktopNavBar from "@/components/DesctopNavBar";
+import DesktopNavbar from "@/components/DesktopNavbar";
 
 export function Header() {
     const pathname = usePathname();
@@ -62,10 +62,10 @@ export function Header() {
                     </div>
 
                     {/* Desktop Navigation */}
-                    <DesktopNavBar pathname={pathname} navItems={navItems} />
+                    <DesktopNavbar pathname={pathname} navItems={navItems} />
 
                     {/* Mobile menu button */}
-                    <MobileNavBar pathname={pathname} navItems={navItems}/>
+                    <MobileNavbar pathname={pathname} navItems={navItems}/>
                 </div>
             </div>
         </header>

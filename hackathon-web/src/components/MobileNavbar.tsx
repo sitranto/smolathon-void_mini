@@ -15,7 +15,7 @@ interface MobileNavBarProps {
     navItems: NavItem[];
 }
 
-export default function MobileNavBar({ pathname, navItems }: MobileNavBarProps) {
+export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
