@@ -22,6 +22,36 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Education", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Education", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.EmploymentType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmploymentType");
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Material", b =>
                 {
                     b.Property<Guid>("Id")
@@ -223,6 +253,53 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                     b.ToTable("TextContent", (string)null);
                 });
 
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Vacancy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("EducationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EmploymentTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Experience")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PlaceWork")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Requirements")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Responsibilities")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Salary")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EducationId");
+
+                    b.HasIndex("EmploymentTypeId");
+
+                    b.ToTable("Vacancy", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Material", b =>
                 {
                     b.HasOne("TrafficProcessingApi.ContentManager.Entities.MaterialType", "MaterialType")
@@ -265,6 +342,25 @@ namespace TrafficProcessingApi.ContentManager.Context.Migrations
                         .IsRequired();
 
                     b.Navigation("ProjectStatus");
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.ContentManager.Entities.Vacancy", b =>
+                {
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.Education", "Education")
+                        .WithMany()
+                        .HasForeignKey("EducationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrafficProcessingApi.ContentManager.Entities.EmploymentType", "EmploymentType")
+                        .WithMany()
+                        .HasForeignKey("EmploymentTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Education");
+
+                    b.Navigation("EmploymentType");
                 });
 #pragma warning restore 612, 618
         }

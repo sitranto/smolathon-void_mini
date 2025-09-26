@@ -109,6 +109,7 @@ public class MaterialController(IMaterialService materialService, IMapper mapper
     /// </summary>
     [HttpPut("{id:guid}")]
     [ApiOk]
+    [ApiNotFound]
     [ApiForbidden]
     [ApiUnauthorized]
     [Authorize]
