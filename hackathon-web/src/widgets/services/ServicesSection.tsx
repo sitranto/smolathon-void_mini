@@ -56,7 +56,7 @@ export function ServicesSection() {
 
                 <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-8">
                     {services.map((service, index) => (
-                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
+                        <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden !flex !flex-col">
                             <div className="relative h-48 overflow-hidden">
                                 <Image
                                     src={service.image}
