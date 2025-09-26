@@ -18,7 +18,7 @@ const partners = [
         id: 2,
         name: "Администрация города Смоленска",
         description: "Исполнительно-распорядительный орган местного самоуправления",
-        website: "https://smolensk-city.ru",
+        website: "https://www.smoladmin.ru/",
         logo: "https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6?w=200&h=100&fit=crop&crop=center",
         category: "Муниципальные органы"
     },
@@ -26,7 +26,7 @@ const partners = [
         id: 4,
         name: "ГУ ЦОДД г. Москвы",
         description: "Государственное учреждение «Центр организации дорожного движения Правительства Москвы»",
-        website: "https://moscow.center",
+        website: "https://67.xn--b1aew.xn--p1ai/",
         logo: "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?w=200&h=100&fit=crop&crop=center",
         category: "Профильные организации"
     }
