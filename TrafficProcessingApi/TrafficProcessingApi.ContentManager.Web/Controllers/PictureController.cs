@@ -36,7 +36,7 @@ public class PictureController(IPictureService pictureService) : ControllerBase
     /// <summary>
     /// Получить изображение по идентификатору
     /// </summary>
-    [HttpGet("{id}")]
+    [HttpGet("{id:guid}")]
     [ApiNotAcceptable]
     [ApiOk]
     [ApiForbidden]
