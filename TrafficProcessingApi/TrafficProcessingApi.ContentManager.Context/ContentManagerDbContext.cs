@@ -4,6 +4,7 @@ using TrafficProcessingApi.ContentManager.Context.Contracts;
 using TrafficProcessingApi.ContentManager.Entities;
 using TrafficProcessingApi.ContentManager.Entities.Configuration;
 using TrafficProcessingApi.ContentManager.Entities.Contracts;
+using EmploymentType = TrafficProcessingApi.ContentManager.Entities.EmploymentType;
 
 namespace TrafficProcessingApi.ContentManager.Context;
 
@@ -39,7 +40,22 @@ public class ContentManagerDbContext(DbContextOptions<ContentManagerDbContext> o
             new() { Name = "Приостановлен" },
         ];
 
-        var values = projectStatuses.Cast<object>().Concat(tags).Concat(materialTypes);
+        Education[] educations = 
+        [
+            new() { Name = "Высшее"},
+            new() { Name = "Среднее общее"},
+            new() { Name = "Среднее специальное"},
+            new() { Name = "Нет"}
+        ];
+
+        EmploymentType[] employmentTypes =
+        [
+            new() { Name = "Полная занятость"},
+            new() { Name = "Частичная занятость"},
+            new() { Name = "Контракт"}
+        ];
+
+        var values = projectStatuses.Cast<object>().Concat(tags).Concat(materialTypes).Concat(educations).Concat(employmentTypes);
         AddRange(values);
         await SaveChangesAsync();
     }
