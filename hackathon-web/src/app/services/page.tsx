@@ -376,7 +376,7 @@ export default function ServicesPage() {
                                 <Input
                                     id="contactName"
                                     value={formData.contactName}
-                                    onChange={(e: any) => setFormData({...formData, contactName: e.target.value})}
+                                    onChange={(e) => setFormData({...formData, contactName: e.target.value})}
                                     placeholder="Введите ваше ФИО"
                                     required
                                 />
@@ -390,7 +390,7 @@ export default function ServicesPage() {
                                     id="contactPhone"
                                     type="tel"
                                     value={formData.contactPhone}
-                                    onChange={(e: any) => setFormData({...formData, contactPhone: e.target.value})}
+                                    onChange={(e) => setFormData({...formData, contactPhone: e.target.value})}
                                     placeholder="+7 (___) ___-__-__"
                                     required
                                 />
@@ -405,7 +405,7 @@ export default function ServicesPage() {
                                 id="contactEmail"
                                 type="email"
                                 value={formData.contactEmail}
-                                onChange={(e: any) => setFormData({...formData, contactEmail: e.target.value})}
+                                onChange={(e) => setFormData({...formData, contactEmail: e.target.value})}
                                 placeholder="your@email.com"
                             />
                         </div>
@@ -417,7 +417,7 @@ export default function ServicesPage() {
                             <Input
                                 id="address"
                                 value={formData.address}
-                                onChange={(e: any) => setFormData({...formData, address: e.target.value})}
+                                onChange={(e) => setFormData({...formData, address: e.target.value})}
                                 placeholder="Укажите адрес для предоставления услуги"
                                 required
                             />
@@ -429,7 +429,7 @@ export default function ServicesPage() {
                             </Label>
                             <Select
                                 value={formData.vehicleType}
-                                onValueChange={(value: any) => {
+                                onValueChange={(value) => {
                                     setFormData({...formData, vehicleType: value});
                                     setCalculatedCost(null);
                                 }}
@@ -454,7 +454,7 @@ export default function ServicesPage() {
                             <Textarea
                                 id="description"
                                 value={formData.description}
-                                onChange={(e: any) => setFormData({...formData, description: e.target.value})}
+                                onChange={(e) => setFormData({...formData, description: e.target.value})}
                                 placeholder="Опишите особенности ситуации, дополнительные требования..."
                                 rows={3}
                             />
@@ -468,7 +468,6 @@ export default function ServicesPage() {
                                 <Button
                                     type="button"
                                     onClick={calculateCost}
-                                    disabled={!isFormValidForCalculation}
                                     className={`py-1 px-2 flex items-center justify-center ${
                                         !isFormValidForCalculation
                                             ? 'opacity-50 cursor-not-allowed bg-gray-200 text-gray-500 hover:bg-gray-200'

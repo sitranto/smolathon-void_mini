@@ -159,6 +159,4 @@ export interface ProblemDetails {
     status?: number | null;
     detail?: string | null;
     instance?: string | null;
-    // OpenAPI указывает additionalProperties: {}, но в .NET ProblemDetails может содержать доп. поля
-    [key: string]: any;
 }
