@@ -66,25 +66,31 @@ export default function ProjectsPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="text-2xl mb-2 text-primary">12</div>
+              <div className="text-2xl mb-2 text-primary">{projects.length}</div>
               <p className="text-sm text-gray-600">Всего проектов</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="text-2xl mb-2 text-blue-600">6</div>
+              <div className="text-2xl mb-2 text-blue-600">{projects.filter((project) => {
+                return project.projectStatus.name === "В работе" || project.projectStatus.name === "Приостановлен";
+              }).length}</div>
               <p className="text-sm text-gray-600">В работе</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="text-2xl mb-2 text-green-600">4</div>
+              <div className="text-2xl mb-2 text-green-600">{projects.filter((project) => {
+                return project.projectStatus.name === "Завершен"
+              }).length}</div>
               <p className="text-sm text-gray-600">Завершены</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="text-2xl mb-2 text-orange-600">2</div>
+              <div className="text-2xl mb-2 text-orange-600">{projects.filter((project) => {
+                return project.projectStatus.name === "Планирование"
+              }).length}</div>
               <p className="text-sm text-gray-600">Планируются</p>
             </CardContent>
           </Card>

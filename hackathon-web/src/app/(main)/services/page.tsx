@@ -311,10 +311,6 @@ export default function ServicesPage() {
                       {step.number}
                     </span>
                                     </div>
-                                    {index < steps.length - 1 && (
-                                        <div
-                                            className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-primary/20 transform translate-x-2"></div>
-                                    )}
                                 </div>
                                 <h3 className="font-semibold text-gray-900 mb-2">
                                     {step.title}
@@ -470,11 +466,11 @@ export default function ServicesPage() {
                                     onClick={calculateCost}
                                     className={`py-1 px-2 flex items-center justify-center ${
                                         !isFormValidForCalculation
-                                            ? 'opacity-50 cursor-not-allowed bg-gray-200 text-gray-500 hover:bg-gray-200'
+                                            ? 'opacity-50 cursor-not-allowed bg-gray-200  hover:bg-gray-200'
                                             : ''
                                     }`}
                                 >
-                                    <div className="flex items-center justify-center">
+                                    <div className="flex items-center justify-center text-gray-900">
                                         <Calculator className="w-4 h-4 mr-2"/>
                                         Рассчитать
                                     </div>

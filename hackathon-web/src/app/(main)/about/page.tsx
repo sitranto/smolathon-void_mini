@@ -310,6 +310,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
       </section>
 
       {/* Contact Info */}

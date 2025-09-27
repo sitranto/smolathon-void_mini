@@ -12,48 +12,48 @@ export interface AddMaterialRequest {
     content: string | null;
     preview: string | null;
     isActive?: boolean;
-    pictureId?: string; // UUID
-    materialTypeId: string; // UUID
-    tagId: string; // UUID
+    pictureId?: string;
+    materialTypeId: string;
+    tagId: string;
 }
 
 export interface MaterialModel {
-    id: string; // UUID
+    id: string;
     title: string | null;
     content: string | null;
     preview: string | null;
     isActive: boolean;
-    pictureId: string; // UUID
-    createdDate: string; // ISO 8601 (date-time)
+    pictureId: string;
+    createdDate: string;
     materialType: MaterialType;
     tag: Tag;
 }
 
 export interface MaterialType {
-    id: string; // UUID
+    id: string;
     name: string | null;
 }
 
 export interface Tag {
-    id: string; // UUID
+    id: string;
     name: string | null;
 }
 
 export interface Picture {
-    id: string; // UUID
+    id: string;
     name: string | null;
     mimeType: string | null;
 }
 
 export interface ProjectApiModel {
-    id: string; // UUID
+    id: string;
     name: string | null;
     description: string | null;
     executor: string | null;
-    startDate: string; // date (YYYY-MM-DD)
-    endDate: string; // date
-    progress: number; // int32
-    pictureId: string; // UUID
+    startDate: string;
+    endDate: string;
+    progress: number;
+    pictureId: string;
     projectStatus: ProjectStatusApiModel;
 }
 
@@ -61,15 +61,15 @@ export interface ProjectCreateApiModel {
     name: string | null;
     description: string | null;
     executor: string | null;
-    startDate?: string; // date
-    endDate?: string; // date
-    progress?: number; // int32
-    pictureId?: string; // UUID
-    projectStatusId: string; // UUID
+    startDate?: string;
+    endDate?: string;
+    progress?: number;
+    pictureId?: string;
+    projectStatusId: string;
 }
 
 export interface ProjectStatusApiModel {
-    id: string; // UUID
+    id: string;
     name: string | null;
 }
 
@@ -78,11 +78,11 @@ export interface ProjectStatusCreateApiModel {
 }
 
 export interface ResourceModel {
-    id: string; // UUID
+    id: string;
     name: string | null;
     description: string | null;
-    bytesCount: number; // int32
-    createdDate: string; // ISO 8601
+    bytesCount: number;
+    createdDate: string;
 }
 
 export interface TextContentApiModel {
@@ -98,54 +98,54 @@ export interface CreateTextContextApiModel {
 export interface AddVacancyRequest {
     name: string | null;
     description: string | null;
-    salary?: number; // int32
+    salary?: number;
     requirements: string | null;
     responsibilities: string | null;
-    employmentTypeId?: string; // UUID
-    experience?: number; // int32
-    educationId?: string; // UUID
+    employmentTypeId?: string;
+    experience?: number;
+    educationId?: string;
     placeWork: string | null;
 }
 
 export interface UpdateVacancyRequest extends AddVacancyRequest {
-    id: string; // UUID
+    id: string;
 }
 
 export interface Vacancy {
-    id: string; // UUID
+    id: string;
     name: string | null;
     description: string | null;
-    salary?: number; // int32
+    salary?: number;
     requirements: string | null;
     responsibilities: string | null;
-    employmentTypeId: string; // UUID
-    experience: number; // int32
-    educationId: string; // UUID
+    employmentTypeId: string;
+    experience: number;
+    educationId: string;
     placeWork: string | null;
     employmentType: EmploymentType;
     education: Education;
 }
 
 export interface VacancyModel {
-    id: string; // UUID
+    id: string;
     name: string | null;
     description: string | null;
-    salary?: number; // int32
+    salary?: number;
     requirements: string | null;
     responsibilities: string | null;
     employmentType: EmploymentType;
-    experience: number; // int32
+    experience: number;
     education: Education;
     placeWork: string | null;
 }
 
 export interface EmploymentType {
-    id: string; // UUID
+    id: string;
     name: string | null;
 }
 
 export interface Education {
-    id: string; // UUID
+    id: string;
     name: string | null;
 }
 
@@ -159,4 +159,41 @@ export interface ProblemDetails {
     status?: number | null;
     detail?: string | null;
     instance?: string | null;
+}
+
+export interface EmploymentType {
+    id: string;
+    name: string | null;
+}
+
+export interface Education {
+    id: string;
+    name: string | null;
+}
+
+export interface Vacancy {
+    id: string;
+    name: string | null;
+    description: string | null;
+    salary: number;
+    requirements: string | null;
+    responsibilities: string | null;
+    employmentTypeId: string;
+    experience: number;
+    educationId: string;
+    placeWork: string | null;
+    employmentType: EmploymentType;
+    education: Education;
+}
+
+export interface AddVacancyRequest {
+    name: string | null;
+    description: string | null;
+    salary: number;
+    requirements: string | null;
+    responsibilities: string | null;
+    employmentTypeId: string;
+    experience: number;
+    educationId: string;
+    placeWork: string | null;
 }
