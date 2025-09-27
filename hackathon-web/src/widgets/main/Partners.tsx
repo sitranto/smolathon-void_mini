@@ -113,7 +113,7 @@ export function PartnersSection() {
                                 {partner.website !== "#" && (
                                     <Button
                                         type={"button"}
-                                        className="w-full flex justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all"
+                                        className="w-full flex justify-center p-2 bg-primary hover:bg-primary"
                                         onClick={() => window.open(partner.website, '_blank')}
                                     >
                                         <div className="flex items-center">
