@@ -88,7 +88,7 @@ export default function VacanciesPage() {
                     <CardDescription>{vacancy.description!}</CardDescription>
                   </div>
                   <div className="text-right">
-                    <div className="text-lg text-primary mb-1">{vacancy.salary}</div>
+                    <div className="text-lg text-primary mb-1">{`От ${vacancy.salary} руб.`}</div>
                   </div>
                 </div>
               </CardHeader>
@@ -112,7 +112,7 @@ export default function VacanciesPage() {
                       
                       <div className="flex items-center text-sm text-gray-600">
                         <Briefcase className="w-4 h-4 mr-2 flex-shrink-0" />
-                        <span>Опыт: {vacancy.experience}</span>
+                        <span>Опыт: от {vacancy.experience} лет</span>
                       </div>
                       
                       <div className="flex items-center text-sm text-gray-600">

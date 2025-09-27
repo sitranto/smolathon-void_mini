@@ -9,6 +9,7 @@ import { Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
 import {login} from "@/api/services/authService/service";
 import {useRouter} from "next/navigation";
+import {getClaims} from "@/utils";
 
 export default function AdminLogin() {
     const [username, setUsername] = useState("");
@@ -21,18 +22,19 @@ export default function AdminLogin() {
         setIsLoading(true);
 
        const token = await login(username, password);
-        setTimeout(() => {
-            if (token) {
-                toast.error('Успешно!');
-                document.cookie = `token=${token.value}; path/`;
-                replace('/editor');
-                return;
-            } else {
-                toast.error('Неверные учетные данные');
+        if (token) {
+            toast.error('Успешно!');
+            document.cookie = `token=${token.value}; path/`;
+            switch (getClaims(token.value)) {
+                case 'Редактор': replace('/editor'); break;
+                case 'Администратор': replace('/admin'); break;
+                default: replace('/'); break;
             }
+            return;
+        } else {
+            toast.error('Неверные учетные данные');
             setIsLoading(false);
-        }, 1000);
-
+        }
     };
 
     return (
