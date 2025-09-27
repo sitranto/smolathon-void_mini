@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using TrafficProcessingApi.Analytics.Services.Contracts.Exceptions;
@@ -20,6 +21,14 @@ public class AnalyticsExceptionFilter : BaseExceptionFilter
         {
             case AnalitycsNotFoundException ex:
                 SetDataToContext(new NotFoundObjectResult(new ApiExceptionDetail(ex.Message)), context);
+                break;
+            case AnalyticsValidationException ex:
+                SetDataToContext(
+                    new BadRequestObjectResult(new ApiValidationExceptionDetail { Errors = ex.Errors, })
+                    {
+                        StatusCode = StatusCodes.Status422UnprocessableEntity
+                    },
+                    context);
                 break;
             default:
                 SetDataToContext(new BadRequestObjectResult(new ApiExceptionDetail(exception.Message)), context);

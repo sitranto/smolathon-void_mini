@@ -109,11 +109,18 @@ public class Program
         {
             opts.Filters.Add<AuthExceptionFilter>();
             opts.Filters.Add<ContentManagerExceptionFilter>();
+            opts.Filters.Add<AnalyticsExceptionFilter>();
         });
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
         var app = builder.Build();
+
+        app.Use(async (context, next) =>
+        {
+            Console.WriteLine($"Request from {context.Request.Host}");
+            await next();
+        });
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
@@ -123,7 +130,7 @@ public class Program
             app.UseCors("debugPolicy");
         }
 
-        app.UseHttpsRedirection();
+        //app.UseHttpsRedirection();
         app.MapControllers();
 
         app.Run();

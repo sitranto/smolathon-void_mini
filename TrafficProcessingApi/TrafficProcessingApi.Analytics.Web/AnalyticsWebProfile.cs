@@ -18,5 +18,8 @@ public class AnalyticsWebProfile : Profile
         CreateMap<FineStatisticModel, FineStatisticApiModel>(MemberList.Destination);
         CreateMap<FineStatisticSummaryModel, FineStatisticSummaryApiModel>(MemberList.Destination);
         CreateMap<FineStatisticCreateApiModel, FineStatisticCreateModel>(MemberList.Destination);
+        CreateMap<FineStatisticCreateApiModel, FineStatisticUpdateModel>(MemberList.Destination)
+            .ForMember(x => x.Id, opt 
+                => opt.Ignore());
     }
 }
