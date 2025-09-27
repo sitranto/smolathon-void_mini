@@ -47,7 +47,7 @@ const services = [
                     "Схема маршрута",
                     "Заявление",
                 ],
-                image: "/Services/callEvo.png"
+                image: "/services/callEvo.png"
             },
             {
                 icon: MapPin,
@@ -57,7 +57,7 @@ const services = [
                 price: "от 2 500 ₽",
                 duration: "1-3 рабочих дня",
                 requirements: ["Документы на ТС", "Адрес", "Заявление"],
-                image: "/Services/autoScrapper.png"
+                image: "/services/autoScrapper.png"
             },
             {
                 icon: FileText,
@@ -72,7 +72,7 @@ const services = [
                     "Обоснование необходимости",
                     "Проект",
                 ],
-                image: "/Services/devDoc.png"
+                image: "/services/devDoc.png"
             },
         ],
     }
@@ -186,7 +186,7 @@ export default function ServicesPage() {
                         </div>
                         <div className="relative">
                             <Image
-                                src="/Services/main.png"
+                                src="/services/main.png"
                                 alt="Услуги ЦОДД"
                                 className="w-full h-96 object-cover rounded-lg shadow-xl"
                                 width={600}

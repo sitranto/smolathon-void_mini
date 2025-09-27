@@ -8,7 +8,7 @@ export function BannerSection() {
             <div className="relative h-[500px] bg-gradient-to-r from-primary/70 to-primary/50 overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
-                        src="/Main/banner.png"
+                        src="/main/banner.png"
                         alt="Дорожная инфраструктура Смоленска"
                         width={1920}
                         height={500}

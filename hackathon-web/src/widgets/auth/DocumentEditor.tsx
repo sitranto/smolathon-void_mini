@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
 import Button from '@/ui/Button';
 import { Textarea } from '@/ui/TextArea';
@@ -234,7 +234,7 @@ export function DocumentsEditor() {
                         </span>
                                                 <Button
                                                     type="button"
-                                                    onClick={(e:any) => {
+                                                    onClick={(e) => {
                                                         e.stopPropagation();
                                                         setSelectedFile(null);
                                                         setNewDocument(prev => ({ ...prev, name: '' }));

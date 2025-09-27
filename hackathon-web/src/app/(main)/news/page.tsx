@@ -144,7 +144,7 @@ export default function NewsPage() {
                         </div>
                         <div className="relative">
                             <Image
-                                src="/News/mainPicture.png"
+                                src="/news/mainPicture.png"
                                 alt="Новости ЦОДД"
                                 width={800}
                                 height={600}
