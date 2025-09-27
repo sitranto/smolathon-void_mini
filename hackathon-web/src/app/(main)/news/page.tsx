@@ -409,7 +409,7 @@ export default function NewsPage() {
 
             {/* Modal for reading news */}
             <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                <DialogContent className="  !bg-white max-w-4xl max-h-[90vh] overflow-y-auto">
                     {selectedNews && (
                         <>
                             <DialogHeader>
