@@ -107,7 +107,7 @@ export function ProjectsEditor() {
     const [editingProject, setEditingProject] = useState<Project | null>(null);
     const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
     const [dragActive, setDragActive] = useState(false);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     const [formData, setFormData] = useState({
         title: '',
@@ -529,8 +529,6 @@ export function ProjectsEditor() {
                                                         <Button
                                                             type="button"
                                                             onClick={() => fileInputRef.current?.click()}
-                                                            variant="outline"
-                                                            size="sm"
                                                             className="text-xs py-1 px-2"
                                                         >
                                                             <Upload className="h-3 w-3 mr-1"/>
@@ -539,8 +537,6 @@ export function ProjectsEditor() {
                                                         <Button
                                                             type="button"
                                                             onClick={handleImageRemove}
-                                                            variant="outline"
-                                                            size="sm"
                                                             className="text-xs py-1 px-2 text-red-600 border-red-200 hover:bg-red-50"
                                                         >
                                                             <X className="h-3 w-3 mr-1"/>
