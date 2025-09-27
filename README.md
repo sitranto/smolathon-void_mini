@@ -31,7 +31,6 @@ npm run start
 ```
 
 ## Бэкэнд
-### Backend
 В `ProcessingTrafficApi/Docker/` находится `docker-compose.yml`, с помощью которого можно развернуть api. Для первого запуска с применением миграций нужно в одной директории с файлом docker-compose выполнить:
 ```
 docker compose --profile migrate up
