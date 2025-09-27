@@ -17,7 +17,6 @@ import Image from "next/image";
 import {getNews} from "@/api/services/materialService/service";
 import {MaterialModel} from "@/types/main";
 import {API_URL} from "@/api/api";
-import {formatDate} from "@/utils";
 
 export default function NewsPage() {
     const [newsItems, setNewsItems] = useState<MaterialModel[]>([]);
@@ -62,6 +61,17 @@ export default function NewsPage() {
 
         setCategories([allNewsCategory, ...dynamicCategories]);
     }, [newsItems]);
+
+    const formatDate = (dateString?: string) => {
+        if (dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    };
 
     const allFilteredNews = newsItems.filter(news => {
         const matchesSearch = news.title!.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -265,6 +275,7 @@ export default function NewsPage() {
                                                 width={800}
                                                 height={600}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                unoptimized
                                             />
                                             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300" />
                                             <div className="absolute top-4 left-4">

@@ -155,28 +155,28 @@ export default function StatisticsPage() {
             <div className="container mx-auto px-4 py-8">
 
                 <Tabs defaultValue="violations" className="space-y-6">
-                    <TabsList className="flex w-full bg-gray-300 rounded-full p-1">
+                    <TabsList className="flex w-full bg-gray-200 rounded-full p-1">
                         <TabsTrigger
                             value="violations"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Нарушения ПДД
                         </TabsTrigger>
                         <TabsTrigger
                             value="accidents"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             ДТП
                         </TabsTrigger>
                         <TabsTrigger
                             value="equipment"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Оборудование
                         </TabsTrigger>
                         <TabsTrigger
                             value="evacuation"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Эвакуация
                         </TabsTrigger>
