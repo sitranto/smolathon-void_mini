@@ -20,10 +20,12 @@ import {ProjectsEditor} from "@/widgets/auth/ProjectEditor";
 import {VacanciesEditor} from "@/widgets/auth/VacancyEditor";
 import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
 import {ContactsEditor} from "@/widgets/auth/ContactsEditor";
+import {useRouter} from "next/navigation";
 
 export default function EditorDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
     const [isMobile, setIsMobile] = useState(false);
+    const { replace } = useRouter();
 
     // Определяем, мобильное ли устройство
     useEffect(() => {
@@ -67,6 +69,8 @@ export default function EditorDashboard() {
                         </div>
                         <div className="flex items-center space-x-4">
                             <Button type={"button"} onClick={() => {
+                                document.cookie = `token=; path=/`;
+                                replace('/');
                             }}
                                     className="mr-5 flex items-center py-1.5 px-3.5 border border-border !bg-white !text-black hover:!bg-gray-200">
                                 <div className={"flex items-center"}>
