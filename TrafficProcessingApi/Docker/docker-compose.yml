@@ -8,10 +8,15 @@ services:
         condition: service_healthy
       cmsdb:
         condition: service_healthy
+      analyticsdb:
+        condition: service_healthy
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__AuthDbConnection=Host=authdb;Port=5432;Database=auth;Username=postgres;Password=${POSTGRESPASS}
       - ConnectionStrings__CmsDbConnection=Host=cmsdb;Port=5432;Database=cms;Username=postgres;Password=${POSTGRESPASS}
+      - ConnectionStrings__AnalyticsDbConnection=Host=analyticsdb;Port=5432;Database=analytics;Username=postgres;Password=${POSTGRESPASS}
+      - CorsPolicyOrigins=[]
+      - JwtGeneratorOptions__ExpirationSeconds=60
     networks:
       - app-network
     restart: on-failure
@@ -24,13 +29,35 @@ services:
         condition: service_healthy
       cmsdb:
         condition: service_healthy
+      analyticsdb:
+        condition: service_healthy
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__AuthDbConnection=Host=authdb;Port=5432;Database=auth;Username=postgres;Password=${POSTGRESPASS}
       - ConnectionStrings__CmsDbConnection=Host=cmsdb;Port=5432;Database=cms;Username=postgres;Password=${POSTGRESPASS}
+      - ConnectionStrings__AnalyticsDbConnection=Host=analyticsdb;Port=5432;Database=analytics;Username=postgres;Password=${POSTGRESPASS}
     networks:
       - app-network
     profiles: ["migrate"]
+
+
+  analyticsdb:
+    image: postgres:latest
+    container_name: analyticsdb_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRESPASS}
+      POSTGRES_DB: analytics
+    ports:
+      - "5435:5432"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   authdb:
     image: postgres:latest
