@@ -7,6 +7,7 @@ interface ButtonProps {
     className?: string;
 }
 
+
 const BaseButtonClass = "bg-[var(--color-primary)] rounded-lg cursor-pointer text-white";
 
 /**

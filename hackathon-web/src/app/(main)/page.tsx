@@ -1,6 +1,6 @@
 import {BannerSection} from "@/widgets/main/BannerSection";
-import {ServicesSection} from "@/widgets/services/ServicesSection";
-import {NewsSection} from "@/widgets/news/NewsSection";
+import {ServicesSection} from "@/widgets/main/ServicesSection";
+import {NewsSection} from "@/widgets/main/NewsSection";
 import {PartnersSection} from "@/widgets/main/Partners";
 
 export default function Home() {
