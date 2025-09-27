@@ -68,6 +68,32 @@ namespace TrafficProcessingApi.Analytics.Context.Migrations
                     b.ToTable("District", (string)null);
                 });
 
+            modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.EvacuationStatistic", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("EvacuationsCount")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Income")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("TowTruckCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TripsCount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EvacuationStatistic", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.FineStatistic", b =>
                 {
                     b.Property<Guid>("Id")
