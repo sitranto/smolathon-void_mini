@@ -5,11 +5,12 @@ using TrafficProcessingApi.Analytics.Repositories.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts.Exceptions;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models;
+using TrafficProcessingApi.Common.Core.Contracts;
 
 namespace TrafficProcessingApi.Analytics.Services;
 
 public class TrafficLightService(ITrafficLightReadRepository trafficLightReadRepository, IMapper mapper,
-    ITrafficLightWriteRepository trafficLightWriteRepository, IAnalyticsUnitOfWork unitOfWork
+    ITrafficLightWriteRepository trafficLightWriteRepository, IAnalyticsUnitOfWork unitOfWork, IIdentityProvider identityProvider
     , ITrafficLightStatusReadRepository trafficLightStatusReadRepository, ITrafficLightTypeReadRepository trafficLightTypeReadRepository) : ITrafficLightService, IAnalyticsServicesAnchor
 {
     public async Task<TrafficLightModel> GetById(Guid id, CancellationToken cancellationToken)
@@ -28,6 +29,7 @@ public class TrafficLightService(ITrafficLightReadRepository trafficLightReadRep
 
     public async Task Create(TrafficLightAddModel addModel, CancellationToken cancellationToken)
     {
+        ThrowIfCannotChangeTrafficLight();
         _ = await trafficLightStatusReadRepository.GetById(addModel.TrafficLightStatusId, cancellationToken)
             ?? throw new AnalitycsNotFoundException();
         
@@ -41,6 +43,7 @@ public class TrafficLightService(ITrafficLightReadRepository trafficLightReadRep
 
     public async Task Update(TrafficLightUpdateModel updateModel, CancellationToken cancellationToken)
     {
+        ThrowIfCannotChangeTrafficLight();
         var trafficLight = await trafficLightReadRepository.GetById(updateModel.Id, cancellationToken)
                            ?? throw new AnalitycsNotFoundException();
         
@@ -67,5 +70,13 @@ public class TrafficLightService(ITrafficLightReadRepository trafficLightReadRep
     public async Task<ICollection<TrafficLightType>> GetTypeAll(CancellationToken cancellationToken)
     {
         return await trafficLightTypeReadRepository.GetAll(cancellationToken);
+    }
+    
+    private void ThrowIfCannotChangeTrafficLight()
+    {
+        if (identityProvider.Role != IdentityConstants.EditorRole && identityProvider.Role != IdentityConstants.AdminRole)
+        {
+            throw new AnalitycsAccessException();
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Analytics.Entities;
 using TrafficProcessingApi.Analytics.Services.Contracts;
@@ -45,6 +46,9 @@ public class TrafficLightController(ITrafficLightService trafficLightService, IM
     [HttpPost]
     [ApiOk]
     [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> Create(AddTrafficLightRequest addTrafficLightRequest, CancellationToken cancellationToken)
     {
         var addTrafficLightModel = mapper.Map<TrafficLightAddModel>(addTrafficLightRequest);
@@ -58,6 +62,9 @@ public class TrafficLightController(ITrafficLightService trafficLightService, IM
     [HttpPut("{id:guid}")]
     [ApiOk]
     [ApiNotFound]
+    [ApiForbidden]
+    [ApiUnauthorized]
+    [Authorize]
     public async Task<IActionResult> Update(Guid id, UpdateTrafficLightRequest updateTrafficLightRequest, CancellationToken cancellationToken)
     {
         var addTrafficLightModel = mapper.Map<TrafficLightUpdateModel>(updateTrafficLightRequest);
