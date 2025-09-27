@@ -36,7 +36,7 @@ npm run start
 ```
 docker compose --profile migrate up
 ```
->Это создаст контейнеры, если они не существуют, пересоздадут базы данных и применят миграции.
+>Это создаст контейнеры, если они не существуют, пересоздаст базы данных и применит миграции.
 
 После этого нужно остановить контейнеры, например, нажатием Ctrl+C и выполнить:
 ```
@@ -50,7 +50,7 @@ ASPNETCORE_URLS=https://*:5000"
 ```
 Можно задать и другие параметры, которые можно найти в документации Microsoft. Из кастомных параметров можно задать массив origins для cors:
 ```
-CorsPolicyOrigins=\["http://192.168.1.105:3000/", "http://localhost:3000/"]"
+CorsPolicyOrigins=["http://192.168.1.105:3000/", "http://localhost:3000/"]"
 ```
 Время жизни JWT-токена:
 ```
@@ -143,9 +143,34 @@ erDiagram
         string Value
     }
     
+    Vacancy {
+        guid Id PK
+        string Description
+        int Salary
+        string Requirements
+        string Responsibilities
+        string PlaceWork
+        guid EmploymentTypeId FK
+        int Experience
+        guid EducationId FK
+    }
+
+    Education {
+        guid Id PK
+        string Name
+    }
+
+    EmploymentType {
+        guid Id PK
+        string Name
+    }
+
     Material }|--|| MaterialType : "describes"
     Material }|--|| Tag : ""
     Material }|--|| Picture : ""
+    
+    Vacancy }|--|| Education : ""
+    Vacancy }|--|| EmploymentType : ""
     
     Project }|--|| ProjectStatus : "describes"
     Project }|--|| Picture : ""
