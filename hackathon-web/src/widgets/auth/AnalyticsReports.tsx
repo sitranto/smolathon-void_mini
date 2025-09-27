@@ -35,7 +35,7 @@ interface ReportTemplate {
     name: string;
     description: string;
     category: 'violations' | 'accidents' | 'evacuations' | 'traffic' | 'performance';
-    icon: any;
+    icon: typeof AlertTriangle;
     defaultPeriod: 'week' | 'month' | 'quarter' | 'year';
 }
 

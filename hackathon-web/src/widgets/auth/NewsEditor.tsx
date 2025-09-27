@@ -147,7 +147,7 @@ export function NewsEditor() {
             title: formData!.title!,
             preview: formData!.preview!,
             content: formData!.content!,
-            isActive: formData?.isActive!,
+            isActive: formData!.isActive!,
             category: formData!.materialType.name!,
             image: formData!.pictureId!
         };
@@ -350,7 +350,7 @@ export function NewsEditor() {
                                 <Label htmlFor="status" className="text-sm">Статус</Label>
                                 <select
                                     id="status"
-                                    value={formData!.isActive!}
+                                    value={formData!.isActive!.toString()}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
                                     <option value="draft">Черновик</option>
@@ -360,7 +360,7 @@ export function NewsEditor() {
                                 <Label htmlFor="category" className="text-sm mt-3">Категория</Label>
                                 <select
                                     id="category"
-                                    value={formData!.materialType!}
+                                    value={formData!.materialType!.name!}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
                                     <option value="Технологии">Технологии</option>
