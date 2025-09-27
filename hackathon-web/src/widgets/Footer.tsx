@@ -4,6 +4,7 @@ import {
     Phone,
     Mail,
 } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
     const footerLinks = {
@@ -29,9 +30,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     <div className="lg:col-span-1">
                         <div className="flex items-center space-x-3 mb-6">
-                            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold">ЦОДД</span>
-                            </div>
+                            <Image src="/logo.svg" alt="Лого" width={49} height={49} />
                             <div>
                                 <h3 className="font-bold text-lg">
                                     ЦОДД Смоленска
@@ -60,8 +59,8 @@ export default function Footer() {
                             </div>
                             <div className="flex items-center space-x-2">
                                 <Mail className="w-4 h-4 text-primary flex-shrink-0" />
-                                <a href="mailto:info@codd-smolensk.ru" className="text-gray-300 hover:text-white">
-                                    info@codd-smolensk.ru
+                                <a href="mailto:codd@smolensk.ru" className="text-gray-300 hover:text-white">
+                                    codd@smolensk.ru
                                 </a>
                             </div>
                         </div>
@@ -107,9 +106,6 @@ export default function Footer() {
                         </a>
                         <a href="#" className="hover:text-white transition-colors">
                             Условия использования
-                        </a>
-                        <a href="#" className="hover:text-white transition-colors">
-                            Карта сайта
                         </a>
                     </div>
                 </div>
