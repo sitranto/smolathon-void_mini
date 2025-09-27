@@ -31,43 +31,16 @@ const violationsData2025 = [
 ];
 
 const trafficEquipment = [
-    {id: 1, type: 'Светофор', address: 'ул. Ленина, 45', year: 2019, status: 'Активен', district: 'Ленинский'},
-    {id: 2, type: 'Камера ФВФ', address: 'пр. Гагарина, 12', year: 2021, status: 'Активен', district: 'Промышленный'},
-    {id: 3, type: 'Светофор', address: 'ул. Кашена, 8', year: 2020, status: 'Активен', district: 'Заднепровский'},
-    {
-        id: 4,
-        type: 'Камера скорости',
-        address: 'Московское шоссе, 25',
-        year: 2022,
-        status: 'Активен',
-        district: 'Промышленный'
-    },
-    {
-        id: 5,
-        type: 'Светофор',
-        address: 'ул. Дзержинского, 15',
-        year: 2018,
-        status: 'Обслуживание',
-        district: 'Ленинский'
-    },
-    {id: 6, type: 'Камера ФВФ', address: 'ул. Николаева, 30', year: 2023, status: 'Активен', district: 'Заднепровский'},
-    {
-        id: 7,
-        type: 'Светофор пешеходный',
-        address: 'пр. Строителей, 7',
-        year: 2021,
-        status: 'Активен',
-        district: 'Промышленный'
-    },
-    {
-        id: 8,
-        type: 'Камера нарушений',
-        address: 'ул. Багратиона, 18',
-        year: 2020,
-        status: 'Активен',
-        district: 'Ленинский'
-    },
+    { id: 1, type: 'Светофор', address: 'ул. Ленина, 45', year: 2019, status: 'Активен', district: 'Ленинский', model: 'Транспортный Т.1' },
+    { id: 2, type: 'Камера ФВФ', address: 'пр. Гагарина, 12', year: 2021, status: 'Активен', district: 'Промышленный', model: 'Крис-П' },
+    { id: 3, type: 'Светофор', address: 'ул. Кашена, 8', year: 2020, status: 'Активен', district: 'Заднепровский', model: 'Транспортный Т.3' },
+    { id: 4, type: 'Камера скорости', address: 'Московское шоссе, 25', year: 2022, status: 'Активен', district: 'Промышленный', model: 'АВТОУУ-С' },
+    { id: 5, type: 'Светофор', address: 'ул. Дзержинского, 15', year: 2018, status: 'Обслуживание', district: 'Ленинский', model: 'Транспортный Т.7' },
+    { id: 6, type: 'Камера ФВФ', address: 'ул. Николаева, 30', year: 2023, status: 'Активен', district: 'Заднепровский', model: 'Крис-П' },
+    { id: 7, type: 'Светофор пешеходный', address: 'пр. Строителей, 7', year: 2021, status: 'Активен', district: 'Промышленный', model: 'Пешеходный П.1' },
+    { id: 8, type: 'Камера нарушений', address: 'ул. Багратиона, 18', year: 2020, status: 'Активен', district: 'Ленинский', model: 'АВТОУУ-Н' },
 ];
+
 
 const accidentsData = [
     {month: 'Янв', accidents: 45, injured: 38, fatal: 2},
@@ -155,28 +128,28 @@ export default function StatisticsPage() {
             <div className="container mx-auto px-4 py-8">
 
                 <Tabs defaultValue="violations" className="space-y-6">
-                    <TabsList className="flex w-full bg-gray-300 rounded-full p-1">
+                    <TabsList className="flex w-full bg-gray-200 rounded-full p-1">
                         <TabsTrigger
                             value="violations"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Нарушения ПДД
                         </TabsTrigger>
                         <TabsTrigger
                             value="accidents"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             ДТП
                         </TabsTrigger>
                         <TabsTrigger
                             value="equipment"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Оборудование
                         </TabsTrigger>
                         <TabsTrigger
                             value="evacuation"
-                            className="flex-1 py-3.5 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
+                            className="flex-1 py-3 px-1 text-xs sm:text-sm font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap"
                         >
                             Эвакуация
                         </TabsTrigger>
@@ -454,7 +427,7 @@ export default function StatisticsPage() {
                                     <span>Реестр светофоров и камер</span>
                                     <div className="flex items-center space-x-4">
                                         <Select value={equipmentFilter} onValueChange={setEquipmentFilter}>
-                                            <SelectTrigger className="w-35">
+                                            <SelectTrigger className="w-35 !bg-gray-100">
                                                 <SelectValue placeholder="Тип оборудования"/>
                                             </SelectTrigger>
                                             <SelectContent>
@@ -488,6 +461,7 @@ export default function StatisticsPage() {
                                             <TableRow className={"border-border "}>
                                                 <TableHead className={"!text-black !font-bold"}>№</TableHead>
                                                 <TableHead className={"!text-black !font-bold"}>Тип оборудования</TableHead>
+                                                <TableHead className={"!text-black !font-bold"}>Модель</TableHead>
                                                 <TableHead className={"!text-black !font-bold"}>Адрес</TableHead>
                                                 <TableHead className={"!text-black !font-bold"}>Год установки</TableHead>
                                                 <TableHead className={"!text-black !font-bold"}>Район</TableHead>
@@ -499,6 +473,7 @@ export default function StatisticsPage() {
                                                 <TableRow key={item.id} className={"border-border "}>
                                                     <TableCell>{item.id}</TableCell>
                                                     <TableCell>{item.type}</TableCell>
+                                                    <TableCell className="font-mono text-sm">{item.model}</TableCell>
                                                     <TableCell>{item.address}</TableCell>
                                                     <TableCell>{item.year}</TableCell>
                                                     <TableCell>{item.district}</TableCell>
@@ -548,9 +523,9 @@ export default function StatisticsPage() {
 
                                     <Card>
                                         <CardContent className="p-4">
-                                            <div className="text-sm text-gray-600 mb-2">Доходность</div>
+                                            <div className="text-sm text-gray-600 mb-2">Количество эвакуаций</div>
                                             <div className="flex items-center justify-between">
-                                                <div className="text-2xl">102%</div>
+                                                <div className="text-2xl">1554</div>
                                                 <Badge variant="default">+2%</Badge>
                                             </div>
                                         </CardContent>
@@ -577,7 +552,6 @@ export default function StatisticsPage() {
                                                     <TableHead className={"font-bold text-black"}>Период</TableHead>
                                                     <TableHead className={"font-bold text-black"}>Количество вызовов</TableHead>
                                                     <TableHead className={"font-bold text-black"}>Количество эвакуаций</TableHead>
-                                                    <TableHead className={"font-bold text-black"}>Сумма поступлений</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
@@ -585,13 +559,11 @@ export default function StatisticsPage() {
                                                     <TableCell>2024 (с 01.01.2024 по 31.07.2024)</TableCell>
                                                     <TableCell>{evacuationData2024.calls.toLocaleString()}</TableCell>
                                                     <TableCell>{evacuationData2024.evacuations.toLocaleString()}</TableCell>
-                                                    <TableCell>{evacuationData2024.revenue.toLocaleString()}</TableCell>
                                                 </TableRow>
                                                 <TableRow className={"border-border "}>
                                                     <TableCell>2025 (с 01.01.2025 по 31.07.2025)</TableCell>
                                                     <TableCell>{evacuationData2025.calls.toLocaleString()}</TableCell>
                                                     <TableCell>{evacuationData2025.evacuations.toLocaleString()}</TableCell>
-                                                    <TableCell>{evacuationData2025.revenue.toLocaleString()}</TableCell>
                                                 </TableRow>
                                                 <TableRow className="bg-gray-50">
                                                     <TableCell className="font-medium">Процентное
@@ -601,9 +573,6 @@ export default function StatisticsPage() {
                                                     </TableCell>
                                                     <TableCell className="font-medium">
                                                         {Math.round((evacuationData2025.evacuations / evacuationData2024.evacuations) * 100)}%
-                                                    </TableCell>
-                                                    <TableCell className="font-medium">
-                                                        {Math.round((evacuationData2025.revenue / evacuationData2024.revenue) * 100)}%
                                                     </TableCell>
                                                 </TableRow>
                                             </TableBody>

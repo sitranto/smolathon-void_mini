@@ -31,6 +31,7 @@ import {
 import {useState} from "react";
 import {toast} from "sonner";
 import Image from "next/image";
+import Link from "next/link";
 
 const services = [
     {
@@ -336,14 +337,13 @@ export default function ServicesPage() {
                                 Наши специалисты помогут выбрать нужную услугу и
                                 подготовить документы
                             </p>
-                            <div className="flex flex-wrap justify-center gap-4">
-                                <Button type="button">
-                                    <div className={"flex items-center justify-center"}>
-                                        <Phone className="w-4 h-4 mr-2"/>
+
+                                <div className="text-center mt-12">
+                                    <Link href="/about" className="inline-block !bg-white hover:bg-primary/90 text-black font-medium py-3 px-5 rounded-md transition-colors">
                                         Контакты
-                                    </div>
-                                </Button>
-                            </div>
+                                    </Link>
+                                </div>
+
                         </CardContent>
                     </Card>
                 </div>

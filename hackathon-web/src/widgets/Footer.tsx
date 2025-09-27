@@ -9,18 +9,16 @@ import Image from "next/image";
 export default function Footer() {
     const footerLinks = {
         services: [
-            "Согласование маршрутов",
-            "Парковочные разрешения",
-            "Видеомониторинг",
-            "Дорожные знаки",
-            "Техобслуживание"
+            "Услуги ЦОДД",
+            "Статистика",
+            "Документы",
+            "Проекты"
         ],
         information: [
             "О центре",
-            "Нормативные документы",
-            "Тарифы и цены",
+            "Новости",
             "Вакансии",
-            "Закупки"
+            "Контакты"
         ],
     };
 
@@ -67,7 +65,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h4 className="font-semibold text-white mb-4">Услуги</h4>
+                        <h4 className="font-semibold text-white mb-4">Разделы сайта</h4>
                         <ul className="space-y-3">
                             {footerLinks.services.map((link, index) => (
                                 <li key={index}>

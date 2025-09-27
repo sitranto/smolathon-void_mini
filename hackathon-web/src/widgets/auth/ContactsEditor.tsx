@@ -1,9 +1,9 @@
 import {ForwardRefExoticComponent, RefAttributes, useState} from 'react';
 import Button from '@/ui/Button';
-import { Input } from '@/ui/Input';
-import { Textarea } from '@/ui/TextArea';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
-import { Label } from '@/ui/Label';
+import {Input} from '@/ui/Input';
+import {Textarea} from '@/ui/TextArea';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
+import {Label} from '@/ui/Label';
 import {
     Save,
     RotateCcw,
@@ -14,7 +14,7 @@ import {
     Globe,
     Building, LucideProps
 } from 'lucide-react';
-import { toast } from 'sonner';
+import {toast} from 'sonner';
 
 interface ContactInfo {
     id: string;
@@ -36,14 +36,6 @@ export function ContactsEditor() {
             editable: true
         },
         {
-            id: 'emergency-phone',
-            label: 'Дежурная служба (круглосуточно)',
-            value: '+7 (4812) 38-15-93',
-            type: 'phone',
-            icon: Phone,
-            editable: true
-        },
-        {
             id: 'main-email',
             label: 'Основная электронная почта',
             value: 'info@codd-smolensk.ru',
@@ -51,55 +43,55 @@ export function ContactsEditor() {
             icon: Mail,
             editable: true
         },
-        {
-            id: 'complaints-email',
-            label: 'Жалобы и предложения',
-            value: 'complaints@codd-smolensk.ru',
-            type: 'email',
-            icon: Mail,
-            editable: true
-        },
-        {
-            id: 'address',
-            label: 'Адрес',
-            value: '214000, г. Смоленск, ул. Ленина, д. 15',
-            type: 'address',
-            icon: MapPin,
-            editable: true
-        },
-        {
-            id: 'work-hours',
-            label: 'Часы работы',
-            value: 'Пн-Пт: 8:00-17:00\nСб-Вс: выходной\nОбед: 12:00-13:00',
-            type: 'hours',
-            icon: Clock,
-            editable: true
-        },
-        {
-            id: 'website',
-            label: 'Официальный сайт',
-            value: 'www.codd-smolensk.ru',
-            type: 'website',
-            icon: Globe,
-            editable: true
-        },
-        {
-            id: 'emergency-info',
-            label: 'Экстренная информация',
-            value: 'В случае аварийных ситуаций на дорогах звоните по телефону дежурной службы. Мы работаем круглосуточно для обеспечения безопасности дорожного движения.',
-            type: 'text',
-            icon: Building,
-            editable: true
-        }
+        /*     {
+                 id: 'complaints-email',
+                 label: 'Жалобы и предложения',
+                 value: 'complaints@codd-smolensk.ru',
+                 type: 'email',
+                 icon: Mail,
+                 editable: true
+             },
+             {
+                 id: 'address',
+                 label: 'Адрес',
+                 value: '214000, г. Смоленск, ул. Ленина, д. 15',
+                 type: 'address',
+                 icon: MapPin,
+                 editable: true
+             },
+             {
+                 id: 'work-hours',
+                 label: 'Часы работы',
+                 value: 'Пн-Пт: 8:00-17:00\nСб-Вс: выходной\nОбед: 12:00-13:00',
+                 type: 'hours',
+                 icon: Clock,
+                 editable: true
+             },
+             {
+                 id: 'website',
+                 label: 'Официальный сайт',
+                 value: 'www.codd-smolensk.ru',
+                 type: 'website',
+                 icon: Globe,
+                 editable: true
+             },
+             {
+                 id: 'emergency-info',
+                 label: 'Экстренная информация',
+                 value: 'В случае аварийных ситуаций на дорогах звоните по телефону дежурной службы. Мы работаем круглосуточно для обеспечения безопасности дорожного движения.',
+                 type: 'text',
+                 icon: Building,
+                 editable: true
+             }*/
     ]);
 
     const [editingContacts, setEditingContacts] = useState<{ [key: string]: string }>({});
     const [hasChanges, setHasChanges] = useState<{ [key: string]: boolean }>({});
 
     const handleContactChange = (contactId: string, value: string) => {
-        setEditingContacts(prev => ({ ...prev, [contactId]: value }));
+        setEditingContacts(prev => ({...prev, [contactId]: value}));
         const originalValue = contacts.find(contact => contact.id === contactId)?.value || '';
-        setHasChanges(prev => ({ ...prev, [contactId]: value !== originalValue }));
+        setHasChanges(prev => ({...prev, [contactId]: value !== originalValue}));
     };
 
     const handleSave = (contactId: string) => {
@@ -108,20 +100,20 @@ export function ContactsEditor() {
 
         setContacts(prev => prev.map(contact =>
             contact.id === contactId
-                ? { ...contact, value: newValue }
+                ? {...contact, value: newValue}
                 : contact
         ));
 
-        setEditingContacts(prev => ({ ...prev, [contactId]: '' }));
-        setHasChanges(prev => ({ ...prev, [contactId]: false }));
+        setEditingContacts(prev => ({...prev, [contactId]: ''}));
+        setHasChanges(prev => ({...prev, [contactId]: false}));
 
         toast.success('Контактная информация обновлена');
     };
 
     const handleReset = (contactId: string) => {
         const originalValue = contacts.find(contact => contact.id === contactId)?.value || '';
-        setEditingContacts(prev => ({ ...prev, [contactId]: originalValue }));
-        setHasChanges(prev => ({ ...prev, [contactId]: false }));
+        setEditingContacts(prev => ({...prev, [contactId]: originalValue}));
+        setHasChanges(prev => ({...prev, [contactId]: false}));
 
         toast.success('Изменения отменены');
     };
@@ -134,7 +126,7 @@ export function ContactsEditor() {
 
     const startEditing = (contactId: string) => {
         const currentValue = contacts.find(contact => contact.id === contactId)?.value || '';
-        setEditingContacts(prev => ({ ...prev, [contactId]: currentValue }));
+        setEditingContacts(prev => ({...prev, [contactId]: currentValue}));
     };
 
     const formatContactValue = (contact: ContactInfo) => {
@@ -177,7 +169,7 @@ export function ContactsEditor() {
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center space-x-3">
                                         <div className="p-2 bg-primary/10 rounded-lg">
-                                            <Icon className="h-5 w-5 text-primary" />
+                                            <Icon className="h-5 w-5 text-primary"/>
                                         </div>
                                         <div>
                                             <CardTitle className="text-lg">{contact.label}</CardTitle>
@@ -193,13 +185,21 @@ export function ContactsEditor() {
                                     </div>
                                     {hasChanges[contact.id] && (
                                         <div className="flex items-center space-x-2">
-                                            <Button type={"button"} onClick={() => handleReset(contact.id)}>
-                                                <RotateCcw className="h-4 w-4 mr-2" />
-                                                Отменить
+                                            <Button type={"button"} onClick={() => handleReset(contact.id)}
+                                                    className={"py-1.5 px-2.5 !bg-white !border !border-border !text-black hover:!bg-gray-200"}
+                                            >
+                                                <div className={"flex items-center"}>
+                                                    <RotateCcw className="h-4 w-4 mr-2"/>
+                                                    Отменить
+                                                </div>
                                             </Button>
-                                            <Button type={"button"} onClick={() => handleSave(contact.id)}>
-                                                <Save className="h-4 w-4 mr-2" />
-                                                Сохранить
+                                            <Button type={"button"} onClick={() => handleSave(contact.id)}
+                                                    className={"py-1.5 px-2.5 hover:!bg-primary/90"}
+                                            >
+                                                <div className={"flex items-center"}>
+                                                    <Save className="h-4 w-4 mr-2"/>
+                                                    Сохранить
+                                                </div>
                                             </Button>
                                         </div>
                                     )}
@@ -240,10 +240,13 @@ export function ContactsEditor() {
                                         <Button
                                             type={"button"}
                                             onClick={() => startEditing(contact.id)}
-                                            className="w-full"
+                                            className="w-full flex align-center justify-center py-1.5 px-2.5
+                                            !bg-white !border !border-border !text-black hover:!bg-gray-200"
                                         >
-                                            <Icon className="h-4 w-4 mr-2" />
-                                            Редактировать
+                                            <div className={"flex items-center"}>
+                                                <Icon className="h-4 w-4 mr-2"/>
+                                                Редактировать
+                                            </div>
                                         </Button>
                                     </div>
                                 )}
@@ -258,7 +261,7 @@ export function ContactsEditor() {
                                             <p>• Формат: example@domain.ru</p>
                                         )}
                                         {contact.type === 'hours' && (
-                                            <p>• Каждый день с новой строки<br />• Формат: День: время</p>
+                                            <p>• Каждый день с новой строки<br/>• Формат: День: время</p>
                                         )}
                                         {contact.type === 'website' && (
                                             <p>• Формат: www.example.ru или https://example.ru</p>

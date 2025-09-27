@@ -2,7 +2,7 @@
 
 import {Card, CardContent, CardHeader, CardTitle} from "@/ui/Card";
 import Button from "@/ui/Button";
-import {ExternalLink} from "lucide-react";
+import {Building2, ExternalLink, Handshake, Users} from "lucide-react";
 import Image from "next/image";
 
 const partners = [
@@ -32,6 +32,27 @@ const partners = [
     }
 ];
 
+const partnershipAreas = [
+    {
+        title: "Нормативное регулирование",
+        description: "Разработка и согласование местных нормативных актов в сфере дорожного движения",
+        icon: Building2,
+        count: "15+ документов"
+    },
+    {
+        title: "Технические проекты",
+        description: "Совместная реализация проектов по модернизации транспортной инфраструктуры",
+        icon: Handshake,
+        count: "8 проектов"
+    },
+    {
+        title: "Обмен опытом",
+        description: "Участие в конференциях, семинарах и обучающих программах",
+        icon: Users,
+        count: "12 мероприятий"
+    }
+];
+
 export function PartnersSection() {
     return (
         <section id="partners" className="py-16 bg-gray-50">
@@ -46,10 +67,26 @@ export function PartnersSection() {
                     </p>
                 </div>
 
+                {/* Partnership Areas */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    {partnershipAreas.map((area, index) => (
+                        <Card key={index} className="text-center hover:shadow-lg transition-shadow">
+                            <CardContent className="p-6">
+                                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                    <area.icon className="w-6 h-6 text-primary" />
+                                </div>
+                                <h3 className="mb-2 text-gray-900">{area.title}</h3>
+                                <p className="text-sm text-gray-600 mb-3">{area.description}</p>
+                                <div className="text-sm font-medium text-primary">{area.count}</div>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+
                 {/* Partners Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {partners.map((partner) => (
-                        <Card key={partner.id} className="group hover:shadow-lg transition-all duration-300">
+                        <Card key={partner.id} className="group hover:shadow-lg transition-shadow duration-300">
                             <CardHeader className="pb-4">
                                 <div className="w-full h-24 bg-gray-100 rounded-lg mb-4 overflow-hidden">
                                     <Image

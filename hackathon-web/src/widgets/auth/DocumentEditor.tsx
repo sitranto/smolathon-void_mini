@@ -1,12 +1,30 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
+import React, {useState} from 'react';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
 import Button from '@/ui/Button';
-import { Textarea } from '@/ui/TextArea';
-import { Label } from '@/ui/Label';
-import { Badge } from '@/ui/Badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/ui/Table';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/Dialog';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/ui/Alert-dialog';
+import {Textarea} from '@/ui/TextArea';
+import {Label} from '@/ui/Label';
+import {Badge} from '@/ui/Badge';
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@/ui/Table';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from '@/components/Dialog';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger
+} from '@/ui/Alert-dialog';
 import {
     Upload,
     FileText,
@@ -18,7 +36,7 @@ import {
     File,
     X
 } from 'lucide-react';
-import { toast } from 'sonner';
+import {toast} from 'sonner';
 
 interface Document {
     id: number;
@@ -139,7 +157,7 @@ export function DocumentsEditor() {
 
         setDocuments(prev => [newDoc, ...prev]);
         setIsAddDialogOpen(false);
-        setNewDocument({ name: '', description: '', category: 'Нормативные' });
+        setNewDocument({name: '', description: '', category: 'Нормативные'});
         setSelectedFile(null);
         toast.success('Документ успешно добавлен');
     };
@@ -152,15 +170,15 @@ export function DocumentsEditor() {
     const getFileIcon = (type: string) => {
         switch (type.toLowerCase()) {
             case 'pdf':
-                return <File className="h-4 w-4 text-red-500" />;
+                return <File className="h-4 w-4 text-red-500"/>;
             case 'doc':
             case 'docx':
-                return <File className="h-4 w-4 text-blue-500" />;
+                return <File className="h-4 w-4 text-blue-500"/>;
             case 'xls':
             case 'xlsx':
-                return <File className="h-4 w-4 text-green-500" />;
+                return <File className="h-4 w-4 text-green-500"/>;
             default:
-                return <FileText className="h-4 w-4 text-gray-500" />;
+                return <FileText className="h-4 w-4 text-gray-500"/>;
         }
     };
 
@@ -188,14 +206,25 @@ export function DocumentsEditor() {
                     <h2 className="text-2xl font-bold text-gray-900">Управление документами</h2>
                     <p className="text-gray-600">Загрузка и управление документами для публичного доступа</p>
                 </div>
-                <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                <Dialog
+                    open={isAddDialogOpen}
+                    onOpenChange={(open) => {
+                        if (!open) {
+                            setNewDocument({ name: '', description: '', category: 'Нормативные' });
+                            setSelectedFile(null);
+                        }
+                        setIsAddDialogOpen(open);
+                    }}
+                >
                     <DialogTrigger asChild>
                         <Button type={"button"}>
-                            <Plus className="h-4 w-4 mr-2" />
-                            Добавить документ
+                            <div className={"flex items-center py-1.5 px-2.5"}>
+                                <Plus className="h-4 w-4 mr-2"/>
+                                Добавить документ
+                            </div>
                         </Button>
                     </DialogTrigger>
-                    <DialogContent className="sm:max-w-md">
+                    <DialogContent className="sm:max-w-md !bg-white !text-black !border-border">
                         <DialogHeader>
                             <DialogTitle>Добавить новый документ</DialogTitle>
                             <DialogDescription>
@@ -237,19 +266,20 @@ export function DocumentsEditor() {
                                                     onClick={(e) => {
                                                         e.stopPropagation();
                                                         setSelectedFile(null);
-                                                        setNewDocument(prev => ({ ...prev, name: '' }));
+                                                        setNewDocument(prev => ({...prev, name: ''}));
                                                     }}
                                                 >
-                                                    <X className="h-3 w-3" />
+                                                    <X className="h-3 w-3"/>
                                                 </Button>
                                             </div>
                                         ) : (
                                             <>
                                                 <div className="flex justify-center">
-                                                    <Paperclip className="h-8 w-8 text-gray-400" />
+                                                    <Paperclip className="h-8 w-8 text-gray-400"/>
                                                 </div>
                                                 <div>
-                                                    <p className="text-sm font-medium">Перетащите файл сюда или нажмите для выбора</p>
+                                                    <p className="text-sm font-medium">Перетащите файл сюда или нажмите
+                                                        для выбора</p>
                                                     <p className="text-xs text-gray-500">
                                                         Поддерживаются форматы: PDF, DOC, DOCX, XLS, XLSX, TXT
                                                     </p>
@@ -266,7 +296,7 @@ export function DocumentsEditor() {
                                 <select
                                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
                                     value={newDocument.category}
-                                    onChange={(e) => setNewDocument(prev => ({ ...prev, category: e.target.value }))}
+                                    onChange={(e) => setNewDocument(prev => ({...prev, category: e.target.value}))}
                                 >
                                     {categories.map((category) => (
                                         <option key={category} value={category}>
@@ -283,19 +313,26 @@ export function DocumentsEditor() {
                                     id="description"
                                     placeholder="Краткое описание содержания документа..."
                                     value={newDocument.description}
-                                    onChange={(e) => setNewDocument(prev => ({ ...prev, description: e.target.value }))}
+                                    onChange={(e) => setNewDocument(prev => ({...prev, description: e.target.value}))}
                                     rows={3}
+                                    className={"!bg-gray-100"}
                                 />
                             </div>
                         </div>
 
                         <DialogFooter>
-                            <Button type={"button"} onClick={() => setIsAddDialogOpen(false)}>
+                            <Button type={"button"} onClick={() => setIsAddDialogOpen(false)}
+                                    className="!text-black !bg-white !border !border-border hover:!bg-gray-200 py-1.5 px-2.5"
+                            >
                                 Отмена
                             </Button>
-                            <Button type={"button"} onClick={handleAddDocument}>
-                                <Upload className="h-4 w-4 mr-2" />
+                            <Button type={"button"} onClick={handleAddDocument}
+                            className="hover:!bg-primary/90 py-1.5 px-2.5"
+                            >
+                                <div className={"flex items-center"}>
+                                <Upload className="h-4 w-4 mr-2"/>
                                 Добавить документ
+                                </div>
                             </Button>
                         </DialogFooter>
                     </DialogContent>
@@ -307,7 +344,7 @@ export function DocumentsEditor() {
                 <Card>
                     <CardContent className="p-6">
                         <div className="flex items-center">
-                            <FileText className="h-8 w-8 text-blue-500" />
+                            <FileText className="h-8 w-8 text-blue-500"/>
                             <div className="ml-4">
                                 <p className="text-sm font-medium text-gray-600">Всего документов</p>
                                 <p className="text-2xl font-bold text-gray-900">{documents.length}</p>
@@ -322,8 +359,9 @@ export function DocumentsEditor() {
                         <Card key={category}>
                             <CardContent className="p-6">
                                 <div className="flex items-center">
-                                    <div className={`h-8 w-8 rounded-lg flex items-center justify-center ${getCategoryColor(category)}`}>
-                                        <File className="h-4 w-4" />
+                                    <div
+                                        className={`h-8 w-8 rounded-lg flex items-center justify-center ${getCategoryColor(category)}`}>
+                                        <File className="h-4 w-4"/>
                                     </div>
                                     <div className="ml-4">
                                         <p className="text-sm font-medium text-gray-600">{category}</p>
@@ -345,21 +383,23 @@ export function DocumentsEditor() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="rounded-md border">
+                    <div className="rounded-md border border-border">
                         <Table>
                             <TableHeader>
-                                <TableRow>
-                                    <TableHead>Документ</TableHead>
-                                    <TableHead>Описание</TableHead>
-                                    <TableHead>Категория</TableHead>
-                                    <TableHead>Размер</TableHead>
-                                    <TableHead>Дата загрузки</TableHead>
-                                    <TableHead className="w-[100px]">Действия</TableHead>
+                                <TableRow className={"border border-border"}>
+                                    <TableHead className={"!text-black !font-bold"}>Документ</TableHead>
+                                    <TableHead className={"!text-black !font-bold"}>Описание</TableHead>
+                                    <TableHead className={"!text-black !font-bold"}>Категория</TableHead>
+                                    <TableHead className={"!text-black !font-bold"}>Размер</TableHead>
+                                    <TableHead className={"!text-black !font-bold"}>Дата загрузки</TableHead>
+                                    <TableHead className="w-[100px] !text-black !font-bold">Действия</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {documents.map((document) => (
-                                    <TableRow key={document.id}>
+                                    <TableRow key={document.id}
+                                              className={"border border-border py-2"}
+                                    >
                                         <TableCell>
                                             <div className="flex items-center space-x-2">
                                                 {getFileIcon(document.type)}
@@ -381,22 +421,26 @@ export function DocumentsEditor() {
                                         </TableCell>
                                         <TableCell className="text-sm text-gray-500">
                                             <div className="flex items-center space-x-1">
-                                                <Calendar className="h-3 w-3" />
+                                                <Calendar className="h-3 w-3"/>
                                                 <span>{document.uploadDate}</span>
                                             </div>
                                         </TableCell>
-                                        <TableCell>
-                                            <div className="flex items-center space-x-2">
-                                                <Button type={"button"}>
-                                                    <Download className="h-4 w-4" />
+                                        <TableCell className="flex justify-center">
+                                            <div className="flex items-center space-x-1">
+                                                <Button type={"button"}
+                                                        className={"!text-black !bg-white hover:!bg-gray-200 py-1.5 px-2"}
+                                                >
+                                                    <Download className="h-4 w-4"/>
                                                 </Button>
                                                 <AlertDialog>
                                                     <AlertDialogTrigger asChild>
-                                                        <Button type={"button"}>
-                                                            <Trash2 className="h-4 w-4 text-red-500" />
+                                                        <Button type={"button"}
+                                                                className="!bg-white hover:!bg-gray-200 py-1.5 px-2"
+                                                        >
+                                                            <Trash2 className="h-4 w-4 text-red-500"/>
                                                         </Button>
                                                     </AlertDialogTrigger>
-                                                    <AlertDialogContent>
+                                                    <AlertDialogContent className="!bg-white !text-black !border-none">
                                                         <AlertDialogHeader>
                                                             <AlertDialogTitle>Удалить документ?</AlertDialogTitle>
                                                             <AlertDialogDescription>
@@ -405,7 +449,9 @@ export function DocumentsEditor() {
                                                             </AlertDialogDescription>
                                                         </AlertDialogHeader>
                                                         <AlertDialogFooter>
-                                                            <AlertDialogCancel>Отмена</AlertDialogCancel>
+                                                            <AlertDialogCancel
+                                                                className={"!border !border-border text-black hover:!bg-gray-200"}
+                                                            >Отмена</AlertDialogCancel>
                                                             <AlertDialogAction
                                                                 onClick={() => handleDeleteDocument(document.id)}
                                                                 className="bg-red-600 hover:bg-red-700"

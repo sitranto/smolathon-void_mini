@@ -18,7 +18,7 @@ export function Header() {
         { href: "/statistics", label: "Статистика" },
         { href: "/news", label: "Новости" },
         { href: "/vacancy", label: "Вакансии" },
-        { href: "/editor", label: "Войти" }
+        { href: "/auth", label: "Войти" }
     ];
 
     return (
