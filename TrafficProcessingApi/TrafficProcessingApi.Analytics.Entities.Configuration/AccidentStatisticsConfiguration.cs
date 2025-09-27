@@ -1,8 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TrafficProcessingApi.Analytics.Entities;
 
-namespace TrafficProcessingApi.Entities.Configuration;
+namespace TrafficProcessingApi.Analytics.Entities.Configuration;
 
 public class AccidentStatisticsConfiguration : IAnalyticsEntityConfiguration, IEntityTypeConfiguration<AccidentStatistics>
 {

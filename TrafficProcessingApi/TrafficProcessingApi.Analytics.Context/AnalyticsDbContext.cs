@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using TrafficProcessingApi.Analytics.Context.Contracts;
+using TrafficProcessingApi.Analytics.Entities.Configuration;
 using TrafficProcessingApi.Common.Context;
-using TrafficProcessingApi.Context.Contracts;
-using TrafficProcessingApi.Entities.Configuration;
 
 namespace TrafficProcessingApi.Analytics.Context;
 
