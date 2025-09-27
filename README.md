@@ -1,3 +1,6 @@
+# Доступ
+## [void-inc.ru](https://void-inc.ru) - клиентская часть
+## [swagger](https://api.void-inc.ru/swagger) - документация API
 # Описание
 ### Модульная цифровая платформа для ЦОДД Смоленской области
 ## Backend
@@ -19,6 +22,44 @@
 
 #### Такой подход обеспечивает переиспользование, простоту поддержки и возможность масштабирования интерфейса без избыточной сложности.
 
+# Деплой
+## Фронтэнд
+Для развертывания фронтэнда достаточно собрать проект и запустить его как http сервер:
+```
+npm run build
+npm run start
+```
+
+## Бэкэнд
+В `ProcessingTrafficApi/Docker/` находится `docker-compose.yml`, с помощью которого можно развернуть api. Для первого запуска с применением миграций нужно в одной директории с файлом docker-compose выполнить:
+```
+docker compose --profile migrate up
+```
+>Это создаст контейнеры, если они не существуют, пересоздаст базы данных и применит миграции.
+
+После этого нужно остановить контейнеры, например, нажатием Ctrl+C и выполнить:
+```
+docker compose up
+```
+>Это запустит созданные контейнеры и в том числе api в боевом режиме.
+
+Файл docker-compose позволяет задавать переменные окружения для ASP .NET Core приложения, а значит, можно задать прослушиваемый адрес такой переменной окружения: 
+```
+ASPNETCORE_URLS=https://*:5000"
+```
+Можно задать и другие параметры, которые можно найти в документации Microsoft. Из кастомных параметров можно задать массив origins для cors:
+```
+CorsPolicyOrigins=["http://192.168.1.105:3000/", "http://localhost:3000/"]"
+```
+Время жизни JWT-токена:
+```
+JwtGeneratorOptions__ExpirationSeconds=60
+```
+Секрет:
+```
+JwtGeneratorOptions__Secret=<secret>
+```
+>Также можно задать строки подключения к базам при необходимости, пример есть в самом файле в этом репозитории.
 
 # ER-Диаграммы баз данных
 
@@ -54,39 +95,86 @@ erDiagram
         guid Id PK
         string Title
         string Content
+        string Preview
+        bool isActive
+        DateTime CreatedDate
         guid MaterialTypeId FK
+        guid PictureId FK
+        guid TagId FK
     }
     MaterialType {
         guid Id PK
         string Name
     }
-    MaterialResource {
+    Picture {
         guid Id PK
-        guid MaterialId FK
-        guid ResourceId FK
+        string Name
+        string MimeType
     }
-    MaterialTag{
+    Project {
         guid Id PK
-        guid MaterialId FK
-        guid TagId FK
+        string Name
+        string Description
+        string Executor
+        DateOnly StartDate
+        DateOnly EndDate
+        int Progress
+        guid ProjectStatusId FK
+        guid PictureId FK
     }
-    Tag{
+    ProjectStatus {
+        guid Id PK
+        string Name
+    }
+    Tag {
         guid Id PK
         string Name
     }
     Resource {
         guid Id PK
         string Name
-        string FilePath
+        string Description
+        int BytesCount
+        DateTime CreatedDate
+    }
+    TextContent {
+        string Id PK
+        string Value
     }
     
+    Vacancy {
+        guid Id PK
+        string Description
+        int Salary
+        string Requirements
+        string Responsibilities
+        string PlaceWork
+        guid EmploymentTypeId FK
+        int Experience
+        guid EducationId FK
+    }
+
+    Education {
+        guid Id PK
+        string Name
+    }
+
+    EmploymentType {
+        guid Id PK
+        string Name
+    }
+
     Material }|--|| MaterialType : "describes"
+    Material }|--|| Tag : ""
+    Material }|--|| Picture : ""
     
-    MaterialResource }|--|| Material : "has"
-    MaterialResource }|--|| Resource : ""
+    Vacancy }|--|| Education : ""
+    Vacancy }|--|| EmploymentType : ""
     
-    MaterialTag }|--|| Material : "has"
-    MaterialTag }|--|| Tag : ""
+    Project }|--|| ProjectStatus : "describes"
+    Project }|--|| Picture : ""
+
+
 ```
 
 ### База данных для аналитической информации
@@ -117,9 +205,14 @@ erDiagram
         string Address
         guid TrafficLightTypeId FK
         date InstallDate
+        guid TrafficLightStatusId FK
+    }
+    TrafficLightStatus {
+        guid Id PK
+        string name
     }
     TrafficLightType {
-        guid Id
+        guid Id PK
         string Name
     }
     TowRoute {
@@ -135,9 +228,16 @@ erDiagram
         int InjuredCount
         int FatalitiesCount
         int AccidentCount
+        guid DistrictId FK
+    }
+    District {
+        guid Id PK
+        string Name
     }
     
     TrafficLight }o--|| TrafficLightType : "describes"
+    TrafficLight }o--|| TrafficLightStatus : "describes"
+    AccidentStatistics }o--|| District : ""
 ```
 # Data Flow Diagram
 
