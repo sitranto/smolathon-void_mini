@@ -94,6 +94,64 @@ namespace TrafficProcessingApi.Analytics.Context.Migrations
                     b.ToTable("FineStatistic", (string)null);
                 });
 
+            modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.TrafficLight", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Adress")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("TrafficLightStatusId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TrafficLightTypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrafficLightStatusId");
+
+                    b.HasIndex("TrafficLightTypeId");
+
+                    b.ToTable("TrafficLight", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.TrafficLightStatus", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TrafficLightStatus", (string)null);
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.TrafficLightType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TrafficLightType", (string)null);
+                });
+
             modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.AccidentStatistics", b =>
                 {
                     b.HasOne("TrafficProcessingApi.Analytics.Entities.District", "District")
@@ -103,6 +161,25 @@ namespace TrafficProcessingApi.Analytics.Context.Migrations
                         .IsRequired();
 
                     b.Navigation("District");
+                });
+
+            modelBuilder.Entity("TrafficProcessingApi.Analytics.Entities.TrafficLight", b =>
+                {
+                    b.HasOne("TrafficProcessingApi.Analytics.Entities.TrafficLightStatus", "TrafficLightStatus")
+                        .WithMany()
+                        .HasForeignKey("TrafficLightStatusId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TrafficProcessingApi.Analytics.Entities.TrafficLightType", "TrafficLightType")
+                        .WithMany()
+                        .HasForeignKey("TrafficLightTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TrafficLightStatus");
+
+                    b.Navigation("TrafficLightType");
                 });
 #pragma warning restore 612, 618
         }

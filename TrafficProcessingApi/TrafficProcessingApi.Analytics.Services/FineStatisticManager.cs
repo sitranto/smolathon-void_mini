@@ -1,11 +1,11 @@
 using AutoMapper;
+using TrafficProcessingApi.Analytics.Context.Contracts;
 using TrafficProcessingApi.Analytics.Entities;
 using TrafficProcessingApi.Analytics.Repositories.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts.Exceptions;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models.FineStatistic;
 using TrafficProcessingApi.Common.Core.Contracts;
-using TrafficProcessingApi.Context.Contracts;
 
 namespace TrafficProcessingApi.Analytics.Services;
 

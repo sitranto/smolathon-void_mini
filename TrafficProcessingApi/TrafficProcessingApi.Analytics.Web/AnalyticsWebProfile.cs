@@ -1,4 +1,5 @@
 using AutoMapper;
+using TrafficProcessingApi.Analytics.Services.Contracts.Models;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models.FineStatistic;
 using TrafficProcessingApi.Analytics.Web.Models;
 
@@ -21,5 +22,7 @@ public class AnalyticsWebProfile : Profile
         CreateMap<FineStatisticCreateApiModel, FineStatisticUpdateModel>(MemberList.Destination)
             .ForMember(x => x.Id, opt 
                 => opt.Ignore());
+        CreateMap<AddTrafficLightRequest, TrafficLightAddModel>(MemberList.Destination);
+        CreateMap<UpdateTrafficLightRequest, TrafficLightUpdateModel>(MemberList.Destination);
     }
 }
