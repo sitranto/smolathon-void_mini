@@ -1,18 +1,12 @@
 "use client";
 
-import {useState, useMemo} from 'react';
+import {useMemo, useState} from 'react';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Card";
 import {Badge} from "@/ui/Badge";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/Tabs";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/Select";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/Table";
-<<<<<<< HEAD:hackathon-web/src/app/(main)/statistics/page.tsx
-import {
-     Camera, AlertTriangle, FileText, Users
-} from "lucide-react";
-=======
-import {Download, Camera, AlertTriangle, FileText, Users} from "lucide-react";
->>>>>>> b20311d98d125f9af69357b5a61850dcc7b62fe1:hackathon-web/src/app/statistics/page.tsx
+import {AlertTriangle, Camera, FileText, Users} from "lucide-react";
 import Image from "next/image";
 
 // Simplified data structures
@@ -100,8 +94,7 @@ export default function StatisticsPage() {
     }, [selectedPeriod]);
 
     const summaryData = useMemo(() => {
-        const data = currentData;
-        const total = data.reduce((acc, month) => ({
+        const total = currentData.reduce((acc, month) => ({
             violations: acc.violations + month.violations,
             fines: acc.fines + month.fines,
             fineAmount: acc.fineAmount + month.fineAmount,

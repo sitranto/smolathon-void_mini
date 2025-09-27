@@ -30,7 +30,6 @@ export default function VacanciesPage() {
         "Техническое сопровождение ПО",
         "Подготовка технической документации"
       ],
-      isNew: true,
       deadline: "2024-04-15",
       link: "https://spb.hh.ru/"
     },
@@ -56,7 +55,6 @@ export default function VacanciesPage() {
         "Согласование проектной документации",
         "Контроль выполнения работ по ОДД"
       ],
-      isNew: false,
       deadline: "2024-03-30",
       link: "https://spb.hh.ru/"
     },
@@ -82,7 +80,6 @@ export default function VacanciesPage() {
         "Ведение журналов учета работ",
         "Проведение плановых осмотров"
       ],
-      isNew: true,
       deadline: "2024-04-20",
       link: "https://spb.hh.ru/"
     },
@@ -108,7 +105,6 @@ export default function VacanciesPage() {
         "Разработка прогнозных моделей",
         "Визуализация результатов анализа"
       ],
-      isNew: false,
       deadline: "2024-04-10",
       link: "https://spb.hh.ru/"
     }

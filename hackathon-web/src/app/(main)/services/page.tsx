@@ -485,7 +485,8 @@ export default function ServicesPage() {
                                 <div className="bg-white p-3 rounded border">
                                     <div className="flex justify-between items-center">
                                         <span className="text-sm text-gray-600">Предварительная стоимость:</span>
-                                        <span className="font-bold text-lg text-primary">{calculatedCost.toLocaleString()} ₽</span>
+                                        <span
+                                            className="font-bold text-lg text-primary">{calculatedCost.toLocaleString()} ₽</span>
                                     </div>
                                     <p className="text-xs text-gray-500 mt-1">
                                         * Окончательная стоимость может изменяться в зависимости от конкретных условий
