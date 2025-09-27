@@ -25,7 +25,7 @@ export default function AdminLogin() {
             if (token) {
                 toast.error('Успешно!');
                 document.cookie = `token=${token.value}; path/`;
-                replace('/');
+                replace('/editor');
                 return;
             } else {
                 toast.error('Неверные учетные данные');
