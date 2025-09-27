@@ -1,0 +1,3 @@
+namespace TrafficProcessingApi.Analytics.Entities.Configuration;
+
+public interface IAnalyticsEntityConfiguration;
