@@ -1,9 +1,11 @@
 "use client";
 
+import {MouseEventHandler} from "react";
+
 interface ButtonProps {
     children: string | React.ReactNode;
     type: "submit" | "reset" | "button";
-    onClick?: () => void;
+    onClick?: MouseEventHandler<HTMLButtonElement>;
     className?: string;
     disabled?: boolean;
 }

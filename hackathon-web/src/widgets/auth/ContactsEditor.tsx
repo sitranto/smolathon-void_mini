@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {ForwardRefExoticComponent, RefAttributes, useState} from 'react';
 import Button from '@/ui/Button';
 import { Input } from '@/ui/Input';
 import { Textarea } from '@/ui/TextArea';
@@ -12,7 +12,7 @@ import {
     MapPin,
     Clock,
     Globe,
-    Building
+    Building, LucideProps
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -21,7 +21,7 @@ interface ContactInfo {
     label: string;
     value: string;
     type: 'phone' | 'email' | 'address' | 'hours' | 'website' | 'text';
-    icon: any;
+    icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>;
     editable: boolean;
 }
 

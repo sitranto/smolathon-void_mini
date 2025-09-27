@@ -141,7 +141,7 @@ export default function StatisticsPage() {
                         </div>
                         <div className="relative">
                             <Image
-                                src="/Statistic/mainPicture.png"
+                                src="/statistic/mainPicture.png"
                                 alt="Статистика ЦОДД"
                                 width={800}
                                 height={600}

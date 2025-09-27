@@ -137,7 +137,7 @@ export default function VacanciesPage() {
             </div>
             <div className="relative">
               <Image
-                src="/Vacantion/mainPicture.png"
+                src="/vacancy/mainPicture.png"
                 alt="Вакансии ЦОДД"
                 width={800}
                 height={600}

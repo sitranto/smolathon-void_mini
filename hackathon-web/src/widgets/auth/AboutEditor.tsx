@@ -135,7 +135,7 @@ export function AboutEditor() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-2xl font-bold text-gray-900">Редактирование страницы "О ЦОДД"</h2>
+                    <h2 className="text-2xl font-bold text-gray-900">Редактирование страницы &#34;О ЦОДД&#34;</h2>
                     <p className="text-gray-600">Управляйте содержимым текстовых блоков страницы</p>
                 </div>
             </div>
@@ -231,7 +231,7 @@ export function AboutEditor() {
                         <div>
                             <h4 className="font-medium mb-2">Форматирование текста:</h4>
                             <ul className="space-y-1 text-gray-600">
-                                <li>• Используйте символ "•" для списков</li>
+                                <li>• Используйте символ &#34;•&#34; для списков</li>
                                 <li>• Двойной перенос строки для абзацев</li>
                                 <li>• Заголовки выделяйте заглавными буквами</li>
                             </ul>

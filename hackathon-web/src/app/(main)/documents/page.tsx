@@ -154,7 +154,7 @@ export default function Page() {
                         </div>
                         <div className="relative">
                             <Image
-                                src="/Documents/mainPicture.png"
+                                src="/documents/mainPicture.png"
                                 alt="Документы ЦОДД"
                                 width={800}
                                 height={600}

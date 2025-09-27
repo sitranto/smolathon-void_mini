@@ -15,7 +15,7 @@ export default function ProjectsPage() {
       budget: "15 млн руб.",
       participants: "Администрация города, подрядчик ООО 'ТехСвет'",
       progress: 65,
-      image: "/Projects/projectOne.png"
+      image: "/projects/projectOne.png"
     },
     {
       id: 2,
@@ -27,7 +27,7 @@ export default function ProjectsPage() {
       budget: "25 млн руб.",
       participants: "ЦОДД Смоленска, НИИ Транспорта",
       progress: 10,
-      image: "/Projects/projectTwo.png"
+      image: "/projects/projectTwo.png"
     },
     {
       id: 3,
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
       budget: "8 млн руб.",
       participants: "ЦОДД, МУП 'Смоленскпассажиртранс'",
       progress: 100,
-      image: "/Projects/projectThree.png"
+      image: "/projects/projectThree.png"
     },
     {
       id: 4,
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
       budget: "12 млн руб.",
       participants: "Администрация, экологические организации",
       progress: 40,
-      image: "/Projects/projectFour.png"
+      image: "/projects/projectFour.png"
     }
   ];
 
@@ -86,7 +86,7 @@ export default function ProjectsPage() {
             </div>
             <div className="relative">
               <Image
-                src="/Projects/mainPicture.png"
+                src="/projects/mainPicture.png"
                 alt="Проекты ЦОДД"
                 width={800}
                 height={600}
