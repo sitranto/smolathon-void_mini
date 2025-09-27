@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TrafficProcessingApi.Analytics.Services.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models;
 using TrafficProcessingApi.Common.Mvc.Attributes;
@@ -18,6 +19,9 @@ public class EvacuationStatisticsController(IEvacuationStatisticsService evacuat
     /// </summary>
     [HttpGet("ForAdmin")]
     [ApiOk(typeof(SummaryEvacuationStatisticsAdminModel))]
+    [Authorize]
+    [ApiUnauthorized]
+    [ApiForbidden]
     public async Task<IActionResult> GetForAdmin(DateOnly from, DateOnly to, CancellationToken cancellationToken)
     {
         if (from > to)
