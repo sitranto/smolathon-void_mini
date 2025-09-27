@@ -16,6 +16,7 @@ import {useState, useEffect, useRef} from "react";
 import Image from "next/image";
 import {getNews} from "@/api/services/materialService/service";
 import {MaterialModel} from "@/types/main";
+import {API_URL} from "@/api/api";
 
 export default function NewsPage() {
     const [newsItems, setNewsItems] = useState<MaterialModel[]>([]);
@@ -168,7 +169,7 @@ export default function NewsPage() {
                         <div className="grid lg:grid-cols-2">
                             <div className="relative h-64 lg:h-auto">
                                  <Image
-                                    src={`https://188.134.69.242:8000/picture/${featuredNews?.pictureId}`}
+                                    src={`${API_URL}/picture/${featuredNews?.pictureId}`}
                                     alt={featuredNews?.title || "Изображение"}
                                     width={400}
                                     height={400}
@@ -270,7 +271,7 @@ export default function NewsPage() {
                                     >
                                         <div className="relative h-58 overflow-hidden">
                                             <Image
-                                                src={`https://188.134.69.242:8000/picture/${news.pictureId}`}
+                                                src={`${API_URL}/picture/${news.pictureId}`}
                                                 alt={news.title || "Изображение"}
                                                 width={800}
                                                 height={600}
@@ -415,7 +416,7 @@ export default function NewsPage() {
                             <DialogHeader>
                                 <div className="relative h-48 -mx-6 -mt-6 mb-6">
                                      <Image
-                                        src={`https://188.134.69.242:8000/picture/${selectedNews.pictureId}`}
+                                        src={`${API_URL}/picture/${selectedNews.pictureId}`}
                                         width={800}
                                         height={600}
                                         alt={selectedNews.title || "Изображение"}
