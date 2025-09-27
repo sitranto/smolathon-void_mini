@@ -6,9 +6,13 @@ import {Badge} from "@/ui/Badge";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/Tabs";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/Select";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/Table";
+<<<<<<< HEAD:hackathon-web/src/app/(main)/statistics/page.tsx
 import {
      Camera, AlertTriangle, FileText, Users
 } from "lucide-react";
+=======
+import {Download, Camera, AlertTriangle, FileText, Users} from "lucide-react";
+>>>>>>> b20311d98d125f9af69357b5a61850dcc7b62fe1:hackathon-web/src/app/statistics/page.tsx
 import Image from "next/image";
 
 // Simplified data structures

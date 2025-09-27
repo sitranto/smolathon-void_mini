@@ -1,9 +1,8 @@
 'use client';
 
 import {Card, CardDescription, CardTitle} from "@/ui/Card";
-import Button from "@/ui/Button";
 import {Badge} from "@/ui/Badge";
-import {Calendar, ArrowRight} from "lucide-react";
+import {Calendar} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 

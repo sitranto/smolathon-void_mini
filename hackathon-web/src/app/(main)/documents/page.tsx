@@ -178,7 +178,7 @@ export default function Page() {
                                     <Input
                                         placeholder="Поиск документов..."
                                         value={searchTerm}
-                                        onChange={(e: any ) => setSearchTerm(e.target.value)}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
                                         className="pl-10"
                                     />
                                 </div>

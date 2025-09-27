@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
 
 const services = [
     {
@@ -39,7 +38,6 @@ const services = [
 ];
 
 export function ServicesSection() {
-    const { replace } = useRouter();
 
     return (
         <section id="services" className="py-16 bg-gray-50">
