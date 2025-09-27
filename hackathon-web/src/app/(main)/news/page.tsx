@@ -16,8 +16,6 @@ import {useState, useEffect, useRef} from "react";
 import Image from "next/image";
 import {getNews} from "@/api/services/materialService/service";
 import {MaterialModel} from "@/types/main";
-import {API_URL} from "@/api/api";
-import {formatDate} from "@/utils";
 
 export default function NewsPage() {
     const [newsItems, setNewsItems] = useState<MaterialModel[]>([]);
@@ -62,6 +60,17 @@ export default function NewsPage() {
 
         setCategories([allNewsCategory, ...dynamicCategories]);
     }, [newsItems]);
+
+    const formatDate = (dateString?: string) => {
+        if (dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ru-RU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    };
 
     const allFilteredNews = newsItems.filter(news => {
         const matchesSearch = news.title!.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -159,11 +168,12 @@ export default function NewsPage() {
                         <div className="grid lg:grid-cols-2">
                             <div className="relative h-64 lg:h-auto">
                                  <Image
-                                    src={`${API_URL}/picture/${featuredNews?.pictureId}`}
+                                    src={`https://188.134.69.242:8000/picture/${featuredNews?.pictureId}`}
                                     alt={featuredNews?.title || "Изображение"}
                                     width={400}
                                     height={400}
                                     className=" object-cover"
+                                    unoptimized
                                 />
                                 <div className="absolute top-4 left-4">
                                     <Badge className="bg-primary text-white">Последняя новость</Badge>
@@ -260,11 +270,12 @@ export default function NewsPage() {
                                     >
                                         <div className="relative h-58 overflow-hidden">
                                             <Image
-                                                src={`${API_URL}/picture/${news.pictureId}`}
+                                                src={`https://188.134.69.242:8000/picture/${news.pictureId}`}
                                                 alt={news.title || "Изображение"}
                                                 width={800}
                                                 height={600}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                unoptimized
                                             />
                                             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300" />
                                             <div className="absolute top-4 left-4">
@@ -404,11 +415,12 @@ export default function NewsPage() {
                             <DialogHeader>
                                 <div className="relative h-48 -mx-6 -mt-6 mb-6">
                                      <Image
-                                        src={`${API_URL}/picture/${selectedNews.pictureId}`}
+                                        src={`https://188.134.69.242:8000/picture/${selectedNews.pictureId}`}
                                         width={800}
                                         height={600}
                                         alt={selectedNews.title || "Изображение"}
                                         className="w-full h-full object-cover"
+                                        unoptimized
                                     />
                                     <div className="absolute inset-0 bg-black/30"/>
                                     <div className="absolute bottom-4 left-6 right-6">

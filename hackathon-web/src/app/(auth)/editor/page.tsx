@@ -1,6 +1,6 @@
 "use client";
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import Button from '@/ui/Button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
 import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/ui/Tabs';
@@ -23,6 +23,17 @@ import {ContactsEditor} from "@/widgets/auth/ContactsEditor";
 
 export default function EditorDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
+    const [isMobile, setIsMobile] = useState(false);
+
+    // Определяем, мобильное ли устройство
+    useEffect(() => {
+        const checkIsMobile = () => {
+            setIsMobile(window.innerWidth < 768); // md breakpoint
+        };
+        checkIsMobile();
+        window.addEventListener('resize', checkIsMobile);
+        return () => window.removeEventListener('resize', checkIsMobile);
+    }, []);
 
     const stats = [
         {label: 'Всего новостей', value: '24', icon: Newspaper, color: 'bg-blue-500'},
@@ -56,7 +67,8 @@ export default function EditorDashboard() {
                         </div>
                         <div className="flex items-center space-x-4">
                             <Button type={"button"} onClick={() => {
-                            }} className="flex items-center py-1.5 px-3.5 border border-border !bg-white !text-black hover:!bg-gray-200">
+                            }}
+                                    className="mr-5 flex items-center py-1.5 px-3.5 border border-border !bg-white !text-black hover:!bg-gray-200">
                                 <div className={"flex items-center"}>
                                     <LogOut className="h-4 w-4 mr-2"/>
                                     Выйти
@@ -70,29 +82,72 @@ export default function EditorDashboard() {
             {/* Main Content */}
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <Tabs value={activeTab} onValueChange={setActiveTab}>
-                    <TabsList className="grid w-full grid-cols-7 rounded-full scr">
-                        <TabsTrigger value="overview"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Обзор</TabsTrigger>
-                        <TabsTrigger value="news"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Новости</TabsTrigger>
-                        <TabsTrigger value="about"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >О ЦОДД</TabsTrigger>
-                        <TabsTrigger value="projects"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Проекты</TabsTrigger>
-                        <TabsTrigger value="vacancies"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Вакансии</TabsTrigger>
-                        <TabsTrigger value="documents"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Документы</TabsTrigger>
-                        <TabsTrigger value="contacts"
-                                     className="flex-1 py-1 px-2 !text-bold font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full"
-                        >Контакты</TabsTrigger>
-                    </TabsList>
+                    {isMobile ? (
+                        // Mobile: Select dropdown
+                        <div className="mb-4">
+                            <select
+                                value={activeTab}
+                                onChange={(e) => setActiveTab(e.target.value)}
+                                className="w-full p-2 text-black font-medium bg-white border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+                            >
+                                <option value="overview">Обзор</option>
+                                <option value="news">Новости</option>
+                                <option value="about">О ЦОДД</option>
+                                <option value="projects">Проекты</option>
+                                <option value="vacancies">Вакансии</option>
+                                <option value="documents">Документы</option>
+                                <option value="contacts">Контакты</option>
+                            </select>
+                        </div>
+                    ) : (
+                        // Desktop: Tabs
+                        <div className="mb-4">
+                            <TabsList className="flex w-full bg-gray-200 rounded-full p-2 gap-2">
+                                <TabsTrigger
+                                    value="overview"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Обзор
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="news"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Новости
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="about"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    О ЦОДД
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="projects"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Проекты
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="vacancies"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Вакансии
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="documents"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Документы
+                                </TabsTrigger>
+                                <TabsTrigger
+                                    value="contacts"
+                                    className="min-w-max py-3.5 px-8 text-sm font-medium !text-black rounded-full !border transition-colors duration-200 data-[state=active]:!bg-white"
+                                >
+                                    Контакты
+                                </TabsTrigger>
+                            </TabsList>
+                        </div>
+                    )}
 
                     <TabsContent value="overview" className="space-y-6">
                         {/* Statistics Cards */}
@@ -147,44 +202,54 @@ export default function EditorDashboard() {
                                 </CardHeader>
                                 <CardContent className="space-y-3">
                                     <Button
-                                        className="w-full justify-start"
+                                        className="w-full justify-start py-1.5 px-2.5"
                                         type={"button"}
                                         onClick={() => setActiveTab('news')}
                                     >
-                                        <Plus className="h-4 w-4 mr-2"/>
-                                        Добавить новость
+                                        <div className={"flex items-center justify-center"}>
+                                            <Plus className="h-4 w-4 mr-2"/>
+                                            Добавить новость
+                                        </div>
                                     </Button>
                                     <Button
-                                        className="w-full justify-start"
+                                        className="w-full justify-start py-1.5 px-2.5"
                                         type={"button"}
                                         onClick={() => setActiveTab('about')}
                                     >
-                                        <Edit3 className="h-4 w-4 mr-2"/>
-                                        Редактировать О ЦОДД
+                                        <div className={"flex items-center justify-center"}>
+                                            <Edit3 className="h-4 w-4 mr-2"/>
+                                            Редактировать О ЦОДД
+                                        </div>
                                     </Button>
                                     <Button
-                                        className="w-full justify-start"
+                                        className="w-full justify-start py-1.5 px-2.5"
                                         type={"button"}
                                         onClick={() => setActiveTab('projects')}
                                     >
-                                        <FolderOpen className="h-4 w-4 mr-2"/>
-                                        Управление проектами
+                                        <div className={"flex items-center justify-center"}>
+                                            <FolderOpen className="h-4 w-4 mr-2"/>
+                                            Управление проектами
+                                        </div>
                                     </Button>
                                     <Button
-                                        className="w-full justify-start"
+                                        className="w-full justify-start py-1.5 px-2.5"
                                         type={"button"}
                                         onClick={() => setActiveTab('vacancies')}
                                     >
-                                        <Users className="h-4 w-4 mr-2"/>
-                                        Управление вакансиями
+                                        <div className={"flex items-center justify-center"}>
+                                            <Users className="h-4 w-4 mr-2"/>
+                                            Управление вакансиями
+                                        </div>
                                     </Button>
                                     <Button
-                                        className="w-full justify-start"
+                                        className="w-full justify-start py-1.5 px-2.5"
                                         type={"button"}
                                         onClick={() => setActiveTab('documents')}
                                     >
-                                        <Upload className="h-4 w-4 mr-2"/>
-                                        Управление документами
+                                        <div className={"flex items-center justify-center"}>
+                                            <Upload className="h-4 w-4 mr-2"/>
+                                            Управление документами
+                                        </div>
                                     </Button>
                                 </CardContent>
                             </Card>
