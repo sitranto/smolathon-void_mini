@@ -420,7 +420,6 @@ export default function NewsPage() {
                                         height={600}
                                         alt={selectedNews.title || "Изображение"}
                                         className="w-full h-full object-cover"
-                                        unoptimized
                                     />
                                     <div className="absolute inset-0 bg-black/30"/>
                                     <div className="absolute bottom-4 left-6 right-6">
