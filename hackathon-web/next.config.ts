@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: '188.134.69.242',
-                port: '8000',
+                hostname: 'api.void-inc.ru',
                 pathname: '/picture/**',
             },
             {

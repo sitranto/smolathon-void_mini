@@ -4,123 +4,37 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Ca
 import {Badge} from "@/ui/Badge";
 import {Input} from "@/ui/Input";
 import Button from "@/ui/Button";
-import {FileText, Download, Search, Calendar, Eye} from "lucide-react";
-import {useState} from "react";
+import {Calendar, Download, FileText, Search} from "lucide-react";
+import {useEffect, useState} from "react";
 import Image from "next/image";
+import {getAllResources, getResourceFile} from "@/api/services/resourceService/service";
+import {ResourceModel} from "@/types/main";
+import {formatDate} from "@/utils";
 
 export default function Page() {
     const [searchTerm, setSearchTerm] = useState("");
+    const [documents, setDocuments] = useState<ResourceModel[]>([]);
 
-    const documents = [
-        {
-            id: 1,
-            title: "Правила дорожного движения Российской Федерации",
-            description: "Официальный текст ПДД с последними изменениями",
-            category: "Нормативные документы",
-            date: "2024-01-15",
-            size: "2.5 МБ",
-            format: "PDF",
-            downloads: 1250,
-            isNew: true
-        },
-        {
-            id: 2,
-            title: "Схема организации дорожного движения в центре города",
-            description: "Подробная схема с указанием всех дорожных знаков и разметки",
-            category: "Схемы и планы",
-            date: "2024-02-10",
-            size: "5.8 МБ",
-            format: "PDF",
-            downloads: 890,
-            isNew: false
-        },
-        {
-            id: 3,
-            title: "Отчет о состоянии дорожной инфраструктуры за 2023 год",
-            description: "Аналитический отчет с статистикой и рекомендациями",
-            category: "Отчеты",
-            date: "2024-01-30",
-            size: "4.2 МБ",
-            format: "PDF",
-            downloads: 645,
-            isNew: false
-        },
-        {
-            id: 4,
-            title: "Техническое задание на установку светофоров",
-            description: "Требования к установке и настройке светофорного оборудования",
-            category: "Технические документы",
-            date: "2024-02-20",
-            size: "1.1 МБ",
-            format: "DOCX",
-            downloads: 234,
-            isNew: true
-        },
-        {
-            id: 5,
-            title: "Регламент работы с нарушениями ПДД",
-            description: "Порядок обработки и рассмотрения административных правонарушений",
-            category: "Регламенты",
-            date: "2024-01-05",
-            size: "0.8 МБ",
-            format: "PDF",
-            downloads: 567,
-            isNew: false
-        },
-        {
-            id: 6,
-            title: "План развития транспортной инфраструктуры на 2024-2026 гг.",
-            description: "Стратегический документ по развитию дорожной сети",
-            category: "Планы развития",
-            date: "2024-02-25",
-            size: "7.3 МБ",
-            format: "PDF",
-            downloads: 423,
-            isNew: true
-        },
-        {
-            id: 7,
-            title: "Инструкция по эксплуатации дорожных знаков",
-            description: "Руководство по установке, обслуживанию и замене дорожных знаков",
-            category: "Инструкции",
-            date: "2024-01-12",
-            size: "3.4 МБ",
-            format: "PDF",
-            downloads: 312,
-            isNew: false
-        },
-        {
-            id: 8,
-            title: "Статистика ДТП за I квартал 2024 года",
-            description: "Аналитические данные о дорожно-транспортных происшествиях",
-            category: "Статистика",
-            date: "2024-02-28",
-            size: "1.9 МБ",
-            format: "XLSX",
-            downloads: 178,
-            isNew: true
+    const formatSize = (sizeInBytes?: number) => {
+        if (sizeInBytes) {
+            return Math.round(sizeInBytes * 0.000001 * 100) / 100;
         }
-    ];
+    }
 
-    const categories = [
-        "Все категории",
-        "Нормативные документы",
-        "Схемы и планы",
-        "Отчеты",
-        "Технические документы",
-        "Регламенты",
-        "Планы развития",
-        "Инструкции",
-        "Статистика"
-    ];
+    const createDownloadUrl = async (fileName: string) => {
+        const res = await getResourceFile(fileName);
+        return URL.createObjectURL(res);
+    }
 
-    const [selectedCategory, setSelectedCategory] = useState("Все категории");
+    useEffect(() => {
+        getAllResources().then((res) => {
+            setDocuments(res);
+        })
+    }, []);
 
     const filteredDocuments = documents.filter(doc => {
-        const matchesSearch = doc.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            doc.description.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchesCategory = selectedCategory === "Все категории" || doc.category === selectedCategory;
-        return matchesSearch && matchesCategory;
+        return doc.name!.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            doc.description!.toLowerCase().includes(searchTerm.toLowerCase());
     });
 
     const getFormatColor = (format: string) => {
@@ -183,19 +97,6 @@ export default function Page() {
                                     />
                                 </div>
                             </div>
-                            <div className="lg:w-64">
-                                <select
-                                    value={selectedCategory}
-                                    onChange={(e) => setSelectedCategory(e.target.value)}
-                                    className="w-full border-gray-300 p-2 border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent"
-                                >
-                                    {categories.map((category) => (
-                                        <option key={category} value={category}>
-                                            {category}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
                         </div>
                     </CardContent>
                 </Card>
@@ -210,10 +111,7 @@ export default function Page() {
                                         <div className="flex items-start justify-between">
                                             <div className="flex-1 min-w-0">
                                                 <CardTitle className="text-lg line-clamp-2 mb-2">
-                                                    {doc.title}
-                                                    {doc.isNew && (
-                                                        <Badge className="ml-2 bg-green-100 text-green-800">Новый</Badge>
-                                                    )}
+                                                    {doc.name}
                                                 </CardTitle>
                                                 <CardDescription className="text-sm line-clamp-3">
                                                     {doc.description}
@@ -225,31 +123,24 @@ export default function Page() {
 
                                     <CardContent className="space-y-3 pt-4">
                                         <div className="flex items-center justify-between text-sm">
-                                            <Badge variant="outline">{doc.category}</Badge>
-                                            <Badge className={getFormatColor(doc.format)}>
+                                            {/*<Badge className={getFormatColor(doc.format)}>
                                                 {doc.format}
-                                            </Badge>
+                                            </Badge>*/}
                                         </div>
 
                                         <div className="flex items-center text-sm text-gray-600">
                                             <Calendar className="w-4 h-4 mr-2"/>
-                                            <span>{doc.date}</span>
+                                            <span>{formatDate(doc.createdDate)}</span>
                                         </div>
 
                                         <div className="flex items-center text-sm text-gray-600">
-                                            <span>Размер: {doc.size}</span>
+                                            <span>Размер: {formatSize(doc.bytesCount)} MB</span>
                                         </div>
                                     </CardContent>
                                 </div>
 
                                 <div className="flex gap-2 pt-2">
-                                    <Button type="button" className="flex-1">
-                                        <div className="flex items-center justify-center">
-                                            <Eye className="w-4 h-4 mr-2"/>
-                                            Просмотр
-                                        </div>
-                                    </Button>
-                                    <Button type="button" className="flex-1">
+                                    <Button type="button" className="flex-1" onClick={() => { createDownloadUrl(doc.name!).then((url) => { window.open(url, "_blank"); }); }}>
                                         <div className="flex items-center justify-center">
                                             <Download className="w-4 h-4 mr-2"/>
                                             Скачать
