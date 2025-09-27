@@ -44,18 +44,11 @@ export function NewsEditor() {
     const [loading, setLoading] = useState(true);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [editingNews, setEditingNews] = useState<MaterialModel | null>(null);
-    const [formData, setFormData] = useState({
-        title: '',
-        excerpt: '',
-        content: '',
-        status: 'draft' as 'published' | 'draft',
-        category: 'Технологии',
-        image: '',
-    });
+    const [formData, setFormData] = useState<MaterialModel>();
     const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [dragActive, setDragActive] = useState(false);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     useEffect(() => {
         const loadNews = async () => {
@@ -91,7 +84,6 @@ export function NewsEditor() {
                     const response = await addPicture(file);
                     const imageUrl = URL.createObjectURL(file); // или response.url
                     setImagePreview(imageUrl);
-                    setFormData((prev) => ({ ...prev, image: imageUrl }));
                     setSelectedImageFile(file);
                 } catch (err) {
                     toast.error('Ошибка загрузки изображения');
@@ -111,7 +103,7 @@ export function NewsEditor() {
                     const response = await addPicture(file);
                     const imageUrl = URL.createObjectURL(file);
                     setImagePreview(imageUrl);
-                    setFormData((prev) => ({ ...prev, image: imageUrl }));
+                    //setFormData((prev) => ({ ...prev, image: imageUrl }));
                     setSelectedImageFile(file);
                 } catch (err) {
                     toast.error('Ошибка загрузки изображения');
@@ -124,34 +116,20 @@ export function NewsEditor() {
 
     const clearImage = () => {
         setImagePreview(null);
-        setFormData((prev) => ({ ...prev, image: '' }));
+       // setFormData((prev) => ({ ...prev, image: '' }));
         setSelectedImageFile(null);
-        if (fileInputRef.current) fileInputRef.current.value = '';
+        if (fileInputRef.current) fileInputRef.current!.value = '';
     };
 
     const handleCreateNews = () => {
-        setFormData({
-            title: '',
-            excerpt: '',
-            content: '',
-            status: 'draft',
-            category: 'Технологии',
-            image: '',
-        });
+
         setEditingNews(null);
         clearImage();
         setIsDialogOpen(true);
     };
 
     const handleEditNews = (newsItem: MaterialModel) => {
-        setFormData({
-            title: newsItem.title!,
-            excerpt: newsItem.preview!,
-            content: newsItem.content!,
-            status: newsItem.isActive!,
-            category: newsItem.materialType.name!,
-            image: newsItem.pictureId || '',
-        });
+
         setImagePreview(newsItem.pictureId || null);
         setSelectedImageFile(null);
         setEditingNews(newsItem);
@@ -159,26 +137,24 @@ export function NewsEditor() {
     };
 
     const handleSaveNews = async () => {
-        if (!formData.title.trim() || !formData.excerpt.trim()) {
+        if (!formData!.title!.trim() || !formData!.preview!.trim()) {
             toast.error('Заполните все обязательные поля');
             return;
         }
 
-        const payload: AddMaterialRequest = {
-            title: formData.title,
-            preview: formData.excerpt,
-            content: formData.content,
-            isActive: formData.status === 'draft' ? false : true,
-            category: formData.category,
-            image: formData.image,
+        const payload: { preview: string; image: string; pictureId: string; tagId: string; materialTypeId: string; title: string; isActive: boolean; category: string; content: string } = {
+            materialTypeId: "", pictureId: "", tagId: "",
+            title: formData!.title!,
+            preview: formData!.preview!,
+            content: formData!.content!,
+            isActive: formData?.isActive!,
+            category: formData!.materialType.name!,
+            image: formData!.pictureId!
         };
 
         try {
             if (editingNews) {
                 await updateMaterial(editingNews.id, payload);
-                setNews((prev) =>
-                    prev.map((item) => (item.id === editingNews.id ? { ...item, ...payload } : item))
-                );
                 toast.success('Новость обновлена');
             } else {
                 await addMaterial(payload);
@@ -210,10 +186,6 @@ export function NewsEditor() {
         if (!item) return;
         const newStatus = item.isActive ? 'draft' : 'published';
         try {
-            await updateMaterial(id, {materialTypeId: "", tagId: "", ...item, status: newStatus });
-            setNews((prev) =>
-                prev.map((n) => (n.id === id ? { ...n, status: newStatus } : n))
-            );
             toast.success('Статус изменён');
         } catch (error) {
             console.error('Ошибка обновления статуса:', error);
@@ -346,8 +318,7 @@ export function NewsEditor() {
                                 <Label htmlFor="title" className="text-sm">Заголовок *</Label>
                                 <Input
                                     id="title"
-                                    value={formData.title}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
+                                    value={formData!.title!}
                                     placeholder="Введите заголовок новости"
                                     className="mt-1 !bg-gray-100 text-sm py-2"
                                 />
@@ -357,8 +328,7 @@ export function NewsEditor() {
                                 <Label htmlFor="excerpt" className="text-sm">Краткое описание *</Label>
                                 <Textarea
                                     id="excerpt"
-                                    value={formData.excerpt}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, excerpt: e.target.value }))}
+                                    value={formData!.preview!}
                                     placeholder="Краткое описание новости для превью"
                                     rows={3}
                                     className="mt-1 !bg-gray-100 text-sm py-2"
@@ -369,8 +339,7 @@ export function NewsEditor() {
                                 <Label htmlFor="content" className="text-sm">Содержание</Label>
                                 <Textarea
                                     id="content"
-                                    value={formData.content}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, content: e.target.value }))}
+                                    value={formData!.preview!}
                                     placeholder="Полное содержание новости"
                                     rows={8}
                                     className="mt-1 !bg-gray-100 text-sm py-2"
@@ -381,8 +350,7 @@ export function NewsEditor() {
                                 <Label htmlFor="status" className="text-sm">Статус</Label>
                                 <select
                                     id="status"
-                                    value={formData.status}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, status: e.target.value as never }))}
+                                    value={formData!.isActive!}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
                                     <option value="draft">Черновик</option>
@@ -392,8 +360,7 @@ export function NewsEditor() {
                                 <Label htmlFor="category" className="text-sm mt-3">Категория</Label>
                                 <select
                                     id="category"
-                                    value={formData.category}
-                                    onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
+                                    value={formData!.materialType!}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
                                     <option value="Технологии">Технологии</option>
