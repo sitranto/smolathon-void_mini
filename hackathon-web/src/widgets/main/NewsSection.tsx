@@ -22,7 +22,7 @@ const news = [
         description: "С 1 октября вводятся новые зоны платной парковки в историческом центре Смоленска для улучшения транспортной доступности.",
         date: "18 сентября 2025",
         category: "Парковка",
-        image: "/Services/callEvo.png",
+        image: "/services/callEvo.png",
     },
     {
         id: 3,
@@ -30,7 +30,7 @@ const news = [
         description: "Проведены работы по обновлению горизонтальной дорожной разметки на основных магистралях города.",
         date: "15 сентября 2025",
         category: "Инфраструктура",
-        image: "/Services/callEvo.png",
+        image: "/services/callEvo.png",
     },
     {
         id: 4,
@@ -38,7 +38,7 @@ const news = [
         description: "Представлено новое мобильное приложение для получения информации о дорожной обстановке и парковочных местах.",
         date: "12 сентября 2025",
         category: "Цифровизация",
-        image: "/Services/callEvo.png",
+        image: "/services/callEvo.png",
     }
 ];
 
