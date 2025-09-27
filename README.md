@@ -139,10 +139,14 @@ erDiagram
         string Address
         guid TrafficLightTypeId FK
         date InstallDate
-        bool IsActive
+        guid TrafficLightStatusId FK
+    }
+    TrafficLightStatus {
+        guid Id PK
+        string name
     }
     TrafficLightType {
-        guid Id
+        guid Id PK
         string Name
     }
     TowRoute {
@@ -166,6 +170,7 @@ erDiagram
     }
     
     TrafficLight }o--|| TrafficLightType : "describes"
+    TrafficLight }o--|| TrafficLightStatus : "describes"
     AccidentStatistics }o--|| District : ""
 ```
 # Data Flow Diagram
