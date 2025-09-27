@@ -24,34 +24,13 @@ const partners = [
     },
     {
         id: 4,
-        name: "ГУ ЦОДД г. Москвы",
+        name: "Главное Управление ЦОДД г. Москвы",
         description: "Государственное учреждение «Центр организации дорожного движения Правительства Москвы»",
         website: "https://67.xn--b1aew.xn--p1ai/",
         logo: "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?w=200&h=100&fit=crop&crop=center",
         category: "Профильные организации"
     }
 ];
-
-/*const partnershipAreas = [
-    {
-        title: "Нормативное регулирование",
-        description: "Разработка и согласование местных нормативных актов в сфере дорожного движения",
-        icon: Building2,
-        count: "15+ документов"
-    },
-    {
-        title: "Технические проекты",
-        description: "Совместная реализация проектов по модернизации транспортной инфраструктуры",
-        icon: Handshake,
-        count: "8 проектов"
-    },
-    {
-        title: "Обмен опытом",
-        description: "Участие в конференциях, семинарах и обучающих программах",
-        icon: Users,
-        count: "12 мероприятий"
-    }
-];*/
 
 export function PartnersSection() {
     return (
@@ -66,22 +45,6 @@ export function PartnersSection() {
                         для обеспечения безопасности и эффективности дорожного движения
                     </p>
                 </div>
-
-                {/* Partnership Areas */}
-                {/*<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                    {partnershipAreas.map((area, index) => (
-                        <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                            <CardContent className="p-6">
-                                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                                    <area.icon className="w-6 h-6 text-primary" />
-                                </div>
-                                <h3 className="mb-2 text-gray-900">{area.title}</h3>
-                                <p className="text-sm text-gray-600 mb-3">{area.description}</p>
-                                <div className="text-sm font-medium text-primary">{area.count}</div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>*/}
 
                 {/* Partners Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -105,7 +68,7 @@ export function PartnersSection() {
                                 </div>
                             </CardHeader>
 
-                            <CardContent>
+                            <CardContent className={"flex-1 flex-col flex justify-between"}>
                                 <p className="text-sm text-gray-600 mb-4 line-clamp-3">
                                     {partner.description}
                                 </p>
