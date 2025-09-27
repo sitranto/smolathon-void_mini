@@ -140,7 +140,10 @@ export default function Page() {
                                 </div>
 
                                 <div className="flex gap-2 pt-2">
-                                    <Button type="button" className="flex-1" onClick={() => { createDownloadUrl(doc.name!).then((url) => { window.open(url, "_blank"); }); }}>
+                                    <Button type="button"
+                                            className="flex-1 py-1.5 px-2 !text-black !bg-white !border !borde-border hover:!bg-gray-200"
+                                            onClick={() => { createDownloadUrl(doc.name!).then((url) => { window.open(url, "_blank"); }); }}
+                                    >
                                         <div className="flex items-center justify-center">
                                             <Download className="w-4 h-4 mr-2"/>
                                             Скачать

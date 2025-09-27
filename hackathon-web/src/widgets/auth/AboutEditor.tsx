@@ -1,148 +1,121 @@
-import {useState} from 'react';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/ui/Card';
+import { Label } from '@/ui/Label';
+import { Textarea } from '@/ui/TextArea';
 import Button from '@/ui/Button';
-import {Textarea} from '@/ui/TextArea';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
-import {Label} from '@/ui/Label';
-import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/ui/Tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/Tabs';
+import { Save, RotateCcw, FileText, History, Users, Target, Award } from 'lucide-react';
+import { toast } from 'sonner';
 import {
-    Save,
-    RotateCcw,
-    FileText,
-    History,
-    Users,
-    Target,
-    Award
-} from 'lucide-react';
-import {toast} from 'sonner';
+    getTextContent,
+    upsertTextContent,
+} from '@/api/services/textContentService/service';
+import {CreateTextContextApiModel, TextContentApiModel} from "@/types/main";
 
 interface TextBlock {
     id: string;
     title: string;
     content: string;
-    lastModified: string;
 }
 
+const blockConfig = [
+    { id: 'history', title: 'История ЦОДД', icon: History },
+    { id: 'mission', title: 'Миссия и цели', icon: Target },
+    { id: 'team', title: 'Наша команда', icon: Users },
+    { id: 'achievements', title: 'Достижения', icon: Award },
+];
+
 export function AboutEditor() {
-    const [textBlocks, setTextBlocks] = useState<TextBlock[]>([
-        {
-            id: 'history',
-            title: 'История ЦОДД',
-            content: `Центр организации дорожного движения города Смоленска был создан в 2018 году для координации и управления транспортными потоками в городе.
+    const [textBlocks, setTextBlocks] = useState<TextBlock[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [editingContent, setEditingContent] = useState<Record<string, string>>({});
+    const [hasChanges, setHasChanges] = useState<Record<string, boolean>>({});
 
-За годы работы ЦОДД стал ключевым звеном в обеспечении безопасности дорожного движения и оптимизации транспортной системы города.
+    useEffect(() => {
+        const loadContent = async () => {
+            try {
+                const blocks = await Promise.all(
+                    blockConfig.map(async (block) => {
+                        const data: TextContentApiModel = await getTextContent(block.id);
+                        return {
+                            id: block.id,
+                            title: block.title,
+                            content: data.value || '',
+                        };
+                    })
+                );
+                setTextBlocks(blocks);
+            } catch (error) {
+                console.error('Ошибка загрузки текстов:', error);
+                toast.error('Не удалось загрузить данные');
+            } finally {
+                setLoading(false);
+            }
+        };
 
-Основными задачами центра являются:
-• Мониторинг дорожной ситуации в режиме реального времени
-• Координация работы светофорных объектов
-• Анализ транспортных потоков
-• Разработка мер по улучшению дорожного движения`,
-            lastModified: '2024-12-20'
-        },
-        {
-            id: 'mission',
-            title: 'Миссия и цели',
-            content: `Миссия ЦОДД Смоленска — обеспечение безопасного, эффективного и комфортного движения транспорта и пешеходов в городе.
-
-Наши основные цели:
-• Снижение количества дорожно-транспортных происшествий
-• Оптимизация транспортных потоков
-• Внедрение современных технологий управления движением
-• Повышение качества жизни горожан
-• Развитие интеллектуальной транспортной системы`,
-            lastModified: '2024-12-18'
-        },
-        {
-            id: 'team',
-            title: 'Наша команда',
-            content: `В ЦОДД Смоленска работают высококвалифицированные специалисты различных профилей:
-
-• Инженеры по организации дорожного движения
-• Специалисты по техническому обслуживанию
-• Аналитики транспортных потоков
-• Операторы центра управления
-• IT-специалисты
-
-Общая численность сотрудников — 45 человек. Средний стаж работы в сфере дорожного движения — 8 лет.`,
-            lastModified: '2024-12-15'
-        },
-        {
-            id: 'achievements',
-            title: 'Достижения',
-            content: `За период работы ЦОДД достиг значительных результатов:
-
-2018-2024 гг.:
-• Снижение количества ДТП на 23%
-• Увеличение пропускной способности дорог на 15%
-• Внедрение 120 современных светофорных объектов
-• Создание единой системы мониторинга
-
-Награды и признания:
-• Диплом Минтранса РФ за инновационные решения (2023)
-• Благодарность администрации Смоленской области (2022)
-• Сертификат качества ISO 9001:2015 (2021)`,
-            lastModified: '2024-12-10'
-        }
-    ]);
-
-    const [activeTab, setActiveTab] = useState('history');
-    const [editingContent, setEditingContent] = useState<{ [key: string]: string }>({});
-    const [hasChanges, setHasChanges] = useState<{ [key: string]: boolean }>({});
+        loadContent();
+    }, []);
 
     const handleContentChange = (blockId: string, content: string) => {
-        setEditingContent(prev => ({...prev, [blockId]: content}));
-        const originalContent = textBlocks.find(block => block.id === blockId)?.content || '';
-        setHasChanges(prev => ({...prev, [blockId]: content !== originalContent}));
+        setEditingContent((prev) => ({ ...prev, [blockId]: content }));
+        const original = textBlocks.find((b) => b.id === blockId)?.content || '';
+        setHasChanges((prev) => ({ ...prev, [blockId]: content !== original }));
     };
 
-    const handleSave = (blockId: string) => {
+    const handleSave = async (blockId: string) => {
         const newContent = editingContent[blockId];
-        if (!newContent) return;
+        if (!newContent?.trim()) return;
 
-        setTextBlocks(prev => prev.map(block =>
-            block.id === blockId
-                ? {...block, content: newContent, lastModified: new Date().toISOString().split('T')[0]}
-                : block
-        ));
+        try {
+            const payload: CreateTextContextApiModel = { name: blockId, value: newContent };
+            await upsertTextContent(payload);
 
-        setEditingContent(prev => ({...prev, [blockId]: ''}));
-        setHasChanges(prev => ({...prev, [blockId]: false}));
+            setTextBlocks((prev) =>
+                prev.map((block) =>
+                    block.id === blockId
+                        ? { ...block, content: newContent, lastModified: new Date().toISOString().split('T')[0] }
+                        : block
+                )
+            );
 
-        toast.success('Изменения сохранены');
+            setEditingContent((prev) => ({ ...prev, [blockId]: '' }));
+            setHasChanges((prev) => ({ ...prev, [blockId]: false }));
+            toast.success('Изменения сохранены');
+        } catch (error) {
+            console.error('Ошибка сохранения:', error);
+            toast.error('Не удалось сохранить изменения');
+        }
     };
 
     const handleReset = (blockId: string) => {
-        const originalContent = textBlocks.find(block => block.id === blockId)?.content || '';
-        setEditingContent(prev => ({...prev, [blockId]: originalContent}));
-        setHasChanges(prev => ({...prev, [blockId]: false}));
-
+        const original = textBlocks.find((b) => b.id === blockId)?.content || '';
+        setEditingContent((prev) => ({ ...prev, [blockId]: original }));
+        setHasChanges((prev) => ({ ...prev, [blockId]: false }));
         toast.success('Изменения отменены');
     };
 
     const getCurrentContent = (blockId: string) => {
         return editingContent[blockId] !== undefined
             ? editingContent[blockId]
-            : textBlocks.find(block => block.id === blockId)?.content || '';
+            : textBlocks.find((b) => b.id === blockId)?.content || '';
     };
 
-    const tabConfig = [
-        {id: 'history', label: 'История', icon: History},
-        {id: 'mission', label: 'Миссия', icon: Target},
-        {id: 'team', label: 'Команда', icon: Users},
-        {id: 'achievements', label: 'Достижения', icon: Award}
-    ];
+    if (loading) {
+        return <div className="p-6">Загрузка...</div>;
+    }
+
     return (
         <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Редактирование страницы «О ЦОДД»</h2>
-                    <p className="text-gray-600 text-sm sm:text-base">Управляйте содержимым текстовых блоков
-                        страницы</p>
-                </div>
+            <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Редактирование страницы «О ЦОДД»</h2>
+                <p className="text-gray-600 text-sm sm:text-base">Управляйте содержимым текстовых блоков страницы</p>
             </div>
 
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <Tabs defaultValue="history">
                 <TabsList className="flex w-full bg-gray-200 rounded-full p-1">
-                    {tabConfig.map((tab) => {
+                    {blockConfig.map((tab) => {
                         const Icon = tab.icon;
                         return (
                             <TabsTrigger
@@ -151,7 +124,7 @@ export function AboutEditor() {
                                 className="flex items-center justify-center flex-1 py-2 px-2 sm:px-3 md:px-4 text-xs sm:text-sm md:text-base font-medium !text-black rounded-md transition-colors duration-200 data-[state=active]:!bg-white data-[state=active]:!rounded-full whitespace-nowrap min-w-0"
                             >
                                 <Icon className="h-4 w-4" />
-                                <span className="hidden sm:inline ml-2">{tab.label}</span>
+                                <span className="hidden sm:inline ml-2">{tab.title}</span>
                             </TabsTrigger>
                         );
                     })}
@@ -164,13 +137,9 @@ export function AboutEditor() {
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                                     <div>
                                         <CardTitle className="flex items-center space-x-2 text-base sm:text-lg">
-                                            <FileText className="h-5 w-5 flex-shrink-0"/>
+                                            <FileText className="h-5 w-5 flex-shrink-0" />
                                             <span>{block.title}</span>
                                         </CardTitle>
-                                        <CardDescription className="text-xs sm:text-sm">
-                                            Последнее
-                                            изменение: {new Date(block.lastModified).toLocaleDateString('ru-RU')}
-                                        </CardDescription>
                                     </div>
                                     {hasChanges[block.id] && (
                                         <div className="flex flex-wrap gap-2">
@@ -180,7 +149,7 @@ export function AboutEditor() {
                                                 className="!bg-white !border !border-border !text-black hover:!bg-gray-200 py-1.5 px-2.5 text-xs sm:text-sm"
                                             >
                                                 <div className="flex items-center">
-                                                    <RotateCcw className="h-3 w-3 sm:h-4 sm:w-4 mr-1"/>
+                                                    <RotateCcw className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                                                     <span className="hidden xs:inline">Отменить</span>
                                                 </div>
                                             </Button>
@@ -190,7 +159,7 @@ export function AboutEditor() {
                                                 className="hover:!bg-primary/90 py-1.5 px-2.5 text-xs sm:text-sm"
                                             >
                                                 <div className="flex items-center">
-                                                    <Save className="h-3 w-3 sm:h-4 sm:w-4 mr-1"/>
+                                                    <Save className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                                                     <span className="hidden xs:inline">Сохранить</span>
                                                 </div>
                                             </Button>
@@ -207,17 +176,15 @@ export function AboutEditor() {
                                         id={`content-${block.id}`}
                                         value={getCurrentContent(block.id)}
                                         onChange={(e) => handleContentChange(block.id, e.target.value)}
-                                        rows={12} // немного уменьшено для мобильных
+                                        rows={12}
                                         className="mt-2 font-mono text-xs sm:text-sm !p-3"
                                         placeholder="Введите содержание блока..."
                                     />
                                 </div>
 
                                 <div className="bg-gray-50 p-3 sm:p-4 rounded-lg">
-                                    <h4 className="font-medium text-gray-900 mb-2 text-sm sm:text-base">Предварительный
-                                        просмотр:</h4>
-                                    <div
-                                        className="prose prose-xs sm:prose-sm max-w-none text-gray-700 whitespace-pre-wrap break-words">
+                                    <h4 className="font-medium text-gray-900 mb-2 text-sm sm:text-base">Предварительный просмотр:</h4>
+                                    <div className="prose prose-xs sm:prose-sm max-w-none text-gray-700 whitespace-pre-wrap break-words">
                                         {getCurrentContent(block.id) || 'Содержимое пустое'}
                                     </div>
                                 </div>
@@ -227,12 +194,13 @@ export function AboutEditor() {
                                         <Button
                                             type="button"
                                             onClick={() => {
-                                                setEditingContent((prev) => ({...prev, [block.id]: block.content}));
+                                                const current = textBlocks.find((b) => b.id === block.id)?.content || '';
+                                                setEditingContent((prev) => ({ ...prev, [block.id]: current }));
                                             }}
                                             className="!border !border-border !text-black !bg-white hover:!bg-gray-200 py-1.5 px-3 text-xs sm:text-sm"
                                         >
                                             <div className="flex items-center">
-                                                <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1"/>
+                                                <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
                                                 <span>Начать редактирование</span>
                                             </div>
                                         </Button>

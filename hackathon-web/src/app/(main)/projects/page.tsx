@@ -81,7 +81,7 @@ export default function ProjectsPage() {
           <Card>
             <CardContent className="p-6 text-center">
               <div className="text-2xl mb-2 text-green-600">{projects.filter((project) => {
-                return project.projectStatus.name === "Завершен"
+                return project.projectStatus.name === "Завершён"
               }).length}</div>
               <p className="text-sm text-gray-600">Завершены</p>
             </CardContent>
@@ -127,11 +127,6 @@ export default function ProjectsPage() {
                   <div className="flex items-center text-sm text-gray-600">
                     <Calendar className="w-4 h-4 mr-2" />
                     <span>{project.startDate} - {project.endDate}</span>
-                  </div>
-
-                  <div className="flex items-center text-sm text-gray-600">
-                    <MapPin className="w-4 h-4 mr-2" />
-                    <span>Бюджет:</span>
                   </div>
 
                   <div className="flex items-start text-sm text-gray-600">
