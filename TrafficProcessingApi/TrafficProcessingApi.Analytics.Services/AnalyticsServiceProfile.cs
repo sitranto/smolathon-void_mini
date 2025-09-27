@@ -16,5 +16,7 @@ public class AnalyticsServiceProfile : Profile
         CreateMap<FineStatisticCreateModel, FineStatistic>(MemberList.Source);
         CreateMap<TrafficLight, TrafficLightModel>(MemberList.Destination);
         CreateMap<TrafficLightAddModel, TrafficLight>(MemberList.Source);
+        CreateMap<SummaryEvacuationStatistics, SummaryEvacuationStatisticsModel>(MemberList.Source);
+        CreateMap<SummaryEvacuationStatisticsAdmin, SummaryEvacuationStatisticsAdminModel>(MemberList.Source);
     }
 }
