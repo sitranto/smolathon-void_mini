@@ -1,59 +1,22 @@
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
 import { Calendar, MapPin, Users } from "lucide-react";
 import Image from "next/image";
+import {useEffect, useState} from "react";
+import {ProjectApiModel} from "@/types/main";
+import {getProjects} from "@/api/services/projectService/service";
+import {API_URL} from "@/api/api";
 
 export default function ProjectsPage() {
-  const projects = [
-    {
-      id: 1,
-      title: "Модернизация системы светофорного регулирования",
-      description: "Замена устаревших светофорных объектов на современные LED-светофоры с возможностью дистанционного управления",
-      status: "В работе",
-      startDate: "2024-03-01",
-      endDate: "2024-12-31",
-      budget: "15 млн руб.",
-      participants: "Администрация города, подрядчик ООО 'ТехСвет'",
-      progress: 65,
-      image: "/projects/projectOne.png"
-    },
-    {
-      id: 2,
-      title: "Внедрение интеллектуальной транспортной системы",
-      description: "Установка датчиков и камер для мониторинга транспортных потоков в режиме реального времени",
-      status: "Планируется",
-      startDate: "2025-01-15",
-      endDate: "2025-08-30",
-      budget: "25 млн руб.",
-      participants: "ЦОДД Смоленска, НИИ Транспорта",
-      progress: 10,
-      image: "/projects/projectTwo.png"
-    },
-    {
-      id: 3,
-      title: "Оптимизация маршрутов общественного транспорта",
-      description: "Анализ пассажиропотоков и корректировка маршрутной сети для повышения эффективности",
-      status: "Завершен",
-      startDate: "2023-09-01",
-      endDate: "2024-02-28",
-      budget: "8 млн руб.",
-      participants: "ЦОДД, МУП 'Смоленскпассажиртранс'",
-      progress: 100,
-      image: "/projects/projectThree.png"
-    },
-    {
-      id: 4,
-      title: "Развитие велосипедной инфраструктуры",
-      description: "Строительство велодорожек и создание велопарковок в центральной части города",
-      status: "В работе",
-      startDate: "2024-04-15",
-      endDate: "2024-10-31",
-      budget: "12 млн руб.",
-      participants: "Администрация, экологические организации",
-      progress: 40,
-      image: "/projects/projectFour.png"
-    }
-  ];
+  const [projects, setProjects] = useState<ProjectApiModel[]>([]);
+
+  useEffect(() => {
+    getProjects().then((res) => {
+      setProjects(res);
+    })
+  }, [])
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -133,21 +96,21 @@ export default function ProjectsPage() {
             <Card key={project.id} className="overflow-hidden">
               <div className="relative h-48">
                 <Image
-                  src={project.image}
-                  alt={project.title}
+                  src={`${API_URL}/picture/${project.pictureId}`}
+                  alt={project.name!}
                   width={800}
                   height={600}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4">
-                  <Badge className={getStatusColor(project.status)}>
-                    {project.status}
+                  <Badge className={getStatusColor(project.projectStatus.name!)}>
+                    {project.projectStatus.name!}
                   </Badge>
                 </div>
               </div>
 
               <CardHeader>
-                <CardTitle className="text-xl">{project.title}</CardTitle>
+                <CardTitle className="text-xl">{project.name}</CardTitle>
                 <CardDescription className="text-sm">
                   {project.description}
                 </CardDescription>
@@ -162,12 +125,12 @@ export default function ProjectsPage() {
 
                   <div className="flex items-center text-sm text-gray-600">
                     <MapPin className="w-4 h-4 mr-2" />
-                    <span>Бюджет: {project.budget}</span>
+                    <span>Бюджет:</span>
                   </div>
 
                   <div className="flex items-start text-sm text-gray-600">
                     <Users className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" />
-                    <span>{project.participants}</span>
+                    <span>{project.executor!}</span>
                   </div>
 
                   {/* Progress Bar */}
