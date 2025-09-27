@@ -1,27 +1,71 @@
+using AutoMapper;
+using TrafficProcessingApi.Analytics.Context.Contracts;
+using TrafficProcessingApi.Analytics.Entities;
+using TrafficProcessingApi.Analytics.Repositories.Contracts;
 using TrafficProcessingApi.Analytics.Services.Contracts;
+using TrafficProcessingApi.Analytics.Services.Contracts.Exceptions;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.Analytics.Services;
 
-public class TrafficLightService : ITrafficLightService, IAnalyticsServicesAnchor
+public class TrafficLightService(ITrafficLightReadRepository trafficLightReadRepository, IMapper mapper,
+    ITrafficLightWriteRepository trafficLightWriteRepository, IAnalyticsUnitOfWork unitOfWork
+    , ITrafficLightStatusReadRepository trafficLightStatusReadRepository, ITrafficLightTypeReadRepository trafficLightTypeReadRepository) : ITrafficLightService, IAnalyticsServicesAnchor
 {
-    public Task<TrafficLightModel> GetById(Guid id, CancellationToken cancellationToken)
+    public async Task<TrafficLightModel> GetById(Guid id, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var trafficLight = await trafficLightReadRepository.GetById(id, cancellationToken)
+                           ?? throw new AnalitycsNotFoundException();
+        
+        return mapper.Map<TrafficLightModel>(trafficLight);
     }
 
-    public Task<ICollection<TrafficLightModel>> GetAll(CancellationToken cancellationToken)
+    public async Task<ICollection<TrafficLightModel>> GetAll(CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var trafficLights = await trafficLightReadRepository.GetAll(cancellationToken);
+        return mapper.Map<ICollection<TrafficLightModel>>(trafficLights);
     }
 
-    public Task Create(TrafficLightAddModel addModel, CancellationToken cancellationToken)
+    public async Task Create(TrafficLightAddModel addModel, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        _ = await trafficLightStatusReadRepository.GetById(addModel.TrafficLightStatusId, cancellationToken)
+            ?? throw new AnalitycsNotFoundException();
+        
+        _ = await trafficLightTypeReadRepository.GetById(addModel.TrafficLightTypeId, cancellationToken)
+            ?? throw new AnalitycsNotFoundException();
+        
+        var trafficLight = mapper.Map<TrafficLight>(addModel);
+        trafficLightWriteRepository.Add(trafficLight);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public Task Update(TrafficLightUpdateModel updateModel, CancellationToken cancellationToken)
+    public async Task Update(TrafficLightUpdateModel updateModel, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var trafficLight = await trafficLightReadRepository.GetById(updateModel.Id, cancellationToken)
+                           ?? throw new AnalitycsNotFoundException();
+        
+        _ = await trafficLightStatusReadRepository.GetById(updateModel.TrafficLightStatusId, cancellationToken)
+            ?? throw new AnalitycsNotFoundException();
+        
+        _ = await trafficLightTypeReadRepository.GetById(updateModel.TrafficLightTypeId, cancellationToken)
+            ?? throw new AnalitycsNotFoundException();
+        
+        trafficLight.Adress = updateModel.Adress;
+        trafficLight.Year = updateModel.Year;
+        trafficLight.TrafficLightTypeId = updateModel.TrafficLightTypeId;
+        trafficLight.TrafficLightStatusId = updateModel.TrafficLightStatusId;
+        
+        trafficLightWriteRepository.Update(trafficLight);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<ICollection<TrafficLightStatus>> GetStatusAll(CancellationToken cancellationToken)
+    {
+        return await trafficLightStatusReadRepository.GetAll(cancellationToken);
+    }
+
+    public async Task<ICollection<TrafficLightType>> GetTypeAll(CancellationToken cancellationToken)
+    {
+        return await trafficLightTypeReadRepository.GetAll(cancellationToken);
     }
 }

@@ -10,9 +10,7 @@ public class TrafficLightModel
     
     public int Year { get; set; }
     
-    public required string District { get; set; }
+    public required TrafficLightType TrafficLightType { get; set; }
     
-    public TrafficLightType TrafficLightType { get; set; }
-    
-    public TrafficLightStatus TrafficLightStatus { get; set; }
+    public required TrafficLightStatus TrafficLightStatus { get; set; }
 }

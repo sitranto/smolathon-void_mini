@@ -1,3 +1,4 @@
+using TrafficProcessingApi.Analytics.Entities;
 using TrafficProcessingApi.Analytics.Services.Contracts.Models;
 
 namespace TrafficProcessingApi.Analytics.Services.Contracts;
@@ -11,4 +12,8 @@ public interface ITrafficLightService
     public Task Create(TrafficLightAddModel addModel, CancellationToken cancellationToken);
     
     public Task Update(TrafficLightUpdateModel updateModel, CancellationToken cancellationToken);
+    
+    public Task<ICollection<TrafficLightStatus>>  GetStatusAll(CancellationToken cancellationToken);
+    
+    public Task<ICollection<TrafficLightType>>  GetTypeAll(CancellationToken cancellationToken);
 }

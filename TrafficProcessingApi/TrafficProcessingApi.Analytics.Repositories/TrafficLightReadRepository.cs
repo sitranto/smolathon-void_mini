@@ -9,11 +9,17 @@ public class TrafficLightReadRepository(IAnalyticsReader reader) : ITrafficLight
 {
     public async Task<TrafficLight?> GetById(Guid id, CancellationToken cancellationToken)
     {
-        return await reader.Read<TrafficLight>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        return await reader.Read<TrafficLight>()
+            .Include(x => x.TrafficLightStatus)
+            .Include(x => x.TrafficLightType)
+            .SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
     }
 
     public async Task<ICollection<TrafficLight>> GetAll(CancellationToken cancellationToken)
     {
-        return await reader.Read<TrafficLight>().ToListAsync(cancellationToken);
+        return await reader.Read<TrafficLight>()
+            .Include(x => x.TrafficLightStatus)
+            .Include(x => x.TrafficLightType)
+            .ToListAsync(cancellationToken);
     }
 }

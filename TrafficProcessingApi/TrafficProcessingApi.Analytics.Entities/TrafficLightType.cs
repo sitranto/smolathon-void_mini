@@ -4,5 +4,5 @@ namespace TrafficProcessingApi.Analytics.Entities;
 
 public class TrafficLightType : EntityBase
 {
-    public required string Name;
+    public required string Name { get; set; }
 }
