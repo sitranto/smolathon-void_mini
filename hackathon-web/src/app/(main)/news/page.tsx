@@ -173,7 +173,7 @@ export default function NewsPage() {
                                     alt={featuredNews?.title || "Изображение"}
                                     width={400}
                                     height={400}
-                                    className=" object-cover"
+                                    className=" object-cover w-full h-full"
                                 />
                                 <div className="absolute top-4 left-4">
                                     <Badge className="bg-primary text-white">Последняя новость</Badge>

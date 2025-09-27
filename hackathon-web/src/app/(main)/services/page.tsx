@@ -512,13 +512,13 @@ export default function ServicesPage() {
                                     });
                                     setCalculatedCost(null);
                                 }}
-                                className="flex-1"
+                                className="flex-1 !bg-white !text-black !border !border-border hover:!bg-gray-200"
                             >
                                 Отмена
                             </Button>
                             <Button
                                 type="submit"
-                                className="flex-1 bg-primary hover:bg-primary/90"
+                                className="flex-1 bg-primary hover:bg-primary/90 py-1.5 px-2"
                             >
                                 Отправить заявку
                             </Button>
