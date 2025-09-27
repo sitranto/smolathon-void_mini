@@ -1,4 +1,4 @@
-export const API_URL = 'https://188.134.69.242:8000';
+export const API_URL = 'https://api.void-inc.ru';
 
 export async function apiFetch<T>(path: string, options: RequestInit = {}, contentType: 'application/json' | 'multipart/form-data' = 'application/json'): Promise<T> {
     const url = `${API_URL}${path}`;
