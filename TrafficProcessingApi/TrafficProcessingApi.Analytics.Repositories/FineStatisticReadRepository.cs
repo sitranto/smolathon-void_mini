@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using TrafficProcessingApi.Analytics.Context.Contracts;
 using TrafficProcessingApi.Analytics.Entities;
 using TrafficProcessingApi.Analytics.Repositories.Contracts;
 using TrafficProcessingApi.Analytics.Repositories.Contracts.Models;
 using TrafficProcessingApi.Analytics.Repositories.Specs;
-using TrafficProcessingApi.Context.Contracts;
 
 namespace TrafficProcessingApi.Analytics.Repositories;
 
