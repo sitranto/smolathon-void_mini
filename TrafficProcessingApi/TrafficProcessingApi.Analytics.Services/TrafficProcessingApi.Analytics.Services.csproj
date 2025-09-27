@@ -10,11 +10,14 @@
       <ProjectReference Include="..\TrafficProcessingApi.Analytics.Context.Contracts\TrafficProcessingApi.Analytics.Context.Contracts.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Analytics.Repositories.Contracts\TrafficProcessingApi.Analytics.Repositories.Contracts.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Analytics.Services.Contracts\TrafficProcessingApi.Analytics.Services.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Contracts\TrafficProcessingApi.Common.Contracts.csproj" />
       <ProjectReference Include="..\TrafficProcessingApi.Common.Core.Contracts\TrafficProcessingApi.Common.Core.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Core\TrafficProcessingApi.Common.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="AutoMapper" Version="13.0.1" />
+      <PackageReference Include="FluentValidation" Version="12.0.0" />
     </ItemGroup>
 
 </Project>

@@ -41,4 +41,7 @@ public class FineStatisticReadRepository(IAnalyticsReader reader) : IFineStatist
 
     Task<FineStatistic?> IFineStatisticReadRepository.GetById(Guid id, CancellationToken cancellationToken)
         => reader.Read<FineStatistic>().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+
+    public Task<FineStatistic?> GetByDate(DateOnly date, CancellationToken cancellationToken)
+        => reader.Read<FineStatistic>().SingleOrDefaultAsync(x => x.Date == date, cancellationToken);
 }

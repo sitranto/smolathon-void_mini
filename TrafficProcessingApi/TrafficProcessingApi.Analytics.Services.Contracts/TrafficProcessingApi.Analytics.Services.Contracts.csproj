@@ -6,4 +6,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Contracts\TrafficProcessingApi.Common.Contracts.csproj" />
+      <ProjectReference Include="..\TrafficProcessingApi.Common.Core.Contracts\TrafficProcessingApi.Common.Core.Contracts.csproj" />
+    </ItemGroup>
+
 </Project>
