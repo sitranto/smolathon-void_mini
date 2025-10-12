@@ -131,15 +131,19 @@ export default function TrafficRegistry() {
         planned: {label: 'Планируется', color: 'bg-blue-500', icon: Calendar}
     };
 
-    const typeLabels = {
-        'traffic-light': {
+    /*const typeLabels = {
             t1: 'Транспортный Т.1',
             t2: 'Транспортный T.2',
             t3: 'Транспортный Т.3',
             t4: 'Транспортный Т.7',
             p1: 'Пешеходный П.1',
             p2: 'Пешеходный П.2',
-        },
+    };*/
+
+    const typeLabels: Record<TrafficLight['type'], string> = {
+        vehicle: 'Транспортный',
+        pedestrian: 'Пешеходный',
+        combined: 'Комбинированный',
     };
 
     const handleCreate = (type: 'traffic-light' | 'camera') => {
@@ -345,7 +349,7 @@ export default function TrafficRegistry() {
                                     <div className="flex flex-wrap gap-1 mb-2">
                                         {getStatusBadge(light.status)}
                                         <Badge variant="outline" className="text-xs">
-                                            {typeLabels['traffic-light'][light.type]}
+                                            {typeLabels[light.type]}
                                         </Badge>
                                     </div>
 
@@ -476,7 +480,7 @@ export default function TrafficRegistry() {
                                     onChange={(e) => setFormData(prev => ({...prev, type: e.target.value}))}
                                     className="mt-1 w-full px-2 py-2 text-sm border border-gray-300 rounded-md"
                                 >
-                                    {Object.entries(typeLabels["traffic-light"]).map(([value, label]) => (
+                                    {Object.entries(typeLabels).map(([value, label]) => (
                                         <option key={value} value={value}>{label}</option>
                                     ))}
                                 </select>
