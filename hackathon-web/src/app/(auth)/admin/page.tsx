@@ -26,10 +26,12 @@ import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
 import {DataImportExport} from "@/widgets/auth/DataImportExport";
 import TrafficRegistry from "@/widgets/auth/TrafficRegistry";
 import {AnalyticsReports} from "@/widgets/auth/AnalyticsReports";
+import {useRouter} from "next/navigation";
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
     const [isMobile, setIsMobile] = useState(false);
+    const { replace } = useRouter();
 
     useEffect(() => {
         const checkIsMobile = () => {
@@ -89,6 +91,8 @@ export default function AdminDashboard() {
                         <Button
                             type="button"
                             onClick={() => {
+                                document.cookie = `token=; path=/`;
+                                replace('/');
                             }}
                             className="!border !border-border !bg-white !text-black hover:!bg-gray-200 py-1.5 px-2.5"
                         >
