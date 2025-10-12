@@ -1,11 +1,13 @@
-import {useState} from 'react';
+'use client';
+
+import { useState } from 'react';
 import Button from '@/ui/Button';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
-import {Input} from '@/ui/Input';
-import {Label} from '@/ui/Label';
-import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/ui/Tabs';
-import {Progress} from '@/components/Progress';
-import {Badge} from '@/ui/Badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
+import { Input } from '@/ui/Input';
+import { Label } from '@/ui/Label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/Tabs';
+import { Progress } from '@/components/Progress';
+import { Badge } from '@/ui/Badge';
 import {
     Upload,
     Download,
@@ -18,7 +20,7 @@ import {
     Camera,
     Archive
 } from 'lucide-react';
-import {toast} from 'sonner';
+import { toast } from 'sonner';
 
 interface ImportJob {
     id: string;
@@ -44,6 +46,8 @@ interface ExportJob {
     downloadUrl?: string;
     createdAt: string;
 }
+
+type AllExportTypes = ExportJob['type'];
 
 export function DataImportExport() {
     const [activeTab, setActiveTab] = useState('import');
@@ -114,11 +118,13 @@ export function DataImportExport() {
         }
     ]);
 
-    const importTypeLabels: any = {
+    const importTypeLabels: Record<AllExportTypes, string> = {
         violations: 'Нарушения ПДД',
         accidents: 'ДТП',
         evacuations: 'Эвакуации',
         traffic_lights: 'Светофоры',
+        cameras: 'Камеры',
+        full_report: 'Полный отчёт',
     };
 
     const getStatusBadge = (status: string) => {
@@ -225,7 +231,7 @@ export function DataImportExport() {
     const handleExport = (type: ExportJob['type'], format: ExportJob['format']) => {
         const newJob: ExportJob = {
             id: Date.now().toString(),
-            name: `Экспорт ${importTypeLabels[type] || 'данных'} ${new Date().toLocaleDateString('ru-RU')}`,
+            name: `Экспорт ${importTypeLabels[type]} ${new Date().toLocaleDateString('ru-RU')}`,
             type,
             format,
             status: 'processing',
@@ -251,7 +257,7 @@ export function DataImportExport() {
                         };
                     }
 
-                    return {...job, progress: newProgress};
+                    return { ...job, progress: newProgress };
                 }
                 return job;
             }));
@@ -294,7 +300,7 @@ export function DataImportExport() {
                     <Card>
                         <CardHeader className="p-3 sm:p-4">
                             <CardTitle className="flex items-center space-x-2 text-sm sm:text-base">
-                                <Upload className="h-4 w-4"/>
+                                <Upload className="h-4 w-4" />
                                 <span>Импорт CSV файлов</span>
                             </CardTitle>
                             <CardDescription className="text-xs sm:text-sm">
@@ -319,8 +325,7 @@ export function DataImportExport() {
 
                             <div>
                                 <Label htmlFor="file" className="text-xs sm:text-sm">Файл данных</Label>
-                                <div
-                                    className="mt-1 flex flex-col sm:flex-row sm:items-center sm:space-x-2 space-y-2 sm:space-y-0">
+                                <div className="mt-1 flex flex-col sm:flex-row sm:items-center sm:space-x-2 space-y-2 sm:space-y-0">
                                     <Input
                                         id="file"
                                         type="file"
@@ -336,9 +341,9 @@ export function DataImportExport() {
                                     >
                                         <div className={"flex items-center justify-center"}>
                                             {isUploading ? (
-                                                <RefreshCw className="h-3 w-3 mr-1 animate-spin"/>
+                                                <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
                                             ) : (
-                                                <Upload className="h-3 w-3 mr-1"/>
+                                                <Upload className="h-3 w-3 mr-1" />
                                             )}
                                             Импортировать
                                         </div>
@@ -349,7 +354,7 @@ export function DataImportExport() {
                             {selectedFile && (
                                 <div className="p-2 bg-blue-50 rounded text-xs">
                                     <div className="flex items-center flex-wrap gap-1">
-                                        <FileSpreadsheet className="h-3 w-3 text-blue-600"/>
+                                        <FileSpreadsheet className="h-3 w-3 text-blue-600" />
                                         <span className="font-medium text-blue-900 truncate">{selectedFile.name}</span>
                                         <span className="text-blue-600">
                                             ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
@@ -373,12 +378,12 @@ export function DataImportExport() {
                                         <div key={job.id} className="border border-border rounded p-3">
                                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                                 <div className="flex items-center space-x-2">
-                                                    <Icon className="h-3 w-3 text-gray-600"/>
+                                                    <Icon className="h-3 w-3 text-gray-600" />
                                                     <span className="font-medium text-sm truncate">{job.filename}</span>
                                                 </div>
                                                 {getStatusBadge(job.status)}
                                             </div>
-                                            <Progress value={job.progress} className="mb-2 h-1.5"/>
+                                            <Progress value={job.progress} className="mb-2 h-1.5" />
                                             <div className="flex justify-between text-xs text-gray-500">
                                                 <span>{importTypeLabels[job.type]}</span>
                                                 <span>{job.recordsProcessed} / {job.recordsTotal}</span>
@@ -400,7 +405,7 @@ export function DataImportExport() {
                                     <CardTitle className="flex items-center space-x-2 text-sm">
                                         {(() => {
                                             const Icon = getTypeIcon(type);
-                                            return <Icon className="h-4 w-4"/>;
+                                            return <Icon className="h-4 w-4" />;
                                         })()}
                                         <span>{label}</span>
                                     </CardTitle>
@@ -412,7 +417,7 @@ export function DataImportExport() {
                                         className="w-full py-1.5 text-xs !text-black !border !border-border !bg-white hover:!bg-gray-200"
                                     >
                                         <div className={"flex items-center justify-center"}>
-                                            <Download className="h-3 w-3 mr-1"/>
+                                            <Download className="h-3 w-3 mr-1" />
                                             Экспорт CSV
                                         </div>
                                     </Button>
@@ -422,7 +427,7 @@ export function DataImportExport() {
                                         className="w-full py-1.5 text-xs !text-black !border !border-border !bg-white hover:!bg-gray-200"
                                     >
                                         <div className={"flex items-center justify-center"}>
-                                            <Download className="h-3 w-3 mr-1"/>
+                                            <Download className="h-3 w-3 mr-1" />
                                             Экспорт Excel
                                         </div>
                                     </Button>
@@ -444,7 +449,7 @@ export function DataImportExport() {
                                             <span className="font-medium text-sm">{job.name}</span>
                                             {getStatusBadge(job.status)}
                                         </div>
-                                        <Progress value={job.progress} className="mb-2 h-1.5"/>
+                                        <Progress value={job.progress} className="mb-2 h-1.5" />
                                         <div className="flex justify-between text-xs text-gray-500">
                                             <span>{job.format.toUpperCase()}</span>
                                             <span>{job.progress.toFixed(0)}%</span>
@@ -476,7 +481,7 @@ export function DataImportExport() {
                                             className="w-full sm:w-auto py-1 px-2 text-xs !text-black !border !border-border !bg-white hover:!bg-gray-200"
                                         >
                                             <div className={"flex items-center justify-center"}>
-                                                <Download className="h-3 w-3 mr-1"/>
+                                                <Download className="h-3 w-3 mr-1" />
                                                 Скачать
                                             </div>
                                         </Button>
@@ -499,7 +504,7 @@ export function DataImportExport() {
                                     <div key={job.id}
                                          className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 p-2 border rounded">
                                         <div className="flex items-start space-x-2 min-w-0">
-                                            <Icon className="h-4 w-4 text-gray-600 mt-0.5 flex-shrink-0"/>
+                                            <Icon className="h-4 w-4 text-gray-600 mt-0.5 flex-shrink-0" />
                                             <div>
                                                 <p className="font-medium text-sm truncate">{job.filename}</p>
                                                 <p className="text-xs text-gray-500">
