@@ -38,11 +38,11 @@ export function AboutEditor() {
             try {
                 const blocks = await Promise.all(
                     blockConfig.map(async (block) => {
-                        const data: TextContentApiModel = await getTextContent(block.id);
+                        const data = await getTextContent(block.id);
                         return {
                             id: block.id,
                             title: block.title,
-                            content: data.value || '',
+                            content: data?.value || '',
                         };
                     })
                 );

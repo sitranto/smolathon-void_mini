@@ -14,6 +14,7 @@ import {
     AlertTriangle,
     Clock,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import {
     LineChart as RechartsLineChart,
     Line,
@@ -35,7 +36,7 @@ interface ReportTemplate {
     name: string;
     description: string;
     category: 'violations' | 'accidents' | 'evacuations' | 'traffic' | 'performance';
-    icon: typeof AlertTriangle;
+    icon: LucideIcon;
     defaultPeriod: 'week' | 'month' | 'quarter' | 'year';
 }
 

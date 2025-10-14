@@ -44,7 +44,17 @@ export function NewsEditor() {
     const [loading, setLoading] = useState(true);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [editingNews, setEditingNews] = useState<MaterialModel | null>(null);
-    const [formData, setFormData] = useState<MaterialModel>();
+    const [formData, setFormData] = useState<MaterialModel>({
+        id: '',
+        title: '',
+        content: '',
+        preview: '',
+        isActive: false,
+        pictureId: '',
+        createdDate: new Date().toISOString(),
+        materialType: { name: '', id: '' },
+        tag: { name: '', id: '' },
+    });
     const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [dragActive, setDragActive] = useState(false);
@@ -147,7 +157,7 @@ export function NewsEditor() {
             title: formData!.title!,
             preview: formData!.preview!,
             content: formData!.content!,
-            isActive: formData!.isActive!,
+            isActive: formData?.isActive,
             category: formData!.materialType.name!,
             image: formData!.pictureId!
         };
@@ -350,7 +360,8 @@ export function NewsEditor() {
                                 <Label htmlFor="status" className="text-sm">Статус</Label>
                                 <select
                                     id="status"
-                                    value={formData!.isActive!.toString()}
+                                    value={formData.isActive ? "published" : "draft"}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, isActive: e.target.value === "published" }))}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
                                     <option value="draft">Черновик</option>
@@ -360,9 +371,17 @@ export function NewsEditor() {
                                 <Label htmlFor="category" className="text-sm mt-3">Категория</Label>
                                 <select
                                     id="category"
-                                    value={formData!.materialType!.name!}
+                                    value={formData.materialType?.name || ''}
+                                    onChange={(e) => setFormData(prev => ({
+                                        ...prev,
+                                        materialType: {
+                                            ...prev.materialType,
+                                            name: e.target.value
+                                        }
+                                    }))}
                                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
                                 >
+                                    <option value="">Выберите категорию</option>
                                     <option value="Технологии">Технологии</option>
                                     <option value="Инфраструктура">Инфраструктура</option>
                                     <option value="Изменение">Изменение</option>
