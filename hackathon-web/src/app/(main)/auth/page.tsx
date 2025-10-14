@@ -49,7 +49,7 @@ export default function AdminLogin() {
             }
         } catch (error) {
             console.error('Login error:', error);
-            toast.error('Произошла ошибка при входе. Попробуйте позже.');
+            toast.error('Неверный логин или пароль.');
             setIsLoading(false);
         }
     };
