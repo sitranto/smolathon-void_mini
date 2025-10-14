@@ -3,6 +3,7 @@ import "../globals.css";
 import React from "react";
 import {Header} from "@/widgets/Header";
 import Footer from "@/widgets/Footer";
+import {Toaster} from "sonner";
 
 export const metadata: Metadata = {
   title: "ЦОДД",
@@ -17,6 +18,7 @@ export default function EditLayout({
   return (
     <html lang="ru">
       <body>
+      <Toaster/>
         <Header />
         <main className="bg-white">
           {children}

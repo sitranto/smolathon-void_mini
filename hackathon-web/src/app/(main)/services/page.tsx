@@ -25,7 +25,6 @@ import {
     ArrowRight,
     Clock,
     CheckCircle,
-    Phone,
     Calculator,
 } from "lucide-react";
 import {useState} from "react";
