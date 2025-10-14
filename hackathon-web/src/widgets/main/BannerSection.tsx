@@ -1,0 +1,31 @@
+import Image from "next/image";
+import Section from "@/components/Section";
+
+export function BannerSection() {
+    return (
+        <section className="relative">
+            {/* Hero Banner */}
+            <div className="relative h-[500px] bg-gradient-to-r from-primary/90 to-primary/50 overflow-hidden">
+                <div className="absolute inset-0">
+                    <Image
+                        src="/main/banner.png"
+                        alt="Дорожная инфраструктура Смоленска"
+                        width={1920}
+                        height={500}
+                        className="w-full h-full object-cover mix-blend-overlay"
+                    />
+                </div>
+
+                <div className="relative container mx-auto px-4 h-full flex items-center">
+                    <div className="text-white max-w-2xl">
+                        <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                            Центр организации дорожного движения в Смоленске
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <Section/>
+        </section>
+    );
+}
