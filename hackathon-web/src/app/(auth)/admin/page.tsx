@@ -23,8 +23,6 @@ import {ContactsEditor} from "@/widgets/auth/ContactsEditor";
 import {NewsEditor} from "@/widgets/auth/NewsEditor";
 import {ProjectsEditor} from "@/widgets/auth/ProjectEditor";
 import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
-import {DataImportExport} from "@/widgets/auth/DataImportExport";
-import TrafficRegistry from "@/widgets/auth/TrafficRegistry";
 import {AnalyticsReports} from "@/widgets/auth/AnalyticsReports";
 import {useRouter} from "next/navigation";
 
@@ -271,12 +269,6 @@ export default function AdminDashboard() {
                         </div>
                     </TabsContent>
 
-                    <TabsContent value="data">
-                        <DataImportExport />
-                    </TabsContent>
-                    <TabsContent value="registry">
-                        <TrafficRegistry />
-                    </TabsContent>
                     <TabsContent value="analytics">
                         <AnalyticsReports />
                     </TabsContent>

@@ -107,7 +107,7 @@ export function ProjectsEditor() {
     const [editingProject, setEditingProject] = useState<Project | null>(null);
     const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
     const [dragActive, setDragActive] = useState(false);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
 
     const [formData, setFormData] = useState({
         title: '',
