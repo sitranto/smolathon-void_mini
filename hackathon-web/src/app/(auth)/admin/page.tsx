@@ -25,6 +25,8 @@ import {ProjectsEditor} from "@/widgets/auth/ProjectEditor";
 import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
 import {AnalyticsReports} from "@/widgets/auth/AnalyticsReports";
 import {useRouter} from "next/navigation";
+import {DataImportExport} from "@/widgets/auth/DataImportExport";
+import TrafficRegistry from "@/widgets/auth/TrafficRegistry";
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
@@ -267,6 +269,14 @@ export default function AdminDashboard() {
                                 </CardContent>
                             </Card>
                         </div>
+                    </TabsContent>
+
+                    <TabsContent value="data">
+                        <DataImportExport/>
+                    </TabsContent>
+
+                    <TabsContent value="registry">
+                        <TrafficRegistry/>
                     </TabsContent>
 
                     <TabsContent value="analytics">
