@@ -21,18 +21,35 @@ export default function AdminLogin() {
         e.preventDefault();
         setIsLoading(true);
 
-       const token = await login(username, password);
-        if (token) {
-            toast.error('Успешно!');
-            document.cookie = `token=${token.value}; path/`;
-            switch (getClaims(token.value)) {
-                case 'Редактор': replace('/editor'); break;
-                case 'Администратор': replace('/admin'); break;
-                default: replace('/'); break;
+        try {
+            const result = await login(username, password);
+
+            // Если login возвращает null / undefined / false — ошибка
+            if (!result || !result.value) {
+                toast.error('Неверные имя пользователя или пароль');
+                setIsLoading(false);
+                return;
             }
-            return;
-        } else {
-            toast.error('Неверные учетные данные');
+
+            // Успешный вход
+            toast.success('Успешно!');
+            document.cookie = `token=${result.value}; path=/`;
+
+            const role = getClaims(result.value);
+            switch (role) {
+                case 'Редактор':
+                    replace('/editor');
+                    break;
+                case 'Администратор':
+                    replace('/admin');
+                    break;
+                default:
+                    replace('/');
+                    break;
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            toast.error('Произошла ошибка при входе. Попробуйте позже.');
             setIsLoading(false);
         }
     };

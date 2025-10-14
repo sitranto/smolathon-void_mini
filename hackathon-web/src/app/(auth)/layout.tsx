@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import React from "react";
+import {Toaster} from "sonner";
 
 export const metadata: Metadata = {
     title: "ЦОДД",
@@ -15,6 +16,7 @@ export default function EditorLayout({
     return (
         <html lang="ru">
         <body>
+        <Toaster/>
         <main className="bg-white">
             {children}
         </main>
