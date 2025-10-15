@@ -3,7 +3,7 @@
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Card";
 import {Badge} from "@/ui/Badge";
 import {Input} from "@/ui/Input";
-import Button from "@/ui/Button";
+import {Button} from "@/ui/Button";
 import {Calendar, Download, FileText, Search} from "lucide-react";
 import {useEffect, useState} from "react";
 import Image from "next/image";
@@ -37,22 +37,8 @@ export default function Page() {
             doc.description!.toLowerCase().includes(searchTerm.toLowerCase());
     });
 
-    const getFormatColor = (format: string) => {
-        switch (format) {
-            case "PDF":
-                return "bg-red-100 text-red-800";
-            case "DOCX":
-                return "bg-blue-100 text-blue-800";
-            case "XLSX":
-                return "bg-green-100 text-green-800";
-            default:
-                return "bg-gray-100 text-gray-800";
-        }
-    };
-
     return (
         <main className="pt-0">
-            {/* Hero Section */}
             <section className="relative py-20 bg-gradient-to-br from-primary/10 to-primary/5">
                 <div className="container mx-auto px-4">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -81,7 +67,6 @@ export default function Page() {
 
             <div className="container mx-auto px-4 py-8">
 
-                {/* Search and Filters */}
                 <Card className="mb-8">
                     <CardContent className="p-6">
                         <div className="flex flex-col lg:flex-row gap-4">
@@ -101,7 +86,6 @@ export default function Page() {
                     </CardContent>
                 </Card>
 
-                {/* Documents Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                     {filteredDocuments.map((doc) => (
                         <Card key={doc.id} className="hover:shadow-lg transition-shadow !flex !flex-col">
@@ -122,12 +106,6 @@ export default function Page() {
                                     </CardHeader>
 
                                     <CardContent className="space-y-3 pt-4">
-                                        <div className="flex items-center justify-between text-sm">
-                                            {/*<Badge className={getFormatColor(doc.format)}>
-                                                {doc.format}
-                                            </Badge>*/}
-                                        </div>
-
                                         <div className="flex items-center text-sm text-gray-600">
                                             <Calendar className="w-4 h-4 mr-2"/>
                                             <span>{formatDate(doc.createdDate)}</span>

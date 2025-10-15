@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import Button from '@/ui/Button';
+import React, { useState } from 'react';
+import { Button } from '@/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
 import { Input } from '@/ui/Input';
 import { Label } from '@/ui/Label';
@@ -47,9 +47,7 @@ interface ExportJob {
     createdAt: string;
 }
 
-type AllExportTypes = ExportJob['type'];
-
-export function DataImportExport() {
+function DataImportExport() {
     const [activeTab, setActiveTab] = useState('import');
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [importType, setImportType] = useState<ImportJob['type']>('violations');
@@ -118,7 +116,7 @@ export function DataImportExport() {
         }
     ]);
 
-    const importTypeLabels: Record<AllExportTypes, string> = {
+    const importTypeLabels: Record<ExportJob['type'], string> = {
         violations: 'Нарушения ПДД',
         accidents: 'ДТП',
         evacuations: 'Эвакуации',
@@ -296,7 +294,6 @@ export function DataImportExport() {
                 </TabsList>
 
                 <TabsContent value="import" className="space-y-4">
-                    {/* Import Form */}
                     <Card>
                         <CardHeader className="p-3 sm:p-4">
                             <CardTitle className="flex items-center space-x-2 text-sm sm:text-base">
@@ -365,7 +362,6 @@ export function DataImportExport() {
                         </CardContent>
                     </Card>
 
-                    {/* Active Import Jobs */}
                     {importJobs.filter(job => job.status === 'processing').length > 0 && (
                         <Card>
                             <CardHeader className="p-3 sm:p-4">
@@ -397,7 +393,6 @@ export function DataImportExport() {
                 </TabsContent>
 
                 <TabsContent value="export" className="space-y-4">
-                    {/* Export Options */}
                     <div className="grid grid-cols-1 gap-3">
                         {Object.entries(importTypeLabels).map(([type, label]) => (
                             <Card key={type} className="overflow-hidden">
@@ -436,7 +431,6 @@ export function DataImportExport() {
                         ))}
                     </div>
 
-                    {/* Active Export Jobs */}
                     {exportJobs.filter(job => job.status === 'processing').length > 0 && (
                         <Card>
                             <CardHeader className="p-3 sm:p-4">
@@ -460,7 +454,6 @@ export function DataImportExport() {
                         </Card>
                     )}
 
-                    {/* Completed Exports */}
                     {exportJobs.filter(job => job.status === 'completed').length > 0 && (
                         <Card>
                             <CardHeader className="p-3 sm:p-4">
@@ -529,3 +522,5 @@ export function DataImportExport() {
         </div>
     );
 }
+
+export { DataImportExport };

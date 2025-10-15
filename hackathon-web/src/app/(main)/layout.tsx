@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import "../globals.css";
+import "@/app/globals.css";
 import React from "react";
 import {Header} from "@/widgets/Header";
-import Footer from "@/widgets/Footer";
+import {Footer} from "@/widgets/Footer";
 import {Toaster} from "sonner";
 
 export const metadata: Metadata = {

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Input} from '@/ui/Input';
 import {Textarea} from '@/ui/TextArea';
 import {Card, CardContent} from '@/ui/Card';
@@ -12,10 +12,8 @@ import {
     Trash2,
     Save,
     X,
-    Calendar,
     DollarSign,
     Clock,
-    Briefcase,
 } from 'lucide-react';
 import {toast} from 'sonner';
 import {
@@ -38,7 +36,7 @@ interface Vacancy {
     postedDate: string;
 }
 
-export function VacanciesEditor() {
+function VacanciesEditor() {
     const [vacancies, setVacancies] = useState<Vacancy[]>([
         {
             id: 1,
@@ -493,3 +491,5 @@ export function VacanciesEditor() {
         </div>
     );
 }
+
+export { VacanciesEditor };

@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
-import Button from "@/ui/Button";
+import { Button } from "@/ui/Button";
 import { MapPin, Clock, GraduationCap, Briefcase } from "lucide-react";
 import Image from "next/image";
 import {useEffect, useState} from "react";

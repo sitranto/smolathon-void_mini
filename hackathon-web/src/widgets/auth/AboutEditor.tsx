@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/ui/Card';
 import { Label } from '@/ui/Label';
 import { Textarea } from '@/ui/TextArea';
-import Button from '@/ui/Button';
+import { Button } from '@/ui/Button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/Tabs';
 import { Save, RotateCcw, FileText, History, Users, Target, Award } from 'lucide-react';
 import { toast } from 'sonner';
@@ -12,7 +12,7 @@ import {
     getTextContent,
     upsertTextContent,
 } from '@/api/services/textContentService/service';
-import {CreateTextContextApiModel, TextContentApiModel} from "@/types/main";
+import {CreateTextContextApiModel} from "@/types/main";
 
 interface TextBlock {
     id: string;
@@ -27,36 +27,32 @@ const blockConfig = [
     { id: 'achievements', title: 'Достижения', icon: Award },
 ];
 
-export function AboutEditor() {
+function AboutEditor() {
     const [textBlocks, setTextBlocks] = useState<TextBlock[]>([]);
     const [loading, setLoading] = useState(true);
     const [editingContent, setEditingContent] = useState<Record<string, string>>({});
     const [hasChanges, setHasChanges] = useState<Record<string, boolean>>({});
 
-    useEffect(() => {
-        const loadContent = async () => {
-            try {
-                const blocks = await Promise.all(
-                    blockConfig.map(async (block) => {
-                        const data = await getTextContent(block.id);
-                        return {
-                            id: block.id,
-                            title: block.title,
-                            content: data?.value || '',
-                        };
-                    })
-                );
-                setTextBlocks(blocks);
-            } catch (error) {
-                console.error('Ошибка загрузки текстов:', error);
-                toast.error('Не удалось загрузить данные');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        loadContent();
-    }, []);
+    const loadContent = async () => {
+        try {
+            const blocks = await Promise.all(
+                blockConfig.map(async (block) => {
+                    const data = await getTextContent(block.id);
+                    return {
+                        id: block.id,
+                        title: block.title,
+                        content: data?.value || '',
+                    };
+                })
+            );
+            setTextBlocks(blocks);
+        } catch (error) {
+            console.error('Ошибка загрузки текстов:', error);
+            toast.error('Не удалось загрузить данные');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     const handleContentChange = (blockId: string, content: string) => {
         setEditingContent((prev) => ({ ...prev, [blockId]: content }));
@@ -101,6 +97,10 @@ export function AboutEditor() {
             ? editingContent[blockId]
             : textBlocks.find((b) => b.id === blockId)?.content || '';
     };
+
+    useEffect(() => {
+        loadContent().then();
+    }, []);
 
     if (loading) {
         return <div className="p-6">Загрузка...</div>;
@@ -212,7 +212,6 @@ export function AboutEditor() {
                 ))}
             </Tabs>
 
-            {/* Help Section */}
             <Card>
                 <CardHeader>
                     <CardTitle className="text-lg sm:text-xl">Справка по редактированию</CardTitle>
@@ -241,3 +240,5 @@ export function AboutEditor() {
         </div>
     );
 }
+
+export { AboutEditor };

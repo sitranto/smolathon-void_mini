@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
 import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/ui/Tabs';
 import {
@@ -26,7 +26,7 @@ import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
 import {AnalyticsReports} from "@/widgets/auth/AnalyticsReports";
 import {useRouter} from "next/navigation";
 import {DataImportExport} from "@/widgets/auth/DataImportExport";
-import TrafficRegistry from "@/widgets/auth/TrafficRegistry";
+import {TrafficRegistry} from "@/widgets/auth/TrafficRegistry";
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('overview');

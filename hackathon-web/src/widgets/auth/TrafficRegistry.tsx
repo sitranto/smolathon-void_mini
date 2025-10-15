@@ -1,10 +1,9 @@
 import {useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Input} from '@/ui/Input';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
+import {Card, CardContent} from '@/ui/Card';
 import {Badge} from '@/ui/Badge';
 import {Label} from '@/ui/Label';
-import {Textarea} from '@/ui/TextArea';
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from '@/components/Dialog';
 import {
     Navigation,
@@ -50,7 +49,7 @@ interface TrafficLight {
     notes: string;
 }
 
-export default function TrafficRegistry() {
+function TrafficRegistry() {
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -433,7 +432,6 @@ export default function TrafficRegistry() {
                 ))}
             </div>
 
-            {/* Create/Edit Dialog */}
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 !bg-white !text-black">
                     <DialogHeader>
@@ -541,3 +539,5 @@ export default function TrafficRegistry() {
         </div>
     );
 }
+
+export { TrafficRegistry };

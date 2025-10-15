@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Textarea} from '@/ui/TextArea';
 import {Label} from '@/ui/Label';
 import {Badge} from '@/ui/Badge';
@@ -48,7 +48,7 @@ interface Document {
     category: string;
 }
 
-export function DocumentsEditor() {
+function DocumentsEditor() {
     const [documents, setDocuments] = useState<Document[]>([
         {
             id: 1,
@@ -473,3 +473,5 @@ export function DocumentsEditor() {
         </div>
     );
 }
+
+export { DocumentsEditor };

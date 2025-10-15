@@ -3,19 +3,15 @@
 import { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
 import Link from "next/link";
-import Button from "@/ui/Button";
+import { Button } from "@/ui/Button";
+import {NavbarProps} from "@/types/main";
 
-export interface NavItem {
-    href: string;
-    label: string;
-}
-
-interface MobileNavBarProps {
-    pathname: string;
-    navItems: NavItem[];
-}
-
-export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) {
+/**
+ * Компонент навигационного меню в мобильном отображении.
+ * @param pathname - часть url после доменного имени.
+ * @param navItems - массив навигационных элементов типа NavItem.
+ */
+function MobileNavbar({ pathname, navItems }: NavbarProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
@@ -36,7 +32,6 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
 
     return (
         <>
-            {/* Кнопка открытия меню */}
             <Button
                 type="button"
                 className="lg:hidden rounded-xs bg-white p-1"
@@ -46,7 +41,6 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
                 <Menu className="w-5 h-5 text-black" />
             </Button>
 
-            {/* Overlay (затемнение фона) */}
             {isOpen && (
                 <div
                     className="fixed inset-0 bg-black/40 z-50 lg:hidden"
@@ -54,13 +48,11 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
                 />
             )}
 
-            {/* Полноэкранное боковое меню (слева) */}
             <div
                 className={`fixed top-0 left-0 h-full w-4/5 max-w-sm bg-white z-50 transform transition-transform duration-300 ease-in-out lg:hidden ${
                     isOpen ? "translate-x-0" : "-translate-x-full"
                 }`}
             >
-                {/* Кнопка закрытия (опционально — можно убрать, если закрытие по overlay) */}
                 <div className="p-4 border-b border-gray-200 flex justify-end">
                     <Button
                         type="button"
@@ -72,13 +64,11 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
                     </Button>
                 </div>
 
-                {/* Список навигации */}
                 <nav className="p-4">
                     <div className="space-y-2">
                         {navItems.map((item) => {
                             const isActive = pathname === item.href;
 
-                            // Особый стиль для "Редактор"
                             if (item.label === 'Войти') {
                                 return (
                                     <Link
@@ -92,7 +82,6 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
                                 );
                             }
 
-                            // Обычный стиль для всех остальных
                             return (
                                 <Link
                                     key={item.href}
@@ -114,3 +103,5 @@ export default function MobileNavbar({ pathname, navItems }: MobileNavBarProps) 
         </>
     );
 }
+
+export { MobileNavbar };

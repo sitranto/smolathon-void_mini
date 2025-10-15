@@ -197,3 +197,13 @@ export interface AddVacancyRequest {
     educationId: string;
     placeWork: string | null;
 }
+
+interface NavItem {
+    href: string;
+    label: string;
+}
+
+export interface NavbarProps {
+    pathname: string;
+    navItems: NavItem[];
+}

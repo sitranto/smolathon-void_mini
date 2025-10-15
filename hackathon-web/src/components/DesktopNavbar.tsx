@@ -1,20 +1,15 @@
 import Link from "next/link";
+import {NavbarProps} from "@/types/main";
 
-interface NavItem {
-    href: string;
-    label: string;
-}
-
-interface DesktopNavbarProps {
-    pathname: string;
-    navItems: NavItem[];
-}
-
-export default function DesktopNavbar({ pathname, navItems }: DesktopNavbarProps) {
+/**
+ * Компонент навигационного меню в десктопном отображении.
+ * @param pathname - часть url после доменного имени.
+ * @param navItems - массив навигационных элементов типа NavItem.
+ */
+function DesktopNavbar({ pathname, navItems }: NavbarProps) {
     return (
         <nav className="hidden lg:flex items-center space-x-6">
             {navItems.map((item) => {
-                // Особая обработка для "Редактор"
                 if (item.label === "Войти") {
                     return (
                         <Link
@@ -27,7 +22,6 @@ export default function DesktopNavbar({ pathname, navItems }: DesktopNavbarProps
                     );
                 }
 
-                // Обычные пункты меню
                 const isActive = pathname === item.href;
                 return (
                     <Link
@@ -46,3 +40,5 @@ export default function DesktopNavbar({ pathname, navItems }: DesktopNavbarProps
         </nav>
     );
 }
+
+export { DesktopNavbar };

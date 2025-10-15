@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
-import { Calendar, MapPin, Users } from "lucide-react";
+import { Calendar, Users } from "lucide-react";
 import Image from "next/image";
 import {useEffect, useState} from "react";
 import {ProjectApiModel} from "@/types/main";

@@ -1,4 +1,4 @@
-import Separator from "@/ui/Separator";
+import { Separator } from "@/ui/Separator";
 import {
     MapPin,
     Phone,
@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
-export default function Footer() {
+function Footer() {
     const footerLinks = {
         services: [
             "Услуги ЦОДД",
@@ -111,3 +111,5 @@ export default function Footer() {
         </footer>
     );
 }
+
+export { Footer };

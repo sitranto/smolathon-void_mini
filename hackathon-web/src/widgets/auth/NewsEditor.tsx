@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/ui/Card';
 import { Input } from '@/ui/Input';
 import { Textarea } from '@/ui/TextArea';
 import { Label } from '@/ui/Label';
 import { Badge } from '@/ui/Badge';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {
     Plus,
     Edit3,
@@ -25,7 +25,7 @@ import {
     updateMaterial,
     deleteMaterial,
 } from '@/api/services/materialService/service';
-import {AddMaterialRequest, MaterialModel} from "@/types/main";
+import {MaterialModel} from "@/types/main";
 import {addPicture} from "@/api/services/pictureService/service";
 import {
     AlertDialog,
@@ -38,8 +38,9 @@ import {
     AlertDialogTrigger
 } from "@/ui/Alert-dialog";
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/Dialog";
+import Image from "next/image";
 
-export function NewsEditor() {
+function NewsEditor() {
     const [news, setNews] = useState<MaterialModel[]>([]);
     const [loading, setLoading] = useState(true);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -72,7 +73,7 @@ export function NewsEditor() {
                 setLoading(false);
             }
         };
-        loadNews();
+        loadNews().then();
     }, []);
 
     const handleImageDrag = (e: React.DragEvent) => {
@@ -82,46 +83,38 @@ export function NewsEditor() {
         else if (e.type === 'dragleave') setDragActive(false);
     };
 
+    const uploadFiles = async (files: File[] | FileList | null) => {
+        if (!files) {
+            throw new Error('Изображения не загружены');
+        }
+        if (files.length > 0) {
+            const file = files[0];
+            if (file.type.startsWith('image/')) {
+                try {
+                    await addPicture(file);
+                    const imageUrl = URL.createObjectURL(file); // или response.url
+                    setImagePreview(imageUrl);
+                    setSelectedImageFile(file);
+                } catch (err) {
+                    toast.error(`Ошибка загрузки изображения: ${err}`);
+                }
+            } else {
+                toast.error('Пожалуйста, выберите изображение (JPEG, PNG, GIF)');
+            }
+        }
+    }
+
     const handleImageDrop = async (e: React.DragEvent) => {
         e.preventDefault();
         e.stopPropagation();
         setDragActive(false);
         const files = Array.from(e.dataTransfer.files);
-        if (files.length > 0) {
-            const file = files[0];
-            if (file.type.startsWith('image/')) {
-                try {
-                    const response = await addPicture(file);
-                    const imageUrl = URL.createObjectURL(file); // или response.url
-                    setImagePreview(imageUrl);
-                    setSelectedImageFile(file);
-                } catch (err) {
-                    toast.error('Ошибка загрузки изображения');
-                }
-            } else {
-                toast.error('Пожалуйста, выберите изображение (JPEG, PNG, GIF)');
-            }
-        }
+        await uploadFiles(files);
     };
 
     const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
-        if (files && files.length > 0) {
-            const file = files[0];
-            if (file.type.startsWith('image/')) {
-                try {
-                    const response = await addPicture(file);
-                    const imageUrl = URL.createObjectURL(file);
-                    setImagePreview(imageUrl);
-                    //setFormData((prev) => ({ ...prev, image: imageUrl }));
-                    setSelectedImageFile(file);
-                } catch (err) {
-                    toast.error('Ошибка загрузки изображения');
-                }
-            } else {
-                toast.error('Пожалуйста, выберите изображение (JPEG, PNG, GIF)');
-            }
-        }
+        await uploadFiles(files);
     };
 
     const clearImage = () => {
@@ -194,7 +187,7 @@ export function NewsEditor() {
     const handleToggleStatus = async (id: string) => {
         const item = news.find((n) => n.id === id);
         if (!item) return;
-        const newStatus = item.isActive ? 'draft' : 'published';
+        // const newStatus = item.isActive ? 'draft' : 'published';
         try {
             toast.success('Статус изменён');
         } catch (error) {
@@ -268,7 +261,7 @@ export function NewsEditor() {
                                     <Button
                                         type="button"
                                         onClick={() => handleEditNews(newsItem)}
-                                        className="!bg-white !border !border-border !text-black hover:!bg-gray-200 py-1 px-2 py-1 text-xs"
+                                        className="!bg-white !border !border-border !text-black hover:!bg-gray-200 py-1 px-2 text-xs"
                                     >
                                         <Edit3 className="h-3 w-3" />
                                     </Button>
@@ -414,7 +407,7 @@ export function NewsEditor() {
                                     <div className="space-y-2">
                                         {imagePreview ? (
                                             <div className="flex flex-col items-center space-y-2">
-                                                <img src={imagePreview} alt="Preview" className="max-h-24 object-contain rounded" />
+                                                <Image width={800} height={800} src={imagePreview} alt="Preview" className="max-h-24 object-contain rounded" />
                                                 <Button type="button" onClick={clearImage} className="py-1 px-2 text-xs">
                                                     <X className="h-3 w-3 mr-1" />
                                                     Удалить
@@ -462,3 +455,5 @@ export function NewsEditor() {
         </div>
     );
 }
+
+export { NewsEditor };

@@ -1,10 +1,9 @@
 import Image from "next/image";
-import Section from "@/components/Section";
+import { Section } from "@/components/Section";
 
-export function BannerSection() {
+function BannerSection() {
     return (
         <section className="relative">
-            {/* Hero Banner */}
             <div className="relative h-[500px] bg-gradient-to-r from-primary/90 to-primary/50 overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
@@ -29,3 +28,5 @@ export function BannerSection() {
         </section>
     );
 }
+
+export { BannerSection };
