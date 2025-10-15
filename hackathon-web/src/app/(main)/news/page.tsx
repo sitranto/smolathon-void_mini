@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
-import Button from "@/ui/Button";
+import { Button } from "@/ui/Button";
 import { Badge } from "@/ui/Badge";
 import { Input } from "@/ui/Input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/Dialog";

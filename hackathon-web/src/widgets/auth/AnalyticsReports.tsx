@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
 import {Input} from '@/ui/Input';
 import {Label} from '@/ui/Label';
@@ -40,7 +40,7 @@ interface ReportTemplate {
     defaultPeriod: 'week' | 'month' | 'quarter' | 'year';
 }
 
-export function AnalyticsReports() {
+function AnalyticsReports() {
     const [activeTab, setActiveTab] = useState('generate');
     const [selectedTemplate, setSelectedTemplate] = useState<string>('');
     const [selectedPeriod, setSelectedPeriod] = useState('month');
@@ -91,8 +91,6 @@ export function AnalyticsReports() {
         }
     ];
 
-
-    // Mock data for charts
     const violationsData = [
         {month: 'Янв', violations: 1240, fines: 850},
         {month: 'Фев', violations: 1180, fines: 920},
@@ -147,7 +145,6 @@ export function AnalyticsReports() {
 
         setIsGenerating(true);
 
-        // Симуляция генерации отчета
         await new Promise(resolve => setTimeout(resolve, 3000));
 
         setIsGenerating(false);
@@ -173,7 +170,6 @@ export function AnalyticsReports() {
 
                 <TabsContent value="generate" className="space-y-6">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        {/* Report Templates */}
                         <Card>
                             <CardHeader>
                                 <CardTitle>Шаблоны отчетов</CardTitle>
@@ -207,7 +203,6 @@ export function AnalyticsReports() {
                             </CardContent>
                         </Card>
 
-                        {/* Report Configuration */}
                         <Card>
                             <CardHeader>
                                 <CardTitle>Параметры отчета</CardTitle>
@@ -312,7 +307,6 @@ export function AnalyticsReports() {
                 </TabsContent>
 
                 <TabsContent value="preview" className="space-y-6">
-                    {/* Sample Analytics Charts */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <Card>
                             <CardHeader>
@@ -391,7 +385,6 @@ export function AnalyticsReports() {
                         </Card>
                     </div>
 
-                    {/* Key Metrics */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <Card>
                             <CardContent className="p-6">
@@ -450,3 +443,5 @@ export function AnalyticsReports() {
         </div>
     );
 }
+
+export { AnalyticsReports };

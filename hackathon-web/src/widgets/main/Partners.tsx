@@ -1,7 +1,7 @@
 "use client";
 
 import {Card, CardContent, CardHeader, CardTitle} from "@/ui/Card";
-import Button from "@/ui/Button";
+import { Button } from "@/ui/Button";
 import {Building2, ExternalLink, Handshake, Users} from "lucide-react";
 import Image from "next/image";
 
@@ -53,7 +53,7 @@ const partnershipAreas = [
     }
 ];
 
-export function PartnersSection() {
+function PartnersSection() {
     return (
         <section id="partners" className="py-16 bg-gray-50">
             <div className="container mx-auto px-4">
@@ -67,7 +67,6 @@ export function PartnersSection() {
                     </p>
                 </div>
 
-                {/* Partnership Areas */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                     {partnershipAreas.map((area, index) => (
                         <Card key={index} className="text-center hover:shadow-lg transition-shadow">
@@ -83,7 +82,6 @@ export function PartnersSection() {
                     ))}
                 </div>
 
-                {/* Partners Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {partners.map((partner) => (
                         <Card key={partner.id} className="group hover:shadow-lg transition-shadow duration-300">
@@ -133,7 +131,6 @@ export function PartnersSection() {
                     ))}
                 </div>
 
-                {/* Partnership Benefits */}
                 <Card className="mt-12 bg-primary text-white">
                     <CardContent className="p-8">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -182,3 +179,5 @@ export function PartnersSection() {
         </section>
     );
 }
+
+export { PartnersSection };

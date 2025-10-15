@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/ui/Card";
+import { Card } from "@/ui/Card";
 import { Badge } from "@/ui/Badge";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,13 +6,10 @@ import {
     Shield,
     Clock,
     TreePine,
-    Users,
     BarChart3,
-    ArrowRight,
     CheckCircle2,
     Zap,
     Eye,
-    Car
 } from "lucide-react";
 
 const benefits = [
@@ -38,19 +35,11 @@ const benefits = [
     }
 ];
 
-const achievements = [
-    { number: "81", unit: "светофор", description: "под управлением системы" },
-    { number: "24/7", unit: "мониторинг", description: "дорожной обстановки" },
-    { number: "200+", unit: "камер", description: "видеонаблюдения" },
-    { number: "12", unit: "эвакуаторов", description: "оперативного реагирования" }
-];
-
-export function CoddBenefitsSection() {
+function CoddBenefitsSection() {
     return (
         <section className="py-16 bg-gradient-to-br from-primary/5 to-white">
             <div className="container mx-auto px-4">
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    {/* Left Content */}
                     <div>
                         <Badge className="mb-4">
                             <Zap className="w-3 h-3 mr-1" />
@@ -67,7 +56,6 @@ export function CoddBenefitsSection() {
                             для всех участников дорожного движения.
                         </p>
 
-                        {/* Benefits Grid */}
                         <div className="grid gap-4 mb-8">
                             {benefits.map((benefit, index) => (
                                 <div key={index} className="flex items-start space-x-3 p-4 bg-white rounded-lg shadow-sm border border-gray-100">
@@ -90,9 +78,7 @@ export function CoddBenefitsSection() {
 
                     </div>
 
-                    {/* Right Content */}
                     <div className="space-y-6">
-                        {/* Main Image */}
                         <Card className="overflow-hidden shadow-xl">
                             <div className="relative h-80">
                                 <Image
@@ -115,9 +101,6 @@ export function CoddBenefitsSection() {
                             </div>
                         </Card>
 
-
-
-                        {/* Key Features */}
                         <Card className="p-6 bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
                             <h4 className="font-semibold text-gray-900 mb-4 flex items-center">
                                 <CheckCircle2 className="w-5 h-5 text-primary mr-2" />
@@ -142,3 +125,5 @@ export function CoddBenefitsSection() {
         </section>
     );
 }
+
+export { CoddBenefitsSection };

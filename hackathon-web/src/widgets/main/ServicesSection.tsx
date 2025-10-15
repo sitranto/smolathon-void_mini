@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui/Card";
-import Button from "@/ui/Button";
+import { Button } from "@/ui/Button";
 import {
     Car,
     MapPin,
@@ -24,11 +24,6 @@ const services = [
         description: "Вы можете арендовать автовышку в нашем сервисе",
         image: "/services/autoScrapper.png"
     },
-    /*{
-        icon: Camera,
-        title: "Видеомониторинг",
-        description: "Система видеонаблюдения за дорожным движением и нарушениями ПДД",
-        image: "/services/video.png"},*/
     {
         icon: FileText,
         title: "Разработка проектно-сметной документации для строительства светофорных объектов",
@@ -37,8 +32,7 @@ const services = [
     }
 ];
 
-export function ServicesSection() {
-
+function ServicesSection() {
     return (
         <section id="services" className="py-16 bg-gray-50">
             <div className="container mx-auto px-4">
@@ -101,3 +95,5 @@ export function ServicesSection() {
         </section>
     );
 }
+
+export { ServicesSection };

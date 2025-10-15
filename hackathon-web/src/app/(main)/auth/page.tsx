@@ -1,6 +1,6 @@
 "use client";
 
-import  Button  from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import { Input } from '@/ui/Input';
 import React, {useState} from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui/Card';
@@ -24,14 +24,12 @@ export default function AdminLogin() {
         try {
             const result = await login(username, password);
 
-            // Если login возвращает null / undefined / false — ошибка
             if (!result || !result.value) {
                 toast.error('Неверные имя пользователя или пароль');
                 setIsLoading(false);
                 return;
             }
 
-            // Успешный вход
             toast.success('Успешно!');
             document.cookie = `token=${result.value}; path=/`;
 

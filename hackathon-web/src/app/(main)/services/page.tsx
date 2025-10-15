@@ -7,7 +7,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/ui/Card";
-import Button from "@/ui/Button";
+import {Button} from "@/ui/Button";
 import {Badge} from "@/ui/Badge";
 import {Input} from "@/ui/Input";
 import {Label} from "@/ui/Label";
@@ -17,7 +17,7 @@ import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription} fro
 import {
     Tabs,
     TabsContent,
-} from "@/components/Tabs";
+} from "@/ui/Tabs";
 import {
     Car,
     MapPin,
@@ -27,7 +27,7 @@ import {
     CheckCircle,
     Calculator,
 } from "lucide-react";
-import {useState} from "react";
+import React, {useState} from "react";
 import {toast} from "sonner";
 import Image from "next/image";
 import Link from "next/link";
@@ -144,7 +144,6 @@ export default function ServicesPage() {
 
     const handleFormSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Имитация отправки заявки
         setTimeout(() => {
             toast.success("Заявка успешно отправлена! Мы свяжемся с вами в течение часа.");
             setIsFormOpen(false);

@@ -1,5 +1,5 @@
 import {ForwardRefExoticComponent, RefAttributes, useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Input} from '@/ui/Input';
 import {Textarea} from '@/ui/TextArea';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
@@ -9,10 +9,7 @@ import {
     RotateCcw,
     Phone,
     Mail,
-    MapPin,
-    Clock,
-    Globe,
-    Building, LucideProps
+    LucideProps
 } from 'lucide-react';
 import {toast} from 'sonner';
 
@@ -25,7 +22,7 @@ interface ContactInfo {
     editable: boolean;
 }
 
-export function ContactsEditor() {
+function ContactsEditor() {
     const [contacts, setContacts] = useState<ContactInfo[]>([
         {
             id: 'main-phone',
@@ -43,46 +40,6 @@ export function ContactsEditor() {
             icon: Mail,
             editable: true
         },
-        /*     {
-                 id: 'complaints-email',
-                 label: 'Жалобы и предложения',
-                 value: 'complaints@codd-smolensk.ru',
-                 type: 'email',
-                 icon: Mail,
-                 editable: true
-             },
-             {
-                 id: 'address',
-                 label: 'Адрес',
-                 value: '214000, г. Смоленск, ул. Ленина, д. 15',
-                 type: 'address',
-                 icon: MapPin,
-                 editable: true
-             },
-             {
-                 id: 'work-hours',
-                 label: 'Часы работы',
-                 value: 'Пн-Пт: 8:00-17:00\nСб-Вс: выходной\nОбед: 12:00-13:00',
-                 type: 'hours',
-                 icon: Clock,
-                 editable: true
-             },
-             {
-                 id: 'website',
-                 label: 'Официальный сайт',
-                 value: 'www.codd-smolensk.ru',
-                 type: 'website',
-                 icon: Globe,
-                 editable: true
-             },
-             {
-                 id: 'emergency-info',
-                 label: 'Экстренная информация',
-                 value: 'В случае аварийных ситуаций на дорогах звоните по телефону дежурной службы. Мы работаем круглосуточно для обеспечения безопасности дорожного движения.',
-                 type: 'text',
-                 icon: Building,
-                 editable: true
-             }*/
     ]);
 
     const [editingContacts, setEditingContacts] = useState<{ [key: string]: string }>({});
@@ -156,7 +113,6 @@ export function ContactsEditor() {
                 </div>
             </div>
 
-            {/* Contacts Grid */}
             <div className="grid gap-6 md:grid-cols-2">
                 {contacts.map((contact) => {
                     const Icon = contact.icon;
@@ -251,7 +207,6 @@ export function ContactsEditor() {
                                     </div>
                                 )}
 
-                                {/* Input validation hints */}
                                 {isEditing && (
                                     <div className="text-xs text-gray-500 space-y-1">
                                         {contact.type === 'phone' && (
@@ -274,7 +229,6 @@ export function ContactsEditor() {
                 })}
             </div>
 
-            {/* Help Section */}
             <Card>
                 <CardHeader>
                     <CardTitle>Справка по редактированию контактов</CardTitle>
@@ -305,3 +259,5 @@ export function ContactsEditor() {
         </div>
     );
 }
+
+export { ContactsEditor };

@@ -1,7 +1,7 @@
 import { Card } from "@/ui/Card";
 import { Activity, Clock, MapPin, Users } from "lucide-react";
 
-export default function Section() {
+function Section() {
     return (
         <div className="relative -mt-20 pb-16">
             <div className="container mx-auto px-4">
@@ -42,3 +42,5 @@ export default function Section() {
         </div>
     );
 }
+
+export { Section };

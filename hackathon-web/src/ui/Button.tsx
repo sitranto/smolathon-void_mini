@@ -1,15 +1,14 @@
 "use client";
 
-import {MouseEventHandler} from "react";
+import React from "react";
 
 interface ButtonProps {
     children: string | React.ReactNode;
     type: "submit" | "reset" | "button";
-    onClick?: MouseEventHandler<HTMLButtonElement>;
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
     className?: string;
     disabled?: boolean;
 }
-
 
 const BaseButtonClass = "bg-[var(--color-primary)] rounded-lg cursor-pointer text-white";
 
@@ -20,11 +19,13 @@ const BaseButtonClass = "bg-[var(--color-primary)] rounded-lg cursor-pointer tex
  * @param onClick - Callback, отрабатывающий по событию нажатия на кнопку
  * @param className - Необязательный параметр, необходимый для добавления доп стилей
  */
-export default function Button({ children, type, onClick, className, disabled}: ButtonProps) {
+function Button({ children, type, onClick, className, disabled}: ButtonProps) {
 
     return (
         <button type={type} onClick={onClick} className={`${BaseButtonClass} ${className}`} disabled={disabled}>
             {children}
         </button>
     );
-};
+}
+
+export { Button };

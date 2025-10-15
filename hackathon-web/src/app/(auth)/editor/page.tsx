@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState} from 'react';
-import Button from '@/ui/Button';
+import {Button} from '@/ui/Button';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/ui/Card';
 import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/ui/Tabs';
 import {

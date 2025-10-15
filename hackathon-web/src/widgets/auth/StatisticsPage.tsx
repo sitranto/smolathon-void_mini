@@ -1,32 +1,11 @@
-import {useState, useMemo} from 'react';
+import {useMemo, useState} from 'react';
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/ui/Card";
 import {Badge} from "@/ui/Badge";
-import Button from "@/ui/Button";
+import {Button} from "@/ui/Button";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/ui/Tabs";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue
-} from "@/components/Select";
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow
-} from "@/ui/Table";
-import {
-    TrendingUp,
-    TrendingDown,
-    Download,
-    Camera,
-    AlertTriangle,
-    FileText,
-    Users
-} from "lucide-react";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/Select";
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/ui/Table";
+import {AlertTriangle, Camera, Download, FileText, TrendingDown, TrendingUp, Users} from "lucide-react";
 
 // Simplified data structures
 const violationsData2024 = [
@@ -137,20 +116,18 @@ const accidentsData = [
 const evacuationData2024 = {evacuators: 12, calls: 1084, evacuations: 901, revenue: 4505000};
 const evacuationData2025 = {evacuators: 12, calls: 1102, evacuations: 919, revenue: 4533000};
 
-export function StatisticsPage() {
+function StatisticsPage() {
     const [selectedPeriod, setSelectedPeriod] = useState('2024');
     const [selectedDistrict, setSelectedDistrict] = useState('all');
     const [equipmentFilter, setEquipmentFilter] = useState('all');
     const [yearFilter, setYearFilter] = useState('all');
 
-    // Memoized calculations
     const currentData = useMemo(() => {
         return selectedPeriod === '2024' ? violationsData2024 : violationsData2025;
     }, [selectedPeriod]);
 
     const summaryData = useMemo(() => {
-        const data = currentData;
-        const total = data.reduce((acc, month) => ({
+        const total = currentData.reduce((acc, month) => ({
             violations: acc.violations + month.violations,
             fines: acc.fines + month.fines,
             fineAmount: acc.fineAmount + month.fineAmount,
@@ -890,3 +867,5 @@ export function StatisticsPage() {
         </main>
     );
 }
+
+export { StatisticsPage };

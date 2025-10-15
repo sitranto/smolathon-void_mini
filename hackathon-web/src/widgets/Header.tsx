@@ -2,11 +2,11 @@
 
 import { Phone, Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
-import MobileNavbar from "@/components/MobileNavbar";
+import { MobileNavbar } from "@/components/MobileNavbar";
 import Image from "next/image";
-import DesktopNavbar from "@/components/DesktopNavbar";
+import { DesktopNavbar } from "@/components/DesktopNavbar";
 
-export function Header() {
+function Header() {
     const pathname = usePathname();
 
     const navItems = [
@@ -23,7 +23,6 @@ export function Header() {
 
     return (
         <header className="bg-white shadow-sm">
-            {/* Top contact bar */}
             <div className="bg-gray-50 py-2">
                 <div className="container mx-auto px-4">
                     <div className="flex justify-between items-center text-sm text-gray-600">
@@ -44,7 +43,6 @@ export function Header() {
                 </div>
             </div>
 
-            {/* Main navigation */}
             <div className="container mx-auto py-4 px-2">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center space-x-4">
@@ -62,13 +60,12 @@ export function Header() {
                         </div>
                     </div>
 
-                    {/* Desktop Navigation */}
                     <DesktopNavbar pathname={pathname} navItems={navItems} />
-
-                    {/* Mobile menu button */}
                     <MobileNavbar pathname={pathname} navItems={navItems}/>
                 </div>
             </div>
         </header>
     );
 }
+
+export { Header };
