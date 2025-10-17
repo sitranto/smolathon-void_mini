@@ -14,7 +14,7 @@ import {
     Navigation,
     TrendingUp,
     Shield,
-    Activity
+    Activity, MapIcon
 } from 'lucide-react';
 import {StatisticsPage} from '@/widgets/auth/StatisticsPage';
 import {AboutEditor} from '@/widgets/auth/AboutEditor';
@@ -24,14 +24,14 @@ import {NewsEditor} from "@/widgets/auth/NewsEditor";
 import {ProjectsEditor} from "@/widgets/auth/ProjectEditor";
 import {DocumentsEditor} from "@/widgets/auth/DocumentEditor";
 import {AnalyticsReports} from "@/widgets/auth/AnalyticsReports";
-import {useRouter} from "next/navigation";
+import {redirect, useRouter} from "next/navigation";
 import {DataImportExport} from "@/widgets/auth/DataImportExport";
 import {TrafficRegistry} from "@/widgets/auth/TrafficRegistry";
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
     const [isMobile, setIsMobile] = useState(false);
-    const { replace } = useRouter();
+    const {replace} = useRouter();
 
     useEffect(() => {
         const checkIsMobile = () => {
@@ -88,19 +88,44 @@ export default function AdminDashboard() {
                                 <p className="text-sm text-gray-600">ЦОДД Смоленск</p>
                             </div>
                         </div>
-                        <Button
-                            type="button"
-                            onClick={() => {
-                                document.cookie = `token=; path=/`;
-                                replace('/');
-                            }}
-                            className="!border !border-border !bg-white !text-black hover:!bg-gray-200 py-1.5 px-2.5"
-                        >
-                            <div className="flex items-center justify-center">
-                                <LogOut className="h-4 w-4 mr-2"/>
-                                Выйти
-                            </div>
-                        </Button>
+
+                        <div className={"space-x-2"}>
+                            <Button
+                                type="button"
+                                onClick={() => {
+                                    const token = document.cookie
+                                        .split('; ')
+                                        .find(row => row.startsWith('token='))
+                                        ?.split('=')[1];
+
+                                    if (token) {
+                                        document.cookie = `token=${token}; path=/; SameSite=Lax`;
+                                    }
+
+                                    redirect("https://map.void-inc.ru");
+                                }}
+                                className="!border !border-border !bg-white !text-black hover:!bg-gray-200 py-1.5 px-2.5"
+                            >
+                                <div className="flex items-center justify-center">
+                                    <MapIcon className="h-4 w-4" />
+                                    {!isMobile && <span className="ml-2">Анализ потоков</span>}
+                                </div>
+                            </Button>
+
+                            <Button
+                                type="button"
+                                onClick={() => {
+                                    document.cookie = `token=; path=/`;
+                                    replace('/');
+                                }}
+                                className="!border !border-border !bg-white !text-black hover:!bg-gray-200 py-1.5 px-2.5"
+                            >
+                                <div className="flex items-center justify-center">
+                                    <LogOut className="h-4 w-4 mr-2"/>
+                                    Выйти
+                                </div>
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -280,7 +305,7 @@ export default function AdminDashboard() {
                     </TabsContent>
 
                     <TabsContent value="analytics">
-                        <AnalyticsReports />
+                        <AnalyticsReports/>
                     </TabsContent>
 
                     <TabsContent value="content">
